@@ -1,8 +1,5 @@
 專案報告人：10 陳昭仁
 
-簡報影片
-https://youtu.be/6lLStMc8WNk
-
 專題內容:
 以監督式學習預測桃園機場出境前 10 大航點「下個月」的出境人數，並依預測人數把各航點分成 A～D 四個等級；結果以公開網站呈現（https://airport-project-theta.vercel.app）。
 
