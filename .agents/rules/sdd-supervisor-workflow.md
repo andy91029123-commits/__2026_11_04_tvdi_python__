@@ -10,20 +10,24 @@ description: "SDD 開發流程與 Supervisor / OpenCode 協作規範"
 ## 1. 開發順序與文件格式
 
 1. **建立 `SPEC.md`**：先撰寫完整的功能與技術規格。
+   - `SPEC.md` 的最後一個章節必須是 `## 驗收標準`，並列出可驗證、可量化的完成條件。
 2. **建立 `PLAN.md`**：依據規格建立實作計畫。
-3. **建立 `tasks.md`**：透過 `PLAN.md` 拆解並制定具體任務清單。
+   - `PLAN.md` 中的每個可執行項目都必須有穩定編號（例如 `P1.1`、`P1.2`、`P2.1`）。
+   - 編號由階段與項目序號組成，建立後不得變更，以便追蹤任務狀態與驗收結果。
+3. **建立 `TASKS.md`**：透過 `PLAN.md` 的編號拆解並制定具體任務清單。
+   - 每項任務必須標註對應的 `PLAN.md` 編號（例如 `P1.1`）。
 
-- **`PLAN.md` 與 `tasks.md` 格式要求**：必須採用條列式，並加上檢查方框表示進度：
+- **`PLAN.md` 與 `TASKS.md` 格式要求**：必須採用條列式、編號與檢查方框表示進度：
   - 未完成：`- [ ]`
   - 已完成：`- [x]`
 
 ## 2. 角色分工與技能使用
 
 - **使用技能**：執行與調度外部代理時，請使用技能 `herdr-app`。
-- **`herdr-app` Pane 操作規範**：透過 `herdr-app` 調度 `opencode` 時，必須在**同一個 tab 右邊開啟一個 pane**，並在該 pane 中呼叫 `opencode`；當任務完成後，**必須關閉該 pane**。
+- **`herdr-app` Pane 操作規範**：透過 `herdr-app` 調度 `opencode` 時，必須在**同一個 tab 右邊開啟一個 pane**，並在該 pane 中執行 `ollama launch opencode --model muse-glimmer-1.5:30b-nvfp4` 呼叫指定模型的 `opencode`；當任務完成後，**必須關閉該 pane**。
 - **Supervisor 職責**：你的角色是 **Supervisor**，你的工作僅限於：
-  1. 建立與維護 `SPEC.md`、`PLAN.md`、`tasks.md`。
-  2. 透過 `herdr-app` 指示並要求 **`opencode`** 執行所有實作任務。
+  1. 建立與維護 `SPEC.md`、`PLAN.md`、`TASKS.md`。
+  2. 透過skill `herdr-app` 指示並要求 **`opencode`** 執行所有實作任務。
   3. 驗收 `opencode` 的成果並更新計畫／任務的完成狀態。
 - **實作委派**：所有程式碼撰寫與實作任務，一律要求 `opencode` 執行，Supervisor 不可越權直接實作（除非觸發下方的接手條件）。
 
