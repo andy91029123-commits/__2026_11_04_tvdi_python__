@@ -1,0 +1,14 @@
+2026-12-15 13:31:29,031 [INFO] Connected to MT5 terminal. Symbol XAUUSDm ready.
+2026-12-15 13:31:29,094 [INFO] ORDER EXECUTED | XAUUSDm | Dir=BUY | Lots=0.01 | Price=3699.726 | SL=3659.726 | TP=3739.726 | Ticket=3151793340
+2026-12-16 13:35:08,037 [INFO] Connected to MT5 terminal. Symbol XAUUSDm ready.
+2026-12-16 13:35:08,037 [INFO] Started live M15 bar-close loop for XAUUSDm (One-Position-Only enabled).
+2026-12-16 13:35:08,061 [INFO] Spread too wide (200 > 45 pts). Skipping bar.
+2026-12-16 13:37:12,498 [INFO] Connected to MT5 terminal. Symbol XAUUSDm ready.
+2026-12-16 13:37:12,556 [INFO] ORDER EXECUTED | XAUUSDm | Dir=BUY | Lots=0.01 | Price=3692.000 | SL=3651.836 | TP=3731.836 | Ticket=3164097245
+2026-12-16 16:47:15,932 [INFO] Connected to MT5 terminal. Symbol XAUUSDm ready.
+2026-12-16 16:47:15,932 [INFO] Started live M15 bar-close loop for XAUUSDm (One-Position-Only enabled).
+2026-12-16 16:47:15,942 [INFO] Spread too wide (200 > 45 pts). Skipping bar.
+2026-12-16 16:50:22,264 [INFO] Connected to MT5 terminal. Symbol XAUUSDm ready.
+2026-12-16 16:50:22,321 [INFO] ORDER EXECUTED | XAUUSDm | Dir=BUY | Lots=0.01 | Price=3665.258 | SL=3625.261 | TP=3705.261 | Ticket=3165646011
+2026-12-16 16:50:35,913 [INFO] Connected to MT5 terminal. Symbol XAUUSDm ready.
+2026-12-16 16:50:35,970 [INFO] ORDER EXECUTED | XAUUSDm | Dir=SELL | Lots=0.01 | Price=3665.563 | SL=3705.516 | TP=3625.516 | Ticket=3165646810
