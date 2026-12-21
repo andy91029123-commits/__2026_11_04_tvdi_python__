@@ -1,5 +1,5 @@
 # Youtube影片說明位置
-https://youtu.be/URuKmPmv-Ys
+https://youtu.be/Bl3hkoFOcd0
 
 
 # 數據觀勢，智勝股海
