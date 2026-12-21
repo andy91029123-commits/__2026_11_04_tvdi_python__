@@ -24,7 +24,7 @@ description: "SDD 開發流程與 Supervisor / OpenCode 協作規範"
 ## 2. 角色分工與技能使用
 
 - **使用技能**：執行與調度外部代理時，請使用技能 `herdr-app`。
-- **`herdr-app` Pane 操作規範**：透過 `herdr-app` 調度 `opencode` 時，必須在**同一個 tab 右邊開啟一個 pane**，並在該 pane 中執行 `ollama launch opencode --model muse-glimmer-1.5:30b-nvfp4` 呼叫指定模型的 `opencode`；當任務完成後，**必須關閉該 pane**。
+- **`herdr-app` Pane 操作規範**：透過 `herdr-app` 調度 `opencode` 時，必須在**同一個 tab 右邊開啟一個 pane**，並在該 pane 中先明確切換至目前專案工作目錄（例如 `cd /Users/roberthsu2003/Documents/暫存資料夾/2026_11_04_tvdi_python`），再執行 `ollama launch opencode --model muse-glimmer-1.5:30b-nvfp4` 呼叫指定模型的 `opencode`；呼叫前也必須在指令或交付訊息中明確告知工作目錄位置。當任務完成後，**必須關閉該 pane**。
 - **Supervisor 職責**：你的角色是 **Supervisor**，你的工作僅限於：
   1. 建立與維護 `SPEC.md`、`PLAN.md`、`TASKS.md`。
   2. 透過skill `herdr-app` 指示並要求 **`opencode`** 執行所有實作任務。
