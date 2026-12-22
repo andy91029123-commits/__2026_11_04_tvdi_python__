@@ -1,0 +1,71 @@
+{
+  "symbol": "XAUUSDm",
+  "feature_columns": [
+    "hour_cos",
+    "hour_sin",
+    "sweep_depth_atr",
+    "ifvg_width_atr",
+    "mss_strength_atr",
+    "m15_lower_wick_ratio",
+    "m15_body_ratio",
+    "m15_stoch_k",
+    "m15_macd_hist_atr",
+    "h1_ema20_50_diff_atr",
+    "h1_dist_sup_atr",
+    "sl_dist_atr"
+  ],
+  "prob_threshold": 0.56,
+  "oof_roc_auc": 0.5773809523809524,
+  "oof_expectancy_r": 0.6418592314102651,
+  "train_end_time": "2026-12-15 16:00:00+00:00",
+  "feature_stats": {
+    "hour_cos": {
+      "mean": -0.15454589566883578,
+      "std": 0.7178733893653315
+    },
+    "hour_sin": {
+      "mean": 0.06432172389294341,
+      "std": 0.6757485322281421
+    },
+    "sweep_depth_atr": {
+      "mean": 0.4153276777702117,
+      "std": 0.3232195125787323
+    },
+    "ifvg_width_atr": {
+      "mean": 0.34460226722725873,
+      "std": 0.28334525572065566
+    },
+    "mss_strength_atr": {
+      "mean": 0.4196641138912102,
+      "std": 0.36836760495375354
+    },
+    "m15_lower_wick_ratio": {
+      "mean": 0.2638606798115179,
+      "std": 0.21020158163321476
+    },
+    "m15_body_ratio": {
+      "mean": 0.487088736490962,
+      "std": 0.2528904084571483
+    },
+    "m15_stoch_k": {
+      "mean": 49.274582884230476,
+      "std": 24.076563305989307
+    },
+    "m15_macd_hist_atr": {
+      "mean": -0.017674283063040565,
+      "std": 0.1529983647087865
+    },
+    "h1_ema20_50_diff_atr": {
+      "mean": 0.1860804320005916,
+      "std": 1.2030480247913375
+    },
+    "h1_dist_sup_atr": {
+      "mean": 4.37797632541203,
+      "std": 2.8759816132491736
+    },
+    "sl_dist_atr": {
+      "mean": 1.8333937649383665,
+      "std": 0.5321784363125179
+    }
+  }
+}

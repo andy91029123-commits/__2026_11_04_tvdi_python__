@@ -1,0 +1,48 @@
+broker:
+  symbol: "XAUUSDm"
+  magic_number: 20261213
+  deviation_points: 30
+  max_spread_points: 45
+
+timeframes:
+  htf: "H1"
+  ltf: "M15"
+  history_bars_h1: 12500
+  history_bars_m15: 50000
+  live_bars_h1: 300
+  live_bars_m15: 600
+
+strategy:
+  swing_left: 3
+  swing_right: 2
+  sweep_lookback: 22
+  mss_lookback: 24
+  ifvg_max_age: 20
+  sl_atr_buffer: 0.30
+  min_sl_atr: 0.45
+  max_sl_atr: 3.00
+  target_rr_default: 1.9
+  min_rr_allowed: 1.05
+  htf_structure_lookback: 48
+  htf_structure_clearance_atr: 0.15
+  max_concurrent_positions: 3
+
+labeling:
+  vertical_barrier_bars: 16
+  embargo_bars: 20
+  n_splits: 2
+  min_events_required: 15
+
+risk:
+  risk_per_trade_pct: 0.005
+  one_position_only: false
+  cooldown_bars_after_close: 1
+  daily_max_loss_pct: 0.02
+
+mlops:
+  experiment_name: "XAUUSDm_1H_15M_SMC_TripleBarrier"
+  model_dir: "models"
+  data_dir: "data"
+  log_dir: "logs"
+  prob_threshold: 0.56
+  drift_zscore_alert: 3.0
