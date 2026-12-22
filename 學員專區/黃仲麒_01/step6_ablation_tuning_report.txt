@@ -1,0 +1,60 @@
+開始執行 Step 7～8 (G3-A: min_df=100, tfidf)：特徵消融 + C 參數調校 + 20% 封存測試集驗收 + .pkl 匯出...
+
+訓練集: 58,160 筆 | 封存測試集: 14,540 筆
+45 項證照/框架可用欄: 44 項 | 零變異自動略過: ['std_ISO_42001']
+
+=== 1. 特徵消融實驗 (5-Fold CV, LogisticRegression C=1.0 balanced) ===
+                     消融組別  Macro_F1  Weighted_F1  Accuracy  Log_Loss
+A1_僅純技能 (job_skills_pure)    0.7369       0.7442    0.7437    0.7639
+        A2_純技能 + 45項證照/框架    0.7488       0.7528    0.7525    0.7446
+
+=== 2. 正則化強度 C 微調 (5-Fold CV, 全特徵 1,599 維) ===
+                    模型   C  Macro_F1  Weighted_F1  Accuracy  Log_Loss
+LinearSVC + Calibrated 0.3    0.7584       0.7619    0.7633    0.7137
+LinearSVC + Calibrated 1.0    0.7567       0.7604    0.7618    0.7186
+LinearSVC + Calibrated 3.0    0.7555       0.7595    0.7609    0.7232
+    LogisticRegression 1.0    0.7488       0.7528    0.7525    0.7446
+    LogisticRegression 0.3    0.7484       0.7515    0.7512    0.7662
+    LogisticRegression 3.0    0.7444       0.7491    0.7487    0.7503
+
+[5-Fold 最佳組態] LinearSVC + Calibrated (C=0.3) -> Macro_F1=0.7584, Log_Loss=0.7137
+
+=== 3. 封存 20% 測試集 (14,540 筆) 最終獨立驗收 ===
+測試集 Macro_F1    : 0.7741
+測試集 Weighted_F1 : 0.7789
+測試集 Accuracy    : 0.7801
+測試集 Log_Loss    : 0.6763
+
+[各職務家族詳細分類報告 (Precision / Recall / F1 / Support)]:
+                              precision    recall  f1-score   support
+
+        1_專案與產品管理 (PM/Agile)     0.7670    0.7801    0.7735      2274
+         2_資訊安全與合規 (InfoSec)     0.8603    0.7334    0.7918       949
+         3_數據與人工智慧 (Data/AI)     0.8093    0.7881    0.7986      1831
+     4_雲端與基礎架構 (Cloud/Infra)     0.7727    0.6893    0.7286      2697
+    5_軟體工程與開發 (Software Dev)     0.7826    0.8657    0.8221      4685
+6_IT支援與系統維運 (IT Support/Ops)     0.7405    0.7201    0.7301      2104
+
+                    accuracy                         0.7801     14540
+                   macro avg     0.7887    0.7628    0.7741     14540
+                weighted avg     0.7806    0.7801    0.7789     14540
+
+[混淆矩陣 Confusion Matrix (列=真實類別, 欄=預測類別)]:
+                                預_1_專案與產品管理 (PM/Agile)  預_2_資訊安全與合規 (InfoSec)  預_3_數據與人工智慧 (Data/AI)  預_4_雲端與基礎架構 (Cloud/Infra)  預_5_軟體工程與開發 (Software Dev)  預_6_IT支援與系統維運 (IT Support/Ops)
+真_1_專案與產品管理 (PM/Agile)                            1774                     23                     60                         82                         202                             133
+真_2_資訊安全與合規 (InfoSec)                               46                    696                     14                         73                          80                              40
+真_3_數據與人工智慧 (Data/AI)                               55                      6                   1443                         53                         190                              84
+真_4_雲端與基礎架構 (Cloud/Infra)                          128                     48                     46                       1859                         468                             148
+真_5_軟體工程與開發 (Software Dev)                         144                     18                    128                        213                        4056                             126
+真_6_IT支援與系統維運 (IT Support/Ops)                     166                     18                     92                        126                         187                            1515
+
+[完成] 模型管線已匯出至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\job_family_classifier_g3a.pkl
+[完成] 各職務家族 Top 10 正向特徵權重表已匯出至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step6_top_feature_weights.csv
+  - 1_專案與產品管理 (PM/Agile): skill:product management(+2.59), skill:project management(+2.48), skill:engineering management(+2.37), skill:program management(+2.28), skill:technical program management(+1.98)
+  - 2_資訊安全與合規 (InfoSec): skill:cybersecurity(+2.63), skill:information security(+1.97), skill:threat modeling(+1.67), skill:penetration testing(+1.65), skill:application security(+1.62)
+  - 3_數據與人工智慧 (Data/AI): skill:generative ai(+1.91), skill:data engineering(+1.67), skill:deep learning(+1.56), skill:airflow(+1.44), skill:google analytics(+1.35)
+  - 4_雲端與基礎架構 (Cloud/Infra): skill:systems engineering(+2.60), skill:network engineering(+1.76), skill:system engineering(+1.57), skill:database administration(+1.54), skill:database security(+1.42)
+  - 5_軟體工程與開發 (Software Dev): skill:cash handling(+2.38), skill:cnc programming(+1.94), skill:backend engineering(+1.91), skill:retail experience(+1.41), skill:enterprise architecture(+1.36)
+  - 6_IT支援與系統維運 (IT Support/Ops): skill:business analysis(+3.01), skill:business analyst(+2.80), skill:business systems analysis(+2.18), skill:business systems analyst(+2.10), skill:it support(+1.79)
+
+[完成] Step 7～8 全流程耗時 36.9 秒，報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step6_ablation_tuning_report.txt

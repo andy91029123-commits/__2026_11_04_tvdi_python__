@@ -1,0 +1,68 @@
+開始執行 Step 2-2 (v4 跨欄位技能淨化與欄位精簡封板版)...
+
+Stage 1 [原始全量母體]: 1,348,454 筆
+Stage 2 [具備有效技能標籤之跨表交集]: 1,294,296 筆 (留存率 95.98%)
+Stage 3 [精準 IT 職稱白名單與非資訊雜訊排除後]: 79,706 筆 (佔全母體 5.91%)
+Stage 4 [剔除殘餘 Other_IT (239 筆 / 0.30%) 後之 6 大類]: 79,467 筆
+Stage 5 [剔除隱藏營建/傳統工程/臨床 PM (6,767 筆) 後之最終封板母體]: 72,700 筆 (佔原始母體 5.39%)
+
+=== 欄位近零變異檢核：job_type 分佈 (檢核後剔除) ===
+             筆數  佔比(%)
+job_type              
+Onsite    72549  99.79
+Hybrid       86   0.12
+Remote       65   0.09
+[欄位精簡] 已正式剔除近零變異欄位 job_type，最終保留欄位: ['job_link', 'job_title', 'company', 'search_country', 'job_level', 'job_skills', 'job_family']
+
+=== 最終封板 6 大職務家族樣本結構 (v4) ===
+                                 筆數  佔比(%)
+job_family                                
+5_軟體工程與開發 (Software Dev)      23424  32.22
+4_雲端與基礎架構 (Cloud/Infra)       13485  18.55
+1_專案與產品管理 (PM/Agile)          11367  15.64
+6_IT支援與系統維運 (IT Support/Ops)  10521  14.47
+3_數據與人工智慧 (Data/AI)            9156  12.59
+2_資訊安全與合規 (InfoSec)            4747   6.53
+最大類 / 最小類不平衡比: 4.93 : 1
+
+=== 美國境內子集規模 (v4 封板) ===
+美國境內筆數: 61,543 筆 (佔最終建模母體 84.65%)
+
+=== 封板純度驗證：1_PM/Agile 與 6_IT支援與系統維運 Top 15 高頻技能 ===
+
+[1_專案與產品管理 (PM/Agile)] (母體 11,367 筆):
+   1. project management               : 6,545 筆 (57.58%)
+   2. communication                    : 4,079 筆 (35.88%)
+   3. leadership                       : 2,719 筆 (23.92%)
+   4. problem solving                  : 2,076 筆 (18.26%)
+   5. risk management                  : 2,039 筆 (17.94%)
+   6. communication skills             : 1,705 筆 (15.00%)
+   7. data analysis                    : 1,531 筆 (13.47%)
+   8. program management               : 1,465 筆 (12.89%)
+   9. collaboration                    : 1,449 筆 (12.75%)
+  10. stakeholder management           : 1,313 筆 (11.55%)
+  11. bachelor's degree                : 1,294 筆 (11.38%)
+  12. agile                            : 1,259 筆 (11.08%)
+  13. teamwork                         : 1,232 筆 (10.84%)
+  14. problemsolving                   : 1,204 筆 (10.59%)
+  15. time management                  : 1,197 筆 (10.53%)
+
+[6_IT支援與系統維運 (IT Support/Ops)] (母體 10,521 筆):
+   1. communication                    : 2,800 筆 (26.61%)
+   2. project management               : 2,563 筆 (24.36%)
+   3. business analysis                : 2,062 筆 (19.60%)
+   4. troubleshooting                  : 2,036 筆 (19.35%)
+   5. data analysis                    : 1,856 筆 (17.64%)
+   6. communication skills             : 1,783 筆 (16.95%)
+   7. problem solving                  : 1,572 筆 (14.94%)
+   8. sql                              : 1,547 筆 (14.70%)
+   9. analytical skills                : 1,494 筆 (14.20%)
+  10. teamwork                         : 1,399 筆 (13.30%)
+  11. customer service                 : 1,337 筆 (12.71%)
+  12. problemsolving                   : 1,190 筆 (11.31%)
+  13. attention to detail              : 1,126 筆 (10.70%)
+  14. computer science                 :   997 筆 ( 9.48%)
+  15. documentation                    :   942 筆 ( 8.95%)
+
+[完成] Step 2 唯一乾淨封板資料集已匯出至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_final_6classes_v4.csv
+[完成] v4 封板報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_2_report_v4.txt

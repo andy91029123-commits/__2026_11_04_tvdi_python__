@@ -1,0 +1,54 @@
+開始執行 Step 3-3 (年資探索快篩 Pilot)：僅針對美國有效年薪子集 (7,635 筆) 測試年資萃取與薪資關聯...
+
+載入美國有效年薪樣本: 7,635 筆
+
+=== 1. 開始串流掃描 5GB job_summary.csv (僅對 7,635 筆目標執行正則) ===
+掃描完成！共掃描 1,297,332 筆，比對目標 7,635 筆，總耗時 44.7 秒。
+
+=== 2. 年資萃取覆蓋率與基本分佈 ===
+成功萃取年資筆數: 4,987 / 7,635 筆 (萃取率 65.32%)
+單篇長文出現 >= 2 組年資描述比例: 34.69%
+要求年資分佈: 平均 5.92 年 | 中位數 5.0 年 | P25: 4.0 | P75: 7.0
+
+=== 3. 構念效度檢核：職級 (job_level) vs. 萃取年資 ===
+            count  median  mean
+job_level                      
+Associate     242     5.0  5.17
+Mid senior   4745     5.0  5.96
+
+=== 4. 年資與美國年薪關聯分析 (全體 Spearman r = 0.3003) ===
+            有效筆數     年薪中位數     年薪平均數  證照或框架比例
+exp_bucket                                   
+1_0~2年       350   90000.0  105081.0     15.0
+2_3~5年      2612  150000.0  150194.0     11.0
+3_6~8年      1249  174432.0  167448.0     14.0
+4_9~11年      536  145900.0  159981.0     24.0
+5_12年以上      240  171550.0  179126.0     28.0
+
+=== 5. 各職務家族內部：年資中位數與年薪相關性 (Spearman r) ===
+                        職務家族  有效筆數  要求年資中位數  年薪中位數(USD)  Spearman_r
+6_IT支援與系統維運 (IT Support/Ops)   369      5.0     97500.0      0.5956
+        1_專案與產品管理 (PM/Agile)   687      5.0    135045.0      0.4269
+         2_資訊安全與合規 (InfoSec)   289      6.0    142350.0      0.3704
+         3_數據與人工智慧 (Data/AI)   858      5.0    169262.0      0.3613
+     4_雲端與基礎架構 (Cloud/Infra)   749      5.0    137500.0      0.2670
+    5_軟體工程與開發 (Software Dev)  2035      5.0    172500.0      0.2483
+
+=== 6. 年資正則 KWIC 實文抽檢 (前 15 筆實際命中片段) ===
+  - [取最大值 15 年 | 文中共 1 處] 原文: "...not a requirement. Minimum Requirements 15+ years of experience in a Developer Relations, Software Engi..."
+  - [取最大值  5 年 | 文中共 1 處] 原文: "...and maintain Secret Security Clearance 5-10 years of systems engineering experience Ability to draft and manage system requ..."
+  - [取最大值  5 年 | 文中共 1 處] 原文: "...and testing and continuous integration. 5+ years of experience in software development on Agile teams..."
+  - [取最大值  5 年 | 文中共 1 處] 原文: "...ersity degree or equivalent experience. 5 years of prior relevant experience. Department Specific Minimum Qualificat..."
+  - [取最大值 10 年 | 文中共 1 處] 原文: "...iguration. Required Skills & Experience Minimum of 10+ years of experience with Systems Engineering, including Sys..."
+  - [取最大值  7 年 | 文中共 1 處] 原文: "...ssumptions and recommend solutions Have at least 7 years of work experience in a financial institution or consultin..."
+  - [取最大值  4 年 | 文中共 4 處] 原文: "...Qualifications: - Bachelor's degree. - At least 4 years of programming experience in Python, Scala, or Java. - At least 3..."
+  - [取最大值  3 年 | 文中共 1 處] 原文: "...ew, and CI/CD processes. Qualifications 3+ years of web application development experience. 4-year BS degree in computer science K..."
+  - [取最大值 10 年 | 文中共 2 處] 原文: "...curity Clearance Requires BS degree and 8-12 years of prior relevant experience or Masters with 6 10 years of prior rel..."
+  - [取最大值  3 年 | 文中共 3 處] 原文: "...fy IAM Level III (CISSP, GSLC, or CISM) 3+ years of experience in utilizing security relevant tools, s..."
+  - [取最大值  3 年 | 文中共 1 處] 原文: "...nce, large-scale ML systems (Preferably 3 to 5 years of industry experience in the relevant fields). Strong communi..."
+  - [取最大值  3 年 | 文中共 3 處] 原文: "...fy IAM Level III (CISSP, GSLC, or CISM) 3+ years of experience in utilizing security relevant tools, s..."
+  - [取最大值  5 年 | 文中共 1 處] 原文: "...iteratively What you have: Experience: 5-10 years of experience in the field; open to exceptional candi..."
+  - [取最大值  5 年 | 文中共 1 處] 原文: "...and maintain Secret Security Clearance 5-10 years of systems engineering experience Ability to draft and manage system requ..."
+  - [取最大值  5 年 | 文中共 9 處] 原文: "...Qualifications: - Bachelor's Degree. - Minimum of 4 years of professional software engineering experience. Preferred Qualifications: - 5+ years o..."
+
+[完成] 年資快篩報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step3_3_exp_pilot_report.txt

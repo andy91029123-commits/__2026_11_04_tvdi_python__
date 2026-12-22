@@ -1,0 +1,49 @@
+開始執行 Step 2-2 (v3 邊界修補與純 6 類封板版)...
+
+Stage 1 [原始全量母體]: 1,348,454 筆
+Stage 2 [具備有效技能標籤之跨表交集]: 1,294,296 筆 (留存率 95.98%)
+Stage 3 [精準 IT 白名單與非資訊雜訊排除後]: 79,706 筆 (佔全母體 5.91%)
+
+=== Stage 3 全量分類分佈統計 (含緩衝池) ===
+                                 筆數  佔比(%)
+job_family                                
+5_軟體工程與開發 (Software Dev)      23424  29.39
+1_專案與產品管理 (PM/Agile)          18134  22.75
+4_雲端與基礎架構 (Cloud/Infra)       13485  16.92
+6_IT支援與系統維運 (IT Support/Ops)  10521  13.20
+3_數據與人工智慧 (Data/AI)            9156  11.49
+2_資訊安全與合規 (InfoSec)            4747   5.96
+7_Other_IT (未分類緩衝池)             239   0.30
+
+Stage 4 [剔除殘餘緩衝池後之最終純 6 大類建模母體]: 79,467 筆 (佔 Stage 3 之 99.70%)
+
+=== 最終建模用 6 大職務家族樣本結構 ===
+                                 筆數  佔比(%)
+job_family                                
+5_軟體工程與開發 (Software Dev)      23424  29.48
+1_專案與產品管理 (PM/Agile)          18134  22.82
+4_雲端與基礎架構 (Cloud/Infra)       13485  16.97
+6_IT支援與系統維運 (IT Support/Ops)  10521  13.24
+3_數據與人工智慧 (Data/AI)            9156  11.52
+2_資訊安全與合規 (InfoSec)            4747   5.97
+最大類 / 最小類不平衡比: 4.93 : 1
+
+=== 各職務家族高頻職稱純度抽檢 ===
+
+[1_專案與產品管理 (PM/Agile)] (共 18,134 筆): {'project manager': 1120, 'senior project manager': 1049, 'engineering manager': 614, 'assistant project manager': 605, 'program manager': 262, 'technical project manager': 184, 'technical manager': 138, 'sr. project manager': 137, 'it project manager': 124, 'product manager': 119}
+
+[2_資訊安全與合規 (InfoSec)] (共 4,747 筆): {'information technology (it) specialist (security - infosec)': 148, 'senior manager, information security office consultant': 111, 'manager, information security office consultant (threat modeling)': 101, 'information security analyst': 94, 'security engineer': 91}
+
+[3_數據與人工智慧 (Data/AI)] (共 9,156 筆): {'senior data engineer': 288, 'senior data analyst': 165, 'data engineer': 150, 'data analyst': 140, 'data scientist': 128}
+
+[4_雲端與基礎架構 (Cloud/Infra)] (共 13,485 筆): {'senior network engineer': 478, 'network engineer': 412, 'windows engineer': 335, 'senior systems engineer': 333, 'senior windows engineer': 253}
+
+[5_軟體工程與開發 (Software Dev)] (共 23,424 筆): {'senior software engineer': 954, 'software engineer': 314, 'senior embedded software engineer': 286, 'senior backend engineer': 204, 'lead software engineer': 186}
+
+[6_IT支援與系統維運 (IT Support/Ops)] (共 10,521 筆): {'business analyst': 999, '25b information technology specialist': 221, 'senior business analyst': 207, 'systems administrator': 182, 'business systems analyst': 181}
+
+=== 美國境內子集規模 (純 6 類) ===
+美國境內筆數: 67,364 筆 (佔最終建模母體 84.77%)
+
+[完成] 最終封板資料集 (純 6 大類) 已匯出至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_final_6classes.csv
+[完成] v3 封板報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_2_report_v3.txt

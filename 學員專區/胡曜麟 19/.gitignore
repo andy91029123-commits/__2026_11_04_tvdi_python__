@@ -1,0 +1,16 @@
+
+# Python 虛擬環境
+.venv/
+venv/
+env/
+
+# Python 暫存檔
+__pycache__/
+*.py[cod]
+
+# VS Code 個人設定
+.vscode/
+
+# 系統檔案
+.DS_Store
+Thumbs.db

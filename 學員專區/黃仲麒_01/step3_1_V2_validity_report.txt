@@ -1,0 +1,233 @@
+開始執行 Step 3-1 (V2 效度優先版)：v4 純淨母體深度稽核 + 同義詞正規化 + 5,000 筆長文 KWIC 精準度抽檢...
+
+載入 v4 封板資料集: 72,700 筆 | 欄位: ['job_link', 'job_title', 'company', 'search_country', 'job_level', 'job_skills', 'job_family']
+
+=== 1. 1_PM/Agile 深度純度複檢 (母體 11,367 筆) ===
+[前 15 大職稱]:
+  project manager                        :   488 筆
+  senior project manager                 :   433 筆
+  engineering manager                    :   354 筆
+  program manager                        :   226 筆
+  technical project manager              :   184 筆
+  technical manager                      :   138 筆
+  it project manager                     :   124 筆
+  product manager                        :   112 筆
+  it manager                             :    96 筆
+  assistant project manager              :    83 筆
+  senior product manager                 :    78 筆
+  senior program manager                 :    75 筆
+  sr. project manager                    :    73 筆
+  technical program manager              :    67 筆
+  engineering project manager            :    53 筆
+
+[Top 16 ~ 35 高頻技能 (檢查是否殘留行銷/財務/製造等次級非 IT 雜訊)]:
+  16. analytical skills                : 1,195 筆 (10.51%)
+  17. product management               : 1,119 筆 ( 9.84%)
+  18. change management                : 1,103 筆 ( 9.70%)
+  19. engineering                      : 1,080 筆 ( 9.50%)
+  20. budgeting                        : 1,070 筆 ( 9.41%)
+  21. interpersonal skills             : 1,029 筆 ( 9.05%)
+  22. attention to detail              : 1,029 筆 ( 9.05%)
+  23. microsoft office suite           :   933 筆 ( 8.21%)
+  24. budget management                :   906 筆 ( 7.97%)
+  25. pmp certification                :   902 筆 ( 7.94%)
+  26. project planning                 :   870 筆 ( 7.65%)
+  27. organizational skills            :   824 筆 ( 7.25%)
+  28. jira                             :   797 筆 ( 7.01%)
+  29. scheduling                       :   748 筆 ( 6.58%)
+  30. quality assurance                :   734 筆 ( 6.46%)
+  31. software development             :   733 筆 ( 6.45%)
+  32. team leadership                  :   721 筆 ( 6.34%)
+  33. reporting                        :   703 筆 ( 6.18%)
+  34. adaptability                     :   697 筆 ( 6.13%)
+  35. presentation skills              :   684 筆 ( 6.02%)
+
+=== 2. 技能詞彙標準化歸併前後對比 ===
+原始不重複技能數: 310,310 種 -> 正規化後: 310,203 種
+  出現 >=  100 筆技能數: 原始 1,992 種 -> 正規化後 1,971 種
+  出現 >=  300 筆技能數: 原始 698 種 -> 正規化後 682 種
+  出現 >=  500 筆技能數: 原始 454 種 -> 正規化後 440 種
+  出現 >= 1000 筆技能數: 原始 215 種 -> 正規化後 205 種
+
+[正規化後全 IT 靶區 Top 25 高頻技能]:
+   1. communication                  : 26,709 筆 (36.74%)
+   2. problem solving                : 15,126 筆 (20.81%)
+   3. python                         : 14,828 筆 (20.40%)
+   4. project management             : 14,269 筆 (19.63%)
+   5. sql                            : 12,983 筆 (17.86%)
+   6. data analysis                  : 10,699 筆 (14.72%)
+   7. agile                          : 10,196 筆 (14.02%)
+   8. java                           :  9,826 筆 (13.52%)
+   9. aws                            :  9,763 筆 (13.43%)
+  10. teamwork                       :  7,553 筆 (10.39%)
+  11. leadership                     :  7,284 筆 (10.02%)
+  12. troubleshooting                :  6,979 筆 ( 9.60%)
+  13. javascript                     :  6,756 筆 ( 9.29%)
+  14. software development           :  6,549 筆 ( 9.01%)
+  15. collaboration                  :  6,491 筆 ( 8.93%)
+  16. azure                          :  6,436 筆 ( 8.85%)
+  17. computer science               :  6,398 筆 ( 8.80%)
+  18. analytical skills              :  6,255 筆 ( 8.60%)
+  19. bachelor's degree              :  6,203 筆 ( 8.53%)
+  20. software engineering           :  5,836 筆 ( 8.03%)
+  21. kubernetes                     :  5,429 筆 ( 7.47%)
+  22. linux                          :  5,039 筆 ( 6.93%)
+  23. machine learning               :  5,011 筆 ( 6.89%)
+  24. docker                         :  4,971 筆 ( 6.84%)
+  25. attention to detail            :  4,762 筆 ( 6.55%)
+
+=== 3. 嚴謹版 30 項證照於 v4 job_skills 之基準捕獲率 (未掃描 5GB 長文前) ===
+  cert_PMP               : 2,114 筆 ( 2.91%)
+  cert_CISSP             : 1,779 筆 ( 2.45%)
+  cert_ITIL              : 1,685 筆 ( 2.32%)
+  cert_CompTIA_SecPlus   : 1,430 筆 ( 1.97%)
+  cert_CCNA              : 1,295 筆 ( 1.78%)
+  cert_AWS               : 1,016 筆 ( 1.40%)
+  cert_CCNP              :   833 筆 ( 1.15%)
+  cert_Six_Sigma         :   720 筆 ( 0.99%)
+  cert_CISM              :   620 筆 ( 0.85%)
+  cert_GIAC_GSEC         :   609 筆 ( 0.84%)
+  cert_Scrum_Agile       :   587 筆 ( 0.81%)
+  cert_CISA              :   548 筆 ( 0.75%)
+  cert_ISO_27001         :   374 筆 ( 0.51%)
+  cert_CEH               :   352 筆 ( 0.48%)
+  cert_CompTIA_NetPlus   :   346 筆 ( 0.48%)
+  cert_VMware_VCP        :   341 筆 ( 0.47%)
+  cert_Data_BI           :   338 筆 ( 0.46%)
+  cert_CompTIA_APlus     :   284 筆 ( 0.39%)
+  cert_CCSP              :   283 筆 ( 0.39%)
+  cert_Azure             :   220 筆 ( 0.30%)
+  cert_PRINCE2           :   216 筆 ( 0.30%)
+  cert_CRISC             :   173 筆 ( 0.24%)
+  cert_OSCP              :   117 筆 ( 0.16%)
+  cert_CAPM              :   108 筆 ( 0.15%)
+  cert_RHCE_RHCSA        :    96 筆 ( 0.13%)
+  cert_Salesforce        :    40 筆 ( 0.06%)
+  cert_CKA_K8s           :    25 筆 ( 0.03%)
+  cert_GCP               :    23 筆 ( 0.03%)
+  cert_SAP               :     7 筆 ( 0.01%)
+  cert_ISO_42001         :     0 筆 ( 0.00%)
+
+[v4 基準總計] 僅靠 job_skills 即含至少 1 張嚴謹版證照: 10,248 筆 (14.10%)
+
+=== 4. 構念效度交叉檢核：前 12 大證照於 6 大職務家族之集中度 (%) ===
+                      1_PM/Agile  2_InfoSec  3_Data/AI  4_Cloud/Infra  5_Software Dev  6_IT Support/Ops
+cert_PMP                    84.2        3.8        1.1            2.9             1.7               6.2
+cert_CISSP                   3.1       73.6        1.0           12.9             4.4               5.1
+cert_ITIL                   14.1       12.6        2.2           25.3            11.2              34.7
+cert_CompTIA_SecPlus         2.2       33.9        1.1           29.2            12.2              21.4
+cert_CCNA                    1.9        8.3        0.2           74.1             2.2              13.4
+cert_AWS                     1.8       34.7        6.1           40.0            15.8               1.6
+cert_CCNP                    1.2       11.3        1.1           78.5             2.8               5.2
+cert_Six_Sigma              47.6        6.8        9.0            7.8             8.5              20.3
+cert_CISM                    3.2       86.1        1.3            5.3             1.1               2.9
+cert_GIAC_GSEC               1.1       66.8        0.8           18.2             3.8               9.2
+cert_Scrum_Agile            41.6        4.9        2.2           15.7            24.4              11.2
+cert_CISA                    5.3       68.6        4.4           11.1             3.5               7.1
+
+=== 5. 開始抽樣 5,000 筆 IT 招募長文執行 KWIC 正則誤報抽檢 ===
+抽樣完成！掃描 150,000 筆即收集滿 5,000 筆 IT 招募長文，耗時 37.5 秒。
+
+[證照正則長文實測命中數與原文上下文抽檢 (每類印出最多 2 條實際命中片段供誤報檢核)]:
+  - cert_PMP               (抽樣命中  144 筆 /  2.88%)
+      -> "...l professional certifications such as: CIST, PMP, SSCP are a plus. Minimum of five (5) years..."
+      -> "...r Job Description Certification Requirement: PMP Certification mandatory for this role. Educa..."
+  - cert_AWS               (抽樣命中  136 筆 /  2.72%)
+      -> "...years of experience with computer networking AWS Solutions Architect -Associate certification 2+ years of experie..."
+      -> "...- 2+ years of experience with UNIX/Linux. - AWS Certification. Salary Range: - New York City (Hybrid On-Si..."
+  - cert_CISSP             (抽樣命中  121 筆 /  2.42%)
+      -> "...s Professional certifications such as: CISM, CISSP, CISA, CIPP, CEH. At least one is required...."
+      -> "...d Information Systems Security Professional (CISSP) Certificate CompTIA Advanced Security Pract..."
+  - cert_ITIL              (抽樣命中  114 筆 /  2.28%)
+      -> "...GSEC, CND, SSCP) Desired Certifications: a) ITIL Foundations b) Red Hat Certified Systems Adm..."
+      -> "...ence with Cisco Routers/ Switches. Utilizing ITIL or other IT Best Practice Framework such as..."
+  - cert_CompTIA_SecPlus   (抽樣命中   90 筆 /  1.80%)
+      -> "...+, CompTIA Network+, CompTIA Linux+, CompTIA Security+ or equivalent certifications. Some post-seco..."
+      -> "...570 certification at IAT Level II or higher (Security+, GSEC, SCNP, SSCP, CISSP, CISA, GSE, SCNA, C..."
+  - cert_CCNA              (抽樣命中   58 筆 /  1.16%)
+      -> "...one or more of the following is a plus VCP, CCNA-DC, CCNP-DC Other Requirements Relocation to..."
+      -> "...SCNP, SSCP, CISSP, CISA, GSE, SCNA, CCNP, or CCNA) Ability to objectively assess architectural..."
+  - cert_Six_Sigma         (抽樣命中   55 筆 /  1.10%)
+      -> "...ch as SAP/ORACLE. RCCA tool practice such as Six Sigma and ACE. Collins Aerospace, a Raytheon Techn..."
+      -> "...t/growth environments. Expertise in Lean and Six Sigma methodologies. Strong presentation skills. A..."
+  - cert_Scrum_Agile       (抽樣命中   54 筆 /  1.08%)
+      -> "...join a high performing agile team using the Scaled Agile Framework (SAFe) methodology in Annapolis Junction, MD..."
+      -> "...ary and geographically dispersed environment Certified Scrum Master, Certified Scrum Product Owner, Agile Certif..."
+  - cert_CCNP              (抽樣命中   54 筆 /  1.08%)
+      -> "...ficate Cisco Certified Network Professional (CCNP) Security Certificate Shall possess at least..."
+      -> "...ore of the following is a plus VCP, CCNA-DC, CCNP-DC Other Requirements Relocation to Madison,..."
+  - cert_CISM              (抽樣命中   43 筆 /  0.86%)
+      -> "...ilities Professional certifications such as: CISM, CISSP, CISA, CIPP, CEH. At least one is req..."
+      -> "...ng to satisfy IAM Level III (CISSP, GSLC, or CISM) 3+ years of experience in utilizing securit..."
+  - cert_CISA              (抽樣命中   40 筆 /  0.80%)
+      -> "...ssional certifications such as: CISM, CISSP, CISA, CIPP, CEH. At least one is required. Additi..."
+      -> "...icate Certified Information Systems Auditor (CISA) Certificate GIAC Certified Incident Handler..."
+  - cert_GIAC_GSEC         (抽樣命中   39 筆 /  0.78%)
+      -> "...One of the Following J3 Certifications SANS GCIH (GIAC Certified Incident Handler) SANS GCFA..."
+      -> "...formation Systems Auditor (CISA) Certificate GIAC Certified Incident Handler (GCIH) Certificat..."
+  - cert_VMware_VCP        (抽樣命中   32 筆 /  0.64%)
+      -> "...ns in one or more of the following is a plus VCP, CCNA-DC, CCNP-DC Other Requirements Relocat..."
+      -> "...ns in one or more of the following is a plus VCP, CCNA-DC, CCNP-DC Other Requirements Relocat..."
+  - cert_Azure             (抽樣命中   28 筆 /  0.56%)
+      -> "...ysOps Administrator Associate Certification. Azure Administrator Associate, Developer Associate, Develops Sol..."
+      -> "...olutions Architect, Azure Security Engineer, Azure Solutions Architect DoD 8570 IAT/IAM Level II or III certificati..."
+  - cert_ISO_27001         (抽樣命中   23 筆 /  0.46%)
+      -> "...t acquisition platform, robust ISO 9001:2015/ISO 27001 certified processes, and strong and passiona..."
+      -> "...vant standards such as ISO 13485, IEC 62304, ISO 27001, FDA 21 CFR 820, and MDSAP Create and manage..."
+  - cert_CEH               (抽樣命中   20 筆 /  0.40%)
+      -> "...ifications such as: CISM, CISSP, CISA, CIPP, CEH. At least one is required. Additional profes..."
+      -> "...70.1-M certified at IAT Level II, as well as Certified Ethical Hacker and expert in the following DoD, and commerc..."
+  - cert_CompTIA_APlus     (抽樣命中   19 筆 /  0.38%)
+      -> "...ow to use Microsoft Office (prefer Microsoft A+ certified) History of Control System Panel Buildi..."
+      -> "...hree years industry related work experience. CompTIA A+ certification. Some post-secondary teaching..."
+  - cert_CompTIA_NetPlus   (抽樣命中   17 筆 /  0.34%)
+      -> "...experience. Hold current CompTIA A+, CompTIA Network+, CompTIA Linux+, CompTIA Security+ or equiva..."
+      -> "...0/8570 IAT or IAM Level I Certification (A+, Network+, Security+, etc.) - Understanding of Cisco A..."
+  - cert_PRINCE2           (抽樣命中   15 筆 /  0.30%)
+      -> "...s such as Six Sigma, Lean Management, PMBOK, PRINCE2, P3M3, Prosci, ITIL and BABOK. Experience in..."
+      -> "...oject lead and supervision Qualifications in Prince2 or PMBOK Diverse experience in Project Manag..."
+  - cert_CCSP              (抽樣命中   14 筆 /  0.28%)
+      -> "...ud security certifications (AWS, Azure, GCP, CCSP). Consistent track record of driving applica..."
+      -> "...ional/technical certifications: CISSP, CISM, CCSP, Security Plus, AWS Certified Security - Spe..."
+  - cert_CRISC             (抽樣命中    8 筆 /  0.16%)
+      -> "...ervices (SaaS) products Risk Certifications (CRISC, CISM, CRCM, CIPP, ABA Risk Mgmt Certificati..."
+      -> "...S) security controls. - Risk Certifications (CRISC, CISM, CRCM, CIPP, ABA Risk Mgmt Certificati..."
+  - cert_Data_BI           (抽樣命中    8 筆 /  0.16%)
+      -> "...of data warehousing experience (Redshift or Snowflake). - 4+ years of experience with UNIX/Linux including basic commands and shell scripting. - 2+ years of experience with agile engineering practices. At Capital One, we offer comprehensive benefits that support your well-being. Visit our Careers website to learn more about our health, financial, and other benefits. Please note that Capital One is an equal opportunity employer committed to diversity and inclusion in the workplace. We do not discriminate based on sex, race, age, disability, religion, sexual orientation, gender identity, marital status, veteran status, or any other protected characteristic. We promote a drug-free workplace and consider qualified applicants with criminal histories in compliance with applicable laws. If you require an accommodation during the application process, please contact Capital One Recruiting. All information you provide will be kept confidential and used only to provide the necessary accommodations. For technical support or questions about our recruiting process, please email Careers@capitalone.com. Please be aware that Capital One Financial consists of multiple entities, and posted positions may be specific to certain locations. Thank you for considering a ca..."
+      -> "...ava, Python, and databases like Redshift and Snowflake. - Share your expertise and passion for technology by participating in internal and external communities and mentoring others. - Work with digital product managers to deliver cloud-based solutions that drive operational efficiencies. - Ensure code quality and adherence to enterprise standards through unit tests and code reviews. Basic qualifications for this position include a Bachelor's Degree, at least 8 years of application development experience, at least 2 years of experience in big data technologies, at least 1 year of experience with cloud computing (AWS, Microsoft Azure, or Google Cloud), and at least 4 years of people management experience. Preferred qualifications include AWS certification, experience in data warehousing, re..."
+  - cert_CAPM              (抽樣命中    7 筆 /  0.14%)
+      -> "...a plus Preferred PMI Certification - PMP or CAPM Benefits Health, Dental, Vision, Life, STD/L..."
+      -> "...) Certified Associate in Project Management (CAPM) or Project Management Professional (PMP) pr..."
+  - cert_OSCP              (抽樣命中    7 筆 /  0.14%)
+      -> "...) Offensive Security Certified Professional (OSCP) Preferred Qualifications Expertise in netwo..."
+      -> "...s Offensive Security Certified Professional (OSCP), Certified Information Systems Security Pro..."
+  - cert_RHCE_RHCSA        (抽樣命中    4 筆 /  0.08%)
+      -> "...b) Red Hat Certified Systems Administrator (RHCSA) c) Red Hat Certified Engineer (RHCE) Show m..."
+      -> "...s and servers Advanced vendor certification (RHCSA, RHCE, VMware, Storage) Work Location: The w..."
+  - cert_CKA_K8s           (抽樣命中    3 筆 /  0.06%)
+      -> "...rred Certifications : AWS Professional Level Certified Kubernetes Administrator (CKA) Security Focused (CASP,..."
+      -> "...Containerization: Kubernetes Administrator (CKA), Docker Certified Associate (DCA) Physical..."
+  - cert_Salesforce        (抽樣命中    3 筆 /  0.06%)
+      -> "...orm to the Legal Industry, (if not Lifty but Salesforce certified) Developed consistent best practices in orde..."
+      -> "...ish with advanced verbal and written skills. Salesforce Certified Platform Developer I required, additional ce..."
+  - cert_GCP               (抽樣命中    1 筆 /  0.02%)
+      -> "...xperience Highly Desirable Certification(s): Google Professional Cloud Architect AWS Solution Architect Professional Azure MC..."
+  - cert_SAP               (抽樣命中    1 筆 /  0.02%)
+      -> "...e or related field or equivalent experience. SAP Certified Application Associate with ERP preferred. Ef..."
+  - cert_ISO_42001         (抽樣命中    0 筆 /  0.00%)
+
+[美國年薪正則實測 (抽樣命中 533 筆) 前 12 筆實際原文片段抽檢]:
+  - 萃取區間 [$274,200-$387,100] | 原文: "annual US base salary range for this role is $274,200 - $387,100. For s"
+  - 萃取區間 [$90,000-$140,000 ] | 原文: "annual compensation range for this position is $90,000 - $140,000 (USD)"
+  - 萃取區間 [$122,200-$220,900] | 原文: "Pay Range: Pay Range $122,200.00 - $220,900.00 The Leidos pay range"
+  - 萃取區間 [$116,000-$174,100] | 原文: "Pay Range: $116,000.00 - $174,100.00"
+  - 萃取區間 [$110,000-$160,000] | 原文: "annual compensation range for this position is $110,000 - $160,000 (USD"
+  - 萃取區間 [$125,000-$150,000] | 原文: "annual salary for this position will be $125,000 - $150,000 annually. P"
+  - 萃取區間 [$100,000-$110,000] | 原文: "Salary Range: $100K to $110K"
+  - 萃取區間 [$225,000-$285,000] | 原文: "annual base salary range for this role is $225,000-$285,000 (USD) , whi"
+  - 萃取區間 [$125,000-$150,000] | 原文: "annual salary for this position will be $125,000 - $150,000 annually. P"
+  - 萃取區間 [$161,900-$184,800] | 原文: "range of $161,900 - $184,800 for Senior Machine Learning Engineer role"
+  - 萃取區間 [$120,000-$160,000] | 原文: "Salary of $120,000 - $160,000 + Benefits (Health, Dental, Vision, STLB)"
+  - 萃取區間 [$101,400-$183,300] | 原文: "Pay Range $101,400.00 - $183,300.00"
+
+[完成] Step 3-1 V2 效度稽核報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step3_1_V2_validity_report.txt

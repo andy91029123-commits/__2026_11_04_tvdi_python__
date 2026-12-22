@@ -1,0 +1,11 @@
+﻿A 全部,B 排除>1000小時,C 評價>=50,D 無卡牌,E B+C
+功能_Steam Trading Cards,功能_Steam Trading Cards,原價,原價,原價
+原價,原價,功能_Steam Trading Cards,成就數,功能_Steam Trading Cards
+上架天數,上架天數,成就數,上架天數,上架天數
+成就數,成就數,上架天數,功能_VR Only,成就數
+類型_Action,類型_Action,類型_Action,類型_Action,類型_Action
+類型_Strategy,類型_Strategy,DLC數,功能_Steam Cloud,類型_Strategy
+類型_Indie,DLC數,類型_Strategy,DLC數,功能_Steam Cloud
+功能_Steam Cloud,類型_Indie,語言數,類型_Strategy,DLC數
+類型_RPG,類型_RPG,類型_Indie,類型_RPG,功能_VR Only
+DLC數,功能_Steam Cloud,功能_Steam Cloud,語言數,類型_Indie

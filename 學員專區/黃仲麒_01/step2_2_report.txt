@@ -1,0 +1,66 @@
+開始執行 Step 2-2 欄位精簡、IT 靶區降維與職務家族驗證...
+
+Stage 1 [原始全量母體]: 1,348,454 筆
+Stage 2 [具備有效技能標籤之跨表交集]: 1,294,296 筆 (留存率 95.98%)
+Stage 3 [資訊與管理職類白名單過濾後]: 133,650 筆 (佔全母體 9.91%)
+
+=== 6 大資訊職務家族分佈統計 ===
+                                 筆數  佔比(%)
+job_family                                
+7_Other_IT (未分類緩衝池)           42166  31.55
+5_軟體工程與開發 (Software Dev)      29824  22.32
+1_專案與產品管理 (PM/Agile)          17149  12.83
+2_資訊安全與合規 (InfoSec)           16243  12.15
+4_雲端與基礎架構 (Cloud/Infra)        9849   7.37
+6_IT支援與系統維運 (IT Support/Ops)   9736   7.28
+3_數據與人工智慧 (Data/AI)            8683   6.50
+
+[分類覆蓋率檢核] 未分類緩衝池 (Other_IT) 佔比: 31.55%
+列出前 15 大未分類職稱供微調關鍵字或決定是否擴增為 7 類：
+title_lower
+engineering manager                      621
+project engineer                         560
+senior project engineer                  416
+quality engineer                         410
+senior systems engineer                  340
+windows engineer                         335
+process engineer                         329
+senior process engineer                  269
+controls engineer                        261
+senior windows engineer                  253
+senior engineer                          239
+25b information technology specialist    221
+senior quality engineer                  211
+senior geotechnical engineer             209
+senior product engineer                  166
+Name: count, dtype: int64
+
+=== 後續子分析規模預估 ===
+IT 職缺中位於美國境內 (United States) 筆數: 111,666 筆 (佔 IT 靶區 83.55%)
+
+=== IT 靶區前 20 大刊登公司分佈 (評估雇主純度) ===
+                                   職缺數  佔IT靶區(%)
+company                                         
+ClearanceJobs                     7378      5.52
+Jobs for Humanity                 3764      2.82
+Recruiting from Scratch           2904      2.17
+Epic                              2523      1.89
+Energy Jobline                    2250      1.68
+Dice                              1642      1.23
+HDR                               1627      1.22
+Stantec                           1140      0.85
+ClickJobs.io                      1106      0.83
+CyberCoders                       1000      0.75
+Northrop Grumman                   943      0.71
+Jobot                              810      0.61
+Michael Page                       612      0.46
+Amazon                             547      0.41
+Intellectt Inc                     516      0.39
+BLUE ORIGIN                        497      0.37
+Allied Universal                   432      0.32
+Raytheon                           389      0.29
+Liberty Personnel Services, Inc.   377      0.28
+Tesla                              374      0.28
+
+[完成] 降維後之 IT 資料集已匯出至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_cleaned_it_jobs.csv
+[完成] 報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_2_report.txt

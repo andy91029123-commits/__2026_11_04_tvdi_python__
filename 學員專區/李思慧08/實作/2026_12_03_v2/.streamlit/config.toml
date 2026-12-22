@@ -1,0 +1,39 @@
+# ML 建模工作台主題設定（淺色主畫面卡片 + 深海藍側邊欄）
+
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+codeBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#2563EB"
+borderColor = "#E2E8F0"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+headingFontSizes = ["28px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "2.5rem"
+chartCategoricalColors = ["#2563EB", "#D97706", "#059669", "#7C3AED", "#DC2626", "#0891B2"]
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F8FAFC"
+dataframeHeaderTextColor = "#334155"
+
+[theme.sidebar]
+backgroundColor = "#0B1628"
+secondaryBackgroundColor = "#16243D"
+codeBackgroundColor = "#1E293B"
+textColor = "#F8FAFC"
+borderColor = "#233554"
+primaryColor = "#3B82F6"
+linkColor = "#93C5FD"
+dataframeHeaderBackgroundColor = "#16243D"
+dataframeBorderColor = "#233554"

@@ -1,0 +1,181 @@
+開始執行 Step 3-2 (G1-B + G2-B 定案版)：45 項雙軌證照/標準萃取、純技能去重與分層美國年薪解析...
+
+載入 v4 唯一封板資料集: 72,700 筆 | 欄位: ['job_link', 'job_title', 'company', 'search_country', 'job_level', 'job_skills', 'job_family']
+
+=== 1. 純技能欄位 job_skills_pure 建構與詞頻分佈摘要 ===
+純技能不重複詞彙總數: 307,383 種
+  出現 >=  100 筆之純技能數: 1,905 種
+  出現 >=  300 筆之純技能數: 664 種
+  出現 >=  500 筆之純技能數: 432 種
+  出現 >= 1000 筆之純技能數: 200 種
+[Top 15 純技能檢核 (確認已排除學歷雜詞與重複證照詞，且保留核心技術與產業法規)]:
+   1. communication                : 26,709 筆 (36.74%)
+   2. problem solving              : 15,126 筆 (20.81%)
+   3. python                       : 14,828 筆 (20.40%)
+   4. project management           : 14,269 筆 (19.63%)
+   5. sql                          : 12,983 筆 (17.86%)
+   6. agile                        : 10,709 筆 (14.73%)
+   7. data analysis                : 10,699 筆 (14.72%)
+   8. aws                          : 10,285 筆 (14.15%)
+   9. java                         :  9,826 筆 (13.52%)
+  10. teamwork                     :  7,553 筆 (10.39%)
+  11. leadership                   :  7,284 筆 (10.02%)
+  12. troubleshooting              :  6,979 筆 ( 9.60%)
+  13. javascript                   :  6,756 筆 ( 9.29%)
+  14. azure                        :  6,590 筆 ( 9.06%)
+  15. software development         :  6,549 筆 ( 9.01%)
+[G2-B 產業法規留存檢核於 job_skills_pure]: {'hipaa': 381, 'pci-dss': 0, 'gdpr': 242, 'soc 2': 43, 'fedramp': 80}
+
+=== 2. 開始全量分塊串流掃描 5GB job_summary.csv (每 20 萬筆回報進度) ===
+5GB 全量掃描完成！共掃描 1,297,332 筆，成功比對 IT 招募長文 72,700 筆 (覆蓋率 100.00%)，總耗時 409.1 秒。
+
+=== 3. 雙口徑雙軌萃取整體增益對比 (job_skills 單軌 vs. 合併 5GB 長文) ===
+[口徑 1：36 項純個人證照]  8,153 筆 (11.21%) -> 9,764 筆 (13.43%) | 增益 1.20x
+[口徑 2： 9 項框架與標準]  4,705 筆 (6.47%) -> 5,339 筆 (7.34%) | 增益 1.13x
+[合併總計：45 項任一命中]  11,175 筆 (15.37%) -> 12,834 筆 (17.65%) | 增益 1.15x
+
+--- 36 項純個人執業證照 (cert_*) 雙軌捕獲明細 ---
+                  特徵欄位  僅Skills  合併長文後  佔母體(%)  增益倍率
+              cert_PMP     2114   2373    3.26  1.12
+            cert_CISSP     1779   2239    3.08  1.26
+  cert_CompTIA_SecPlus     1451   1800    2.48  1.24
+             cert_CCNA     1295   1743    2.40  1.35
+              cert_AWS     1016   1296    1.78  1.28
+             cert_CCNP      833   1144    1.57  1.37
+        cert_GIAC_GSEC      609    861    1.18  1.41
+             cert_CISM      620    820    1.13  1.32
+             cert_CISA      548    701    0.96  1.28
+        cert_MCSE_MCSA      471    577    0.79  1.23
+              cert_CEH      352    468    0.64  1.33
+  cert_CompTIA_NetPlus      400    454    0.62  1.14
+            cert_Azure      248    415    0.57  1.67
+       cert_VMware_VCP      341    411    0.57  1.21
+ cert_CompTIA_CySAPlus      296    404    0.56  1.36
+             cert_CCSP      283    372    0.51  1.31
+          cert_CSM_PSM      210    326    0.45  1.55
+             cert_CCIE      257    322    0.44  1.25
+ cert_CompTIA_CASPPlus      226    315    0.43  1.39
+    cert_CompTIA_APlus      284    313    0.43  1.10
+             cert_SSCP      206    299    0.41  1.45
+            cert_CRISC      173    207    0.28  1.20
+             cert_OSCP      117    157    0.22  1.34
+             cert_CAPM      108    125    0.17  1.16
+cert_CompTIA_CloudPlus       90    116    0.16  1.29
+   cert_CIPP_CIPM_CIPT       93    111    0.15  1.19
+       cert_RHCE_RHCSA       96    109    0.15  1.14
+          cert_PMI_ACP       81    102    0.14  1.26
+        cert_PgMP_PfMP       68     84    0.12  1.24
+          cert_Data_BI       35     77    0.11  2.20
+             cert_CSPO       49     68    0.09  1.39
+cert_CompTIA_LinuxPlus       59     68    0.09  1.15
+       cert_Salesforce       40     67    0.09  1.68
+          cert_CKA_K8s       25     41    0.06  1.64
+              cert_GCP       23     34    0.05  1.48
+              cert_SAP        7     10    0.01  1.43
+
+--- 9 項管理框架與合規標準 (std_*) 雙軌捕獲明細 ---
+         特徵欄位  僅Skills  合併長文後  佔母體(%)  增益倍率
+     std_ITIL     1685   1824    2.51  1.08
+     std_NIST     1345   1545    2.13  1.15
+     std_SAFe      780    928    1.28  1.19
+std_Six_Sigma      720    784    1.08  1.09
+std_ISO_27001      374    502    0.69  1.34
+  std_PRINCE2      216    274    0.38  1.27
+    std_TOGAF      221    236    0.32  1.07
+    std_COBIT      139    161    0.22  1.16
+std_ISO_42001        0      0    0.00   N/A
+
+=== 4. 各職務家族「純個人證照 vs. 管理框架/標準」滲透率對照 (%) ===
+                                總筆數  純個人證照比例  框架標準比例  任一命中比例
+job_family                                                  
+2_資訊安全與合規 (InfoSec)            4747    50.47   31.96   61.53
+4_雲端與基礎架構 (Cloud/Infra)       13485    21.65    6.19   24.97
+1_專案與產品管理 (PM/Agile)          11367    19.88    8.74   24.66
+6_IT支援與系統維運 (IT Support/Ops)  10521    11.19    9.21   17.75
+5_軟體工程與開發 (Software Dev)      23424     3.14    3.32    5.93
+3_數據與人工智慧 (Data/AI)            9156     3.01    2.71    5.31
+
+=== 5. 美國境內 IT 職缺年薪 EDA 摘要 (USD) ===
+美國 IT 靶區總數: 61,543 筆 | 成功萃取有效年薪: 7,635 筆 (萃取率 12.41%)
+
+[各職務家族美國年薪分佈 (USD)]:
+                              有效筆數       P25       中位數       平均數       P75
+job_family                                                                
+5_軟體工程與開發 (Software Dev)      2968  137500.0  170000.0  161758.0  185000.0
+3_數據與人工智慧 (Data/AI)           1168  117250.0  157990.0  160475.0  208000.0
+2_資訊安全與合規 (InfoSec)            407  114062.0  142002.0  148392.0  172025.0
+4_雲端與基礎架構 (Cloud/Infra)       1231  117500.0  137500.0  143312.0  167810.0
+1_專案與產品管理 (PM/Agile)          1252  107500.0  129258.0  139260.0  164216.0
+6_IT支援與系統維運 (IT Support/Ops)   609   75900.0   95000.0   98330.0  120000.0
+
+[依職級 (job_level) 分層對照：純個人證照 vs. 框架標準之美國年薪 (USD)]:
+                           有效筆數       中位數       平均數
+job_level  cert_std_group                          
+Associate  0_無目標證照與框架要求     417  125400.0  129808.0
+           1_僅含框架/標準         16  125200.0  126361.0
+           2_僅含純個人證照         35  125000.0  127435.0
+           3_同時含個人證照與框架標準     9  127500.0  119007.0
+Mid senior 0_無目標證照與框架要求    6085  152500.0  153946.0
+           1_僅含框架/標準        205  130000.0  130689.0
+           2_僅含純個人證照        681  126800.0  130225.0
+           3_同時含個人證照與框架標準   187  132323.0  131874.0
+
+=== 6. 新增 14 項與修補 4 項規則之 5GB 長文 KWIC 效度抽檢 (每項最多 2 條原文) ===
+  - cert_Azure               (抽檢顯示 2 條 / 全量雙軌命中 415 筆)
+      -> "...ysOps Administrator Associate Certification. Azure Administrator Associate, Developer Associate, Develops Sol..."
+      -> "...olutions Architect, Azure Security Engineer, Azure Solutions Architect DoD 8570 IAT/IAM Level II or III certificati..."
+  - cert_CCIE                (抽檢顯示 2 條 / 全量雙軌命中 322 筆)
+      -> "...stems integrator Presales experience CCNP or CCIE Wireless Education And Experience Bachelor's..."
+      -> "...y certifications such as CCDA, CCSP, CCNP or CCIE preferred Show more Show less..."
+  - cert_CIPP_CIPM_CIPT      (抽檢顯示 2 條 / 全量雙軌命中 111 筆)
+      -> "...l certifications such as: CISM, CISSP, CISA, CIPP, CEH. At least one is required. Additional p..."
+      -> "...pline CPA, CA, CISA, CISSP, CISM, CBCP, CIA, CIPP, CGEIT certification is desired; non-certifi..."
+  - cert_CSPO                (抽檢顯示 2 條 / 全量雙軌命中 68 筆)
+      -> "...ispersed environment Certified Scrum Master, Certified Scrum Product Owner, Agile Certified Practitioner, SAFe Program..."
+      -> "...grations Product owner certifications (e.g., Certified Scrum Product Owner) is a plus. Microsoft Office Suite: ERP syst..."
+  - cert_CompTIA_CASPPlus    (抽檢顯示 2 條 / 全量雙軌命中 315 筆)
+      -> "...ms Security Professional (CISSP) Certificate CompTIA Advanced Security Practitioner (CASP) Certificate Certified Information Sys..."
+      -> "...rnetes Administrator (CKA) Security Focused (CASP, CISSP) Travel : This is a fully remote posi..."
+  - cert_CompTIA_CloudPlus   (抽檢顯示 2 條 / 全量雙軌命中 116 筆)
+      -> "...tificate of Cloud Security Knowledge (CCSK), CompTIA Cloud+, Certified Cloud Security Professional (CCSP..."
+      -> ".... One of the following (for ISP): oCEH oCFR oCloud+ oGICSP oSSCP Excellent problem-solving and c..."
+  - cert_CompTIA_CySAPlus    (抽檢顯示 2 條 / 全量雙軌命中 404 筆)
+      -> "...equired (e.g., Security + CE, CCNA Security, CySA+, GICSP, GSEC, CND, SSCP) Desired Certificati..."
+      -> "...TIA Security+ CompTIA Cybersecurity Analyst (CySA+) GS-7 Qualification Requirements You may mee..."
+  - cert_CompTIA_LinuxPlus   (抽檢顯示 2 條 / 全量雙軌命中 68 筆)
+      -> ".... Hold current CompTIA A+, CompTIA Network+, CompTIA Linux+, CompTIA Security+ or equivalent certificati..."
+      -> "...GIAC Certified Unix Security Administrator, Linux+ (CompTIA Linux+ Powered by LPI), LPI (Linux..."
+  - cert_Data_BI             (抽檢顯示 2 條 / 全量雙軌命中 77 筆)
+      -> "...ce standards. Relevant certifications (e.g., Microsoft Certified: Azure Database Administrator Associate) are advantageou..."
+      -> "...desirable Cloud certification, Databricks or snowflake Certification is plus Experience in evaluating software es..."
+  - cert_GCP                 (抽檢顯示 2 條 / 全量雙軌命中 34 筆)
+      -> "...xperience Highly Desirable Certification(s): Google Professional Cloud Architect AWS Solution Architect Professional Azure MC..."
+      -> "...iate. Microsoft Azure — Solutions Architect. Google Cloud Certified — Professional Cloud Architect. Show more Sh..."
+  - cert_MCSE_MCSA           (抽檢顯示 2 條 / 全量雙軌命中 577 筆)
+      -> "...s will be given first consideration, such as MCSE or MCITP in Enterprise and Server Administra..."
+      -> "...rosoft Azure/Amazon web services experience. MCSE/MCSA Windows Server. Citrix Virtual Apps and..."
+  - cert_PMI_ACP             (抽檢顯示 2 條 / 全量雙軌命中 102 筆)
+      -> "...ification Scrum Master, Scrum Product Owner, Agile Certified Practitioner, SAFe Program Consultant (SPC) ou Project Ma..."
+      -> "...ry. Project management certifications (e.g., PMI-ACP, PMP, Certified ScrumMaster) Experience mana..."
+  - cert_PgMP_PfMP           (抽檢顯示 2 條 / 全量雙軌命中 84 筆)
+      -> "...tification in program management (e.g., PMP, PgMP). Previous experience in managing contracts..."
+      -> "...Management Professional certifications; PMP, PgMP, PfMP. Typically, a minimum of 10-16 years o..."
+  - cert_SSCP                (抽檢顯示 2 條 / 全量雙軌命中 299 筆)
+      -> "...fessional certifications such as: CIST, PMP, SSCP are a plus. Minimum of five (5) years cybers..."
+      -> "...T Level II or higher (Security+, GSEC, SCNP, SSCP, CISSP, CISA, GSE, SCNA, CCNP, or CCNA) Abil..."
+  - std_COBIT                (抽檢顯示 2 條 / 全量雙軌命中 161 筆)
+      -> "...t / operational IT audit IT general controls COBIT framework Information security / cyber frame..."
+      -> "...ules and various security frameworks such as COBIT, HITRUST, ISO, NIST, and PCI Experience with..."
+  - std_NIST                 (抽檢顯示 2 條 / 全量雙軌命中 1,545 筆)
+      -> "...r functional teams is required. Knowledge of NIST Cyber Security Framework. In-depth knowledge..."
+      -> "...intenance under industry standards including NIST-800 171 and CMMC 2.0. Other duties as requir..."
+  - std_SAFe                 (抽檢顯示 2 條 / 全量雙軌命中 928 筆)
+      -> "...join a high performing agile team using the Scaled Agile Framework (SAFe) methodology in Annapolis Junction, MD..."
+      -> "...Product Owner, Agile Certified Practitioner, SAFe Program Consultant (SPC) ou Project Manageme..."
+  - std_TOGAF                (抽檢顯示 2 條 / 全量雙軌命中 236 筆)
+      -> "..., and corporate technology and trends (e.g., TOGAF, ITIL, BIZBOK, CBA cloud architectures, etc...."
+      -> "...review using EA frameworks and methods e.g. TOGAF, MODAF; Government digital service approache..."
+
+[完成] Step 3 強化特徵資料集已匯出至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step3_enriched_it_jobs.csv
+[完成] 總筆數: 72,700 筆 | 總欄位數: 61 欄
+[完成] 報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step3_2_full_report.txt

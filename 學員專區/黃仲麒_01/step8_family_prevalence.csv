@@ -1,0 +1,241 @@
+﻿job_family,feature_type,rank,feature_name,job_count,family_total_jobs,prevalence_pct
+1_專案與產品管理 (PM/Agile),skill,1,project management,6545,11367,57.58
+1_專案與產品管理 (PM/Agile),skill,2,communication,6191,11367,54.46
+1_專案與產品管理 (PM/Agile),skill,3,problem solving,3314,11367,29.15
+1_專案與產品管理 (PM/Agile),skill,4,leadership,2719,11367,23.92
+1_專案與產品管理 (PM/Agile),skill,5,risk management,2039,11367,17.94
+1_專案與產品管理 (PM/Agile),skill,6,data analysis,1851,11367,16.28
+1_專案與產品管理 (PM/Agile),skill,7,agile,1836,11367,16.15
+1_專案與產品管理 (PM/Agile),skill,8,microsoft office,1550,11367,13.64
+1_專案與產品管理 (PM/Agile),skill,9,program management,1465,11367,12.89
+1_專案與產品管理 (PM/Agile),skill,10,collaboration,1449,11367,12.75
+1_專案與產品管理 (PM/Agile),skill,11,stakeholder management,1313,11367,11.55
+1_專案與產品管理 (PM/Agile),skill,12,teamwork,1284,11367,11.3
+1_專案與產品管理 (PM/Agile),skill,13,time management,1197,11367,10.53
+1_專案與產品管理 (PM/Agile),skill,14,analytical skills,1195,11367,10.51
+1_專案與產品管理 (PM/Agile),skill,15,product management,1119,11367,9.84
+1_專案與產品管理 (PM/Agile),skill,16,change management,1103,11367,9.7
+1_專案與產品管理 (PM/Agile),skill,17,engineering,1080,11367,9.5
+1_專案與產品管理 (PM/Agile),skill,18,budgeting,1070,11367,9.41
+1_專案與產品管理 (PM/Agile),skill,19,interpersonal skills,1029,11367,9.05
+1_專案與產品管理 (PM/Agile),skill,20,attention to detail,1029,11367,9.05
+1_專案與產品管理 (PM/Agile),cert_std,1,cert_count,2260,11367,19.88
+1_專案與產品管理 (PM/Agile),cert_std,2,cert_PMP,1979,11367,17.41
+1_專案與產品管理 (PM/Agile),cert_std,3,std_count,993,11367,8.74
+1_專案與產品管理 (PM/Agile),cert_std,4,std_Six_Sigma,366,11367,3.22
+1_專案與產品管理 (PM/Agile),cert_std,5,std_ITIL,245,11367,2.16
+1_專案與產品管理 (PM/Agile),cert_std,6,cert_CSM_PSM,226,11367,1.99
+1_專案與產品管理 (PM/Agile),cert_std,7,std_SAFe,213,11367,1.87
+1_專案與產品管理 (PM/Agile),cert_std,8,std_PRINCE2,192,11367,1.69
+1_專案與產品管理 (PM/Agile),cert_std,9,cert_PMI_ACP,97,11367,0.85
+1_專案與產品管理 (PM/Agile),cert_std,10,cert_CAPM,83,11367,0.73
+1_專案與產品管理 (PM/Agile),cert_std,11,cert_PgMP_PfMP,78,11367,0.69
+1_專案與產品管理 (PM/Agile),cert_std,12,cert_CISSP,63,11367,0.55
+1_專案與產品管理 (PM/Agile),cert_std,13,cert_CSPO,47,11367,0.41
+1_專案與產品管理 (PM/Agile),cert_std,14,std_NIST,45,11367,0.4
+1_專案與產品管理 (PM/Agile),cert_std,15,cert_CISA,33,11367,0.29
+1_專案與產品管理 (PM/Agile),cert_std,16,cert_CompTIA_SecPlus,33,11367,0.29
+1_專案與產品管理 (PM/Agile),cert_std,17,std_ISO_27001,33,11367,0.29
+1_專案與產品管理 (PM/Agile),cert_std,18,cert_AWS,27,11367,0.24
+1_專案與產品管理 (PM/Agile),cert_std,19,cert_CCNA,25,11367,0.22
+1_專案與產品管理 (PM/Agile),cert_std,20,cert_CISM,21,11367,0.18
+2_資訊安全與合規 (InfoSec),skill,1,cybersecurity,1863,4747,39.25
+2_資訊安全與合規 (InfoSec),skill,2,communication,1383,4747,29.13
+2_資訊安全與合規 (InfoSec),skill,3,information security,954,4747,20.1
+2_資訊安全與合規 (InfoSec),skill,4,incident response,862,4747,18.16
+2_資訊安全與合規 (InfoSec),skill,5,risk management,778,4747,16.39
+2_資訊安全與合規 (InfoSec),skill,6,network security,668,4747,14.07
+2_資訊安全與合規 (InfoSec),skill,7,penetration testing,660,4747,13.9
+2_資訊安全與合規 (InfoSec),skill,8,project management,614,4747,12.93
+2_資訊安全與合規 (InfoSec),skill,9,problem solving,613,4747,12.91
+2_資訊安全與合規 (InfoSec),skill,10,computer science,605,4747,12.74
+2_資訊安全與合規 (InfoSec),skill,11,aws,597,4747,12.58
+2_資訊安全與合規 (InfoSec),skill,12,vulnerability management,553,4747,11.65
+2_資訊安全與合規 (InfoSec),skill,13,azure,502,4747,10.58
+2_資訊安全與合規 (InfoSec),skill,14,python,484,4747,10.2
+2_資訊安全與合規 (InfoSec),skill,15,cloud security,469,4747,9.88
+2_資訊安全與合規 (InfoSec),skill,16,siem,464,4747,9.77
+2_資訊安全與合規 (InfoSec),skill,17,data analysis,429,4747,9.04
+2_資訊安全與合規 (InfoSec),skill,18,risk assessment,417,4747,8.78
+2_資訊安全與合規 (InfoSec),skill,19,agile,413,4747,8.7
+2_資訊安全與合規 (InfoSec),skill,20,linux,408,4747,8.59
+2_資訊安全與合規 (InfoSec),cert_std,1,cert_count,2396,4747,50.47
+2_資訊安全與合規 (InfoSec),cert_std,2,cert_CISSP,1654,4747,34.84
+2_資訊安全與合規 (InfoSec),cert_std,3,std_count,1517,4747,31.96
+2_資訊安全與合規 (InfoSec),cert_std,4,std_NIST,1203,4747,25.34
+2_資訊安全與合規 (InfoSec),cert_std,5,cert_CISM,708,4747,14.91
+2_資訊安全與合規 (InfoSec),cert_std,6,cert_CompTIA_SecPlus,640,4747,13.48
+2_資訊安全與合規 (InfoSec),cert_std,7,cert_GIAC_GSEC,576,4747,12.13
+2_資訊安全與合規 (InfoSec),cert_std,8,cert_CISA,479,4747,10.09
+2_資訊安全與合規 (InfoSec),cert_std,9,cert_AWS,398,4747,8.38
+2_資訊安全與合規 (InfoSec),cert_std,10,cert_CEH,390,4747,8.22
+2_資訊安全與合規 (InfoSec),cert_std,11,std_ISO_27001,287,4747,6.05
+2_資訊安全與合規 (InfoSec),cert_std,12,cert_CCSP,277,4747,5.84
+2_資訊安全與合規 (InfoSec),cert_std,13,cert_CompTIA_CySAPlus,243,4747,5.12
+2_資訊安全與合規 (InfoSec),cert_std,14,std_ITIL,232,4747,4.89
+2_資訊安全與合規 (InfoSec),cert_std,15,cert_CRISC,189,4747,3.98
+2_資訊安全與合規 (InfoSec),cert_std,16,cert_CCNA,150,4747,3.16
+2_資訊安全與合規 (InfoSec),cert_std,17,cert_CompTIA_CASPPlus,145,4747,3.05
+2_資訊安全與合規 (InfoSec),cert_std,18,cert_OSCP,135,4747,2.84
+2_資訊安全與合規 (InfoSec),cert_std,19,cert_CCNP,118,4747,2.49
+2_資訊安全與合規 (InfoSec),cert_std,20,std_COBIT,106,4747,2.23
+3_數據與人工智慧 (Data/AI),skill,1,python,4948,9156,54.04
+3_數據與人工智慧 (Data/AI),skill,2,sql,4413,9156,48.2
+3_數據與人工智慧 (Data/AI),skill,3,data analysis,4084,9156,44.6
+3_數據與人工智慧 (Data/AI),skill,4,communication,3531,9156,38.56
+3_數據與人工智慧 (Data/AI),skill,5,machine learning,3006,9156,32.83
+3_數據與人工智慧 (Data/AI),skill,6,data visualization,2645,9156,28.89
+3_數據與人工智慧 (Data/AI),skill,7,tableau,2077,9156,22.68
+3_數據與人工智慧 (Data/AI),skill,8,problem solving,2001,9156,21.85
+3_數據與人工智慧 (Data/AI),skill,9,power bi,1815,9156,19.82
+3_數據與人工智慧 (Data/AI),skill,10,data science,1777,9156,19.41
+3_數據與人工智慧 (Data/AI),skill,11,r,1642,9156,17.93
+3_數據與人工智慧 (Data/AI),skill,12,aws,1622,9156,17.72
+3_數據與人工智慧 (Data/AI),skill,13,java,1581,9156,17.27
+3_數據與人工智慧 (Data/AI),skill,14,business intelligence,1459,9156,15.93
+3_數據與人工智慧 (Data/AI),skill,15,data engineering,1437,9156,15.69
+3_數據與人工智慧 (Data/AI),skill,16,data modeling,1351,9156,14.76
+3_數據與人工智慧 (Data/AI),skill,17,data warehousing,1309,9156,14.3
+3_數據與人工智慧 (Data/AI),skill,18,project management,1267,9156,13.84
+3_數據與人工智慧 (Data/AI),skill,19,spark,1236,9156,13.5
+3_數據與人工智慧 (Data/AI),skill,20,azure,1149,9156,12.55
+3_數據與人工智慧 (Data/AI),cert_std,1,cert_count,276,9156,3.01
+3_數據與人工智慧 (Data/AI),cert_std,2,std_count,248,9156,2.71
+3_數據與人工智慧 (Data/AI),cert_std,3,cert_AWS,89,9156,0.97
+3_數據與人工智慧 (Data/AI),cert_std,4,std_Six_Sigma,71,9156,0.78
+3_數據與人工智慧 (Data/AI),cert_std,5,cert_Data_BI,55,9156,0.6
+3_數據與人工智慧 (Data/AI),cert_std,6,std_SAFe,50,9156,0.55
+3_數據與人工智慧 (Data/AI),cert_std,7,std_ITIL,46,9156,0.5
+3_數據與人工智慧 (Data/AI),cert_std,8,std_PRINCE2,44,9156,0.48
+3_數據與人工智慧 (Data/AI),cert_std,9,cert_PMP,31,9156,0.34
+3_數據與人工智慧 (Data/AI),cert_std,10,cert_Azure,28,9156,0.31
+3_數據與人工智慧 (Data/AI),cert_std,11,cert_CISA,25,9156,0.27
+3_數據與人工智慧 (Data/AI),cert_std,12,std_ISO_27001,24,9156,0.26
+3_數據與人工智慧 (Data/AI),cert_std,13,cert_CompTIA_SecPlus,22,9156,0.24
+3_數據與人工智慧 (Data/AI),cert_std,14,std_TOGAF,22,9156,0.24
+3_數據與人工智慧 (Data/AI),cert_std,15,cert_CISSP,20,9156,0.22
+3_數據與人工智慧 (Data/AI),cert_std,16,cert_CCNP,12,9156,0.13
+3_數據與人工智慧 (Data/AI),cert_std,17,cert_Salesforce,11,9156,0.12
+3_數據與人工智慧 (Data/AI),cert_std,18,cert_CISM,9,9156,0.1
+3_數據與人工智慧 (Data/AI),cert_std,19,cert_GIAC_GSEC,8,9156,0.09
+3_數據與人工智慧 (Data/AI),cert_std,20,cert_CCNA,8,9156,0.09
+4_雲端與基礎架構 (Cloud/Infra),skill,1,communication,3612,13485,26.79
+4_雲端與基礎架構 (Cloud/Infra),skill,2,python,2914,13485,21.61
+4_雲端與基礎架構 (Cloud/Infra),skill,3,troubleshooting,2564,13485,19.01
+4_雲端與基礎架構 (Cloud/Infra),skill,4,aws,2469,13485,18.31
+4_雲端與基礎架構 (Cloud/Infra),skill,5,problem solving,1899,13485,14.08
+4_雲端與基礎架構 (Cloud/Infra),skill,6,azure,1781,13485,13.21
+4_雲端與基礎架構 (Cloud/Infra),skill,7,systems engineering,1761,13485,13.06
+4_雲端與基礎架構 (Cloud/Infra),skill,8,ansible,1746,13485,12.95
+4_雲端與基礎架構 (Cloud/Infra),skill,9,linux,1656,13485,12.28
+4_雲端與基礎架構 (Cloud/Infra),skill,10,devops,1563,13485,11.59
+4_雲端與基礎架構 (Cloud/Infra),skill,11,kubernetes,1559,13485,11.56
+4_雲端與基礎架構 (Cloud/Infra),skill,12,project management,1516,13485,11.24
+4_雲端與基礎架構 (Cloud/Infra),skill,13,powershell,1493,13485,11.07
+4_雲端與基礎架構 (Cloud/Infra),skill,14,dns,1420,13485,10.53
+4_雲端與基礎架構 (Cloud/Infra),skill,15,security,1358,13485,10.07
+4_雲端與基礎架構 (Cloud/Infra),skill,16,sql,1313,13485,9.74
+4_雲端與基礎架構 (Cloud/Infra),skill,17,terraform,1309,13485,9.71
+4_雲端與基礎架構 (Cloud/Infra),skill,18,java,1303,13485,9.66
+4_雲端與基礎架構 (Cloud/Infra),skill,19,automation,1273,13485,9.44
+4_雲端與基礎架構 (Cloud/Infra),skill,20,docker,1204,13485,8.93
+4_雲端與基礎架構 (Cloud/Infra),cert_std,1,cert_count,2919,13485,21.65
+4_雲端與基礎架構 (Cloud/Infra),cert_std,2,cert_CCNA,1284,13485,9.52
+4_雲端與基礎架構 (Cloud/Infra),cert_std,3,cert_CCNP,920,13485,6.82
+4_雲端與基礎架構 (Cloud/Infra),cert_std,4,std_count,835,13485,6.19
+4_雲端與基礎架構 (Cloud/Infra),cert_std,5,cert_AWS,533,13485,3.95
+4_雲端與基礎架構 (Cloud/Infra),cert_std,6,cert_CompTIA_SecPlus,502,13485,3.72
+4_雲端與基礎架構 (Cloud/Infra),cert_std,7,std_ITIL,460,13485,3.41
+4_雲端與基礎架構 (Cloud/Infra),cert_std,8,cert_VMware_VCP,321,13485,2.38
+4_雲端與基礎架構 (Cloud/Infra),cert_std,9,cert_CISSP,284,13485,2.11
+4_雲端與基礎架構 (Cloud/Infra),cert_std,10,cert_MCSE_MCSA,260,13485,1.93
+4_雲端與基礎架構 (Cloud/Infra),cert_std,11,cert_CCIE,237,13485,1.76
+4_雲端與基礎架構 (Cloud/Infra),cert_std,12,cert_Azure,207,13485,1.54
+4_雲端與基礎架構 (Cloud/Infra),cert_std,13,std_SAFe,160,13485,1.19
+4_雲端與基礎架構 (Cloud/Infra),cert_std,14,cert_GIAC_GSEC,151,13485,1.12
+4_雲端與基礎架構 (Cloud/Infra),cert_std,15,std_NIST,151,13485,1.12
+4_雲端與基礎架構 (Cloud/Infra),cert_std,16,cert_SSCP,124,13485,0.92
+4_雲端與基礎架構 (Cloud/Infra),cert_std,17,cert_CompTIA_NetPlus,114,13485,0.85
+4_雲端與基礎架構 (Cloud/Infra),cert_std,18,cert_CompTIA_CySAPlus,99,13485,0.73
+4_雲端與基礎架構 (Cloud/Infra),cert_std,19,cert_CISA,87,13485,0.65
+4_雲端與基礎架構 (Cloud/Infra),cert_std,20,cert_CompTIA_CASPPlus,78,13485,0.58
+5_軟體工程與開發 (Software Dev),skill,1,communication,7095,23424,30.29
+5_軟體工程與開發 (Software Dev),skill,2,java,6295,23424,26.87
+5_軟體工程與開發 (Software Dev),skill,3,python,5655,23424,24.14
+5_軟體工程與開發 (Software Dev),skill,4,javascript,5429,23424,23.18
+5_軟體工程與開發 (Software Dev),skill,5,agile,5034,23424,21.49
+5_軟體工程與開發 (Software Dev),skill,6,sql,4984,23424,21.28
+5_軟體工程與開發 (Software Dev),skill,7,aws,4963,23424,21.19
+5_軟體工程與開發 (Software Dev),skill,8,problem solving,4474,23424,19.1
+5_軟體工程與開發 (Software Dev),skill,9,software engineering,3980,23424,16.99
+5_軟體工程與開發 (Software Dev),skill,10,software development,3946,23424,16.85
+5_軟體工程與開發 (Software Dev),skill,11,docker,3064,23424,13.08
+5_軟體工程與開發 (Software Dev),skill,12,kubernetes,3048,23424,13.01
+5_軟體工程與開發 (Software Dev),skill,13,git,3042,23424,12.99
+5_軟體工程與開發 (Software Dev),skill,14,c#,2772,23424,11.83
+5_軟體工程與開發 (Software Dev),skill,15,react,2662,23424,11.36
+5_軟體工程與開發 (Software Dev),skill,16,c++,2573,23424,10.98
+5_軟體工程與開發 (Software Dev),skill,17,typescript,2477,23424,10.57
+5_軟體工程與開發 (Software Dev),skill,18,azure,2467,23424,10.53
+5_軟體工程與開發 (Software Dev),skill,19,html,2440,23424,10.42
+5_軟體工程與開發 (Software Dev),skill,20,css,2420,23424,10.33
+5_軟體工程與開發 (Software Dev),cert_std,1,std_count,777,23424,3.32
+5_軟體工程與開發 (Software Dev),cert_std,2,cert_count,736,23424,3.14
+5_軟體工程與開發 (Software Dev),cert_std,3,std_SAFe,315,23424,1.34
+5_軟體工程與開發 (Software Dev),cert_std,4,cert_AWS,222,23424,0.95
+5_軟體工程與開發 (Software Dev),cert_std,5,cert_CompTIA_SecPlus,215,23424,0.92
+5_軟體工程與開發 (Software Dev),cert_std,6,std_ITIL,215,23424,0.92
+5_軟體工程與開發 (Software Dev),cert_std,7,std_TOGAF,158,23424,0.67
+5_軟體工程與開發 (Software Dev),cert_std,8,cert_CISSP,99,23424,0.42
+5_軟體工程與開發 (Software Dev),cert_std,9,std_Six_Sigma,69,23424,0.29
+5_軟體工程與開發 (Software Dev),cert_std,10,cert_Azure,52,23424,0.22
+5_軟體工程與開發 (Software Dev),cert_std,11,std_NIST,49,23424,0.21
+5_軟體工程與開發 (Software Dev),cert_std,12,std_ISO_27001,47,23424,0.2
+5_軟體工程與開發 (Software Dev),cert_std,13,cert_Salesforce,42,23424,0.18
+5_軟體工程與開發 (Software Dev),cert_std,14,cert_PMP,41,23424,0.18
+5_軟體工程與開發 (Software Dev),cert_std,15,cert_CCNA,41,23424,0.18
+5_軟體工程與開發 (Software Dev),cert_std,16,cert_CSM_PSM,39,23424,0.17
+5_軟體工程與開發 (Software Dev),cert_std,17,cert_MCSE_MCSA,35,23424,0.15
+5_軟體工程與開發 (Software Dev),cert_std,18,cert_CompTIA_CASPPlus,32,23424,0.14
+5_軟體工程與開發 (Software Dev),cert_std,19,cert_GIAC_GSEC,31,23424,0.13
+5_軟體工程與開發 (Software Dev),cert_std,20,cert_CCNP,27,23424,0.12
+6_IT支援與系統維運 (IT Support/Ops),skill,1,communication,4897,10521,46.55
+6_IT支援與系統維運 (IT Support/Ops),skill,2,problem solving,2825,10521,26.85
+6_IT支援與系統維運 (IT Support/Ops),skill,3,project management,2563,10521,24.36
+6_IT支援與系統維運 (IT Support/Ops),skill,4,data analysis,2096,10521,19.92
+6_IT支援與系統維運 (IT Support/Ops),skill,5,business analysis,2062,10521,19.6
+6_IT支援與系統維運 (IT Support/Ops),skill,6,troubleshooting,2036,10521,19.35
+6_IT支援與系統維運 (IT Support/Ops),skill,7,sql,1547,10521,14.7
+6_IT支援與系統維運 (IT Support/Ops),skill,8,analytical skills,1494,10521,14.2
+6_IT支援與系統維運 (IT Support/Ops),skill,9,teamwork,1476,10521,14.03
+6_IT支援與系統維運 (IT Support/Ops),skill,10,customer service,1337,10521,12.71
+6_IT支援與系統維運 (IT Support/Ops),skill,11,microsoft office,1240,10521,11.79
+6_IT支援與系統維運 (IT Support/Ops),skill,12,agile,1225,10521,11.64
+6_IT支援與系統維運 (IT Support/Ops),skill,13,attention to detail,1126,10521,10.7
+6_IT支援與系統維運 (IT Support/Ops),skill,14,computer science,997,10521,9.48
+6_IT支援與系統維運 (IT Support/Ops),skill,15,documentation,942,10521,8.95
+6_IT支援與系統維運 (IT Support/Ops),skill,16,requirements gathering,940,10521,8.93
+6_IT支援與系統維運 (IT Support/Ops),skill,17,active directory,902,10521,8.57
+6_IT支援與系統維運 (IT Support/Ops),skill,18,collaboration,885,10521,8.41
+6_IT支援與系統維運 (IT Support/Ops),skill,19,interpersonal skills,869,10521,8.26
+6_IT支援與系統維運 (IT Support/Ops),skill,20,time management,822,10521,7.81
+6_IT支援與系統維運 (IT Support/Ops),cert_std,1,cert_count,1177,10521,11.19
+6_IT支援與系統維運 (IT Support/Ops),cert_std,2,std_count,969,10521,9.21
+6_IT支援與系統維運 (IT Support/Ops),cert_std,3,std_ITIL,626,10521,5.95
+6_IT支援與系統維運 (IT Support/Ops),cert_std,4,cert_CompTIA_SecPlus,388,10521,3.69
+6_IT支援與系統維運 (IT Support/Ops),cert_std,5,cert_CompTIA_APlus,261,10521,2.48
+6_IT支援與系統維運 (IT Support/Ops),cert_std,6,cert_MCSE_MCSA,239,10521,2.27
+6_IT支援與系統維運 (IT Support/Ops),cert_std,7,cert_CCNA,235,10521,2.23
+6_IT支援與系統維運 (IT Support/Ops),cert_std,8,cert_CompTIA_NetPlus,231,10521,2.2
+6_IT支援與系統維運 (IT Support/Ops),cert_std,9,cert_PMP,154,10521,1.46
+6_IT支援與系統維運 (IT Support/Ops),cert_std,10,std_Six_Sigma,154,10521,1.46
+6_IT支援與系統維運 (IT Support/Ops),cert_std,11,cert_CISSP,119,10521,1.13
+6_IT支援與系統維運 (IT Support/Ops),cert_std,12,std_SAFe,102,10521,0.97
+6_IT支援與系統維運 (IT Support/Ops),cert_std,13,std_NIST,89,10521,0.85
+6_IT支援與系統維運 (IT Support/Ops),cert_std,14,cert_GIAC_GSEC,86,10521,0.82
+6_IT支援與系統維運 (IT Support/Ops),cert_std,15,cert_SSCP,63,10521,0.6
+6_IT支援與系統維運 (IT Support/Ops),cert_std,16,cert_CCNP,57,10521,0.54
+6_IT支援與系統維運 (IT Support/Ops),cert_std,17,cert_CISA,55,10521,0.52
+6_IT支援與系統維運 (IT Support/Ops),cert_std,18,cert_VMware_VCP,55,10521,0.52
+6_IT支援與系統維運 (IT Support/Ops),cert_std,19,std_ISO_27001,48,10521,0.46
+6_IT支援與系統維運 (IT Support/Ops),cert_std,20,cert_Azure,46,10521,0.44

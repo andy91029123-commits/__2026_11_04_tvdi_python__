@@ -1,0 +1,56 @@
+開始執行 Step 2-2 (v2 精準純化版) 欄位精簡、IT 靶區降維與職務家族驗證...
+
+Stage 1 [原始全量母體]: 1,348,454 筆
+Stage 2 [具備有效技能標籤之跨表交集]: 1,294,296 筆 (留存率 95.98%)
+Stage 3 [精準 IT 白名單與非資訊雜訊排除後]: 83,015 筆 (佔全母體 6.16%)
+
+=== 6 大資訊職務家族分佈統計 (v2 純化版) ===
+                                 筆數  佔比(%)
+job_family                                
+5_軟體工程與開發 (Software Dev)      23467  28.27
+1_專案與產品管理 (PM/Agile)          20100  24.21
+4_雲端與基礎架構 (Cloud/Infra)       13515  16.28
+6_IT支援與系統維運 (IT Support/Ops)  10839  13.06
+3_數據與人工智慧 (Data/AI)            9169  11.04
+2_資訊安全與合規 (InfoSec)            4488   5.41
+7_Other_IT (未分類緩衝池)            1437   1.73
+
+[分類覆蓋率檢核] 未分類緩衝池 (Other_IT) 佔比: 1.73%
+前 15 大未分類職稱 (供檢視殘餘緩衝池):
+title_lower
+professional practice - senior manager, technology risk & financial audit it              68
+senior it engineer                                                                        21
+pepi manager - it m&a (open to all us locations)                                          10
+head of it                                                                                10
+it applications manager                                                                   10
+it engineer                                                                                9
+it security manager                                                                        9
+it systems manager                                                                         7
+it platform admin iv                                                                       7
+it project coordinator                                                                     7
+it procurement specialist advisor                                                          7
+it service manager                                                                         7
+it account executive                                                                       7
+account director - it reseller                                                             6
+volunteer: will you help someone when they need it most? volunteer on a disaster team!     6
+Name: count, dtype: int64
+
+=== 各職務家族前 5 大職稱純度抽檢 ===
+
+[1_專案與產品管理 (PM/Agile)] (共 20,100 筆): {'project manager': 1120, 'senior project manager': 1049, 'engineering manager': 614, 'assistant project manager': 605, 'audit manager': 308}
+
+[2_資訊安全與合規 (InfoSec)] (共 4,488 筆): {'information technology (it) specialist (security - infosec)': 148, 'senior manager, information security office consultant': 111, 'manager, information security office consultant (threat modeling)': 101, 'information security analyst': 94, 'security engineer': 91}
+
+[3_數據與人工智慧 (Data/AI)] (共 9,169 筆): {'senior data engineer': 288, 'senior data analyst': 165, 'data engineer': 150, 'data analyst': 140, 'data scientist': 128}
+
+[4_雲端與基礎架構 (Cloud/Infra)] (共 13,515 筆): {'senior network engineer': 478, 'network engineer': 412, 'windows engineer': 335, 'senior systems engineer': 333, 'senior windows engineer': 253}
+
+[5_軟體工程與開發 (Software Dev)] (共 23,467 筆): {'senior software engineer': 954, 'software engineer': 314, 'senior embedded software engineer': 286, 'senior backend engineer': 204, 'lead software engineer': 186}
+
+[6_IT支援與系統維運 (IT Support/Ops)] (共 10,839 筆): {'business analyst': 999, '25b information technology specialist': 221, 'senior business analyst': 207, 'systems administrator': 182, 'business systems analyst': 181}
+
+=== 後續子分析規模預估 ===
+IT 職缺中位於美國境內 (United States) 筆數: 70,270 筆 (佔 IT 靶區 84.65%)
+
+[完成] v2 純化資料集已匯出至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_cleaned_it_jobs_v2.csv
+[完成] v2 報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step2_2_report_v2.txt

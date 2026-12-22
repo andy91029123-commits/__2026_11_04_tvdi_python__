@@ -1,0 +1,61 @@
+﻿job_family,rank,feature,weight
+1_專案與產品管理 (PM/Agile),1,skill:product management,2.5948
+1_專案與產品管理 (PM/Agile),2,skill:project management,2.4826
+1_專案與產品管理 (PM/Agile),3,skill:engineering management,2.3686
+1_專案與產品管理 (PM/Agile),4,skill:program management,2.2777
+1_專案與產品管理 (PM/Agile),5,skill:technical program management,1.9786
+1_專案與產品管理 (PM/Agile),6,skill:technical management,1.939
+1_專案與產品管理 (PM/Agile),7,skill:microsoft project,1.6244
+1_專案與產品管理 (PM/Agile),8,skill:technical project management,1.6189
+1_專案與產品管理 (PM/Agile),9,skill:it management,1.5953
+1_專案與產品管理 (PM/Agile),10,skill:product strategy,1.4329
+2_資訊安全與合規 (InfoSec),1,skill:cybersecurity,2.6277
+2_資訊安全與合規 (InfoSec),2,skill:information security,1.9665
+2_資訊安全與合規 (InfoSec),3,skill:threat modeling,1.6748
+2_資訊安全與合規 (InfoSec),4,skill:penetration testing,1.6525
+2_資訊安全與合規 (InfoSec),5,skill:application security,1.6177
+2_資訊安全與合規 (InfoSec),6,skill:security controls,1.6094
+2_資訊安全與合規 (InfoSec),7,skill:security engineering,1.5573
+2_資訊安全與合規 (InfoSec),8,skill:security tools,1.5124
+2_資訊安全與合規 (InfoSec),9,skill:vulnerability management,1.475
+2_資訊安全與合規 (InfoSec),10,skill:security architecture,1.4216
+3_數據與人工智慧 (Data/AI),1,skill:generative ai,1.9087
+3_數據與人工智慧 (Data/AI),2,skill:data engineering,1.6657
+3_數據與人工智慧 (Data/AI),3,skill:deep learning,1.5641
+3_數據與人工智慧 (Data/AI),4,skill:airflow,1.443
+3_數據與人工智慧 (Data/AI),5,skill:google analytics,1.3457
+3_數據與人工智慧 (Data/AI),6,skill:data architecture,1.3429
+3_數據與人工智慧 (Data/AI),7,skill:product ownership,1.2983
+3_數據與人工智慧 (Data/AI),8,skill:mlops,1.2833
+3_數據與人工智慧 (Data/AI),9,skill:data science,1.2794
+3_數據與人工智慧 (Data/AI),10,skill:cloud access control,1.2645
+4_雲端與基礎架構 (Cloud/Infra),1,skill:systems engineering,2.6004
+4_雲端與基礎架構 (Cloud/Infra),2,skill:network engineering,1.7569
+4_雲端與基礎架構 (Cloud/Infra),3,skill:system engineering,1.568
+4_雲端與基礎架構 (Cloud/Infra),4,skill:database administration,1.54
+4_雲端與基礎架構 (Cloud/Infra),5,skill:database security,1.4244
+4_雲端與基礎架構 (Cloud/Infra),6,skill:terraform,1.3656
+4_雲端與基礎架構 (Cloud/Infra),7,skill:ospf,1.2005
+4_雲端與基礎架構 (Cloud/Infra),8,skill:vue.js,1.1816
+4_雲端與基礎架構 (Cloud/Infra),9,skill:civil engineering,1.1725
+4_雲端與基礎架構 (Cloud/Infra),10,skill:network design,1.1611
+5_軟體工程與開發 (Software Dev),1,skill:cash handling,2.3757
+5_軟體工程與開發 (Software Dev),2,skill:cnc programming,1.9369
+5_軟體工程與開發 (Software Dev),3,skill:backend engineering,1.9093
+5_軟體工程與開發 (Software Dev),4,skill:retail experience,1.4064
+5_軟體工程與開發 (Software Dev),5,skill:enterprise architecture,1.3615
+5_軟體工程與開發 (Software Dev),6,skill:software engineering,1.2923
+5_軟體工程與開發 (Software Dev),7,skill:web application development,1.2907
+5_軟體工程與開發 (Software Dev),8,skill:c++,1.2522
+5_軟體工程與開發 (Software Dev),9,skill:laravel,1.2417
+5_軟體工程與開發 (Software Dev),10,skill:manual testing,1.2253
+6_IT支援與系統維運 (IT Support/Ops),1,skill:business analysis,3.009
+6_IT支援與系統維運 (IT Support/Ops),2,skill:business analyst,2.7999
+6_IT支援與系統維運 (IT Support/Ops),3,skill:business systems analysis,2.1836
+6_IT支援與系統維運 (IT Support/Ops),4,skill:business systems analyst,2.1009
+6_IT支援與系統維運 (IT Support/Ops),5,skill:it support,1.7916
+6_IT支援與系統維運 (IT Support/Ops),6,skill:systems administration,1.5711
+6_IT支援與系統維運 (IT Support/Ops),7,skill:business process mapping,1.5294
+6_IT支援與系統維運 (IT Support/Ops),8,skill:computer systems concepts,1.481
+6_IT支援與系統維運 (IT Support/Ops),9,skill:help desk,1.4749
+6_IT支援與系統維運 (IT Support/Ops),10,skill:computer installation,1.4431

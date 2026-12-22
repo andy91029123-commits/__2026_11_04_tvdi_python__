@@ -1,0 +1,10 @@
+{
+  "n_samples": 7635,
+  "best_alpha": 20.0,
+  "cv_r2": 0.4992,
+  "cv_mae_usd": 23905.0,
+  "intercept_usd": 136801.0,
+  "n_certs_used": 33,
+  "n_skills_used": 1328,
+  "n_total_features": 1367
+}

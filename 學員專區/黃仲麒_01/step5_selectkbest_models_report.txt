@@ -1,0 +1,42 @@
+開始執行 Step 5～6 (鎖定 G3-A: min_df=100, tfidf)：SelectKBest(chi2) 對照 + 核心模型 5-Fold CV...
+
+訓練集筆數: 58,160 筆 | G3-A 總特徵數: 1,599 維 (純技能 1,554 + 證照/框架 45)
+
+=== 1. SelectKBest(chi2) 特徵篩選對照 (G3-A 基準, 5-Fold CV, LogisticRegression balanced) ===
+
+[SelectKBest(chi2) 對照總表]:
+               特徵策略  保留維度  Macro_F1  Macro_F1_SD  Weighted_F1  Accuracy  Log_Loss  耗時(s)
+全特徵 (無 SelectKBest)  1599    0.7486       0.0008       0.7526    0.7524    0.7446    5.3
+ SelectKBest(k=200)   200    0.6935       0.0015       0.6911    0.6927    0.9209    3.6
+ SelectKBest(k=500)   500    0.7292       0.0026       0.7300    0.7304    0.8160    3.7
+SelectKBest(k=1000)  1000    0.7469       0.0023       0.7501    0.7500    0.7546    3.9
+
+[SelectKBest 卡方分數 Top 15 特徵]:
+   1. std_ISO_42001                  | chi2=       nan
+   2. cert_CISSP                     | chi2=   13462.3
+   3. std_NIST                       | chi2=   10369.0
+   4. cert_PMP                       | chi2=    6730.2
+   5. cert_CISM                      | chi2=    6660.1
+   6. cert_GIAC_GSEC                 | chi2=    4228.6
+   7. cert_CEH                       | chi2=    3617.4
+   8. cert_CISA                      | chi2=    3456.5
+   9. cert_CCNA                      | chi2=    3037.8
+  10. sk_cybersecurity               | chi2=    2988.7
+  11. cert_CCNP                      | chi2=    2515.3
+  12. cert_CompTIA_SecPlus           | chi2=    2509.0
+  13. cert_CCSP                      | chi2=    2312.8
+  14. sk_incident response           | chi2=    1922.9
+  15. sk_data visualization          | chi2=    1902.1
+
+[k=500 證照/框架保留情形]: 保留 35/45 項 | 排除 10 項 -> ['cert_CSPO', 'cert_GCP', 'cert_CompTIA_LinuxPlus', 'cert_CKA_K8s', 'cert_RHCE_RHCSA', 'cert_Salesforce', 'cert_SAP', 'std_ISO_42001', 'std_SAFe', 'std_TOGAF']
+
+=== 2. 核心模型於 G3-A 橫向對照 (採用特徵策略: 全特徵 (無 SelectKBest)) ===
+
+[G3-A 核心模型 5-Fold 交叉驗證總表]:
+                   模型名稱                特徵策略  Macro_F1  Macro_F1_SD  Weighted_F1  Accuracy  Log_Loss  耗時(s)
+ LinearSVC + Calibrated 全特徵 (無 SelectKBest)    0.7567       0.0027       0.7604    0.7618    0.7186    4.8
+  SGDClassifier_LogLoss 全特徵 (無 SelectKBest)    0.7513       0.0033       0.7548    0.7552    0.7818    1.7
+     LogisticRegression 全特徵 (無 SelectKBest)    0.7486       0.0008       0.7526    0.7524    0.7446    3.8
+ComplementNB (Baseline) 全特徵 (無 SelectKBest)    0.7019       0.0042       0.7094    0.7111    1.0379    1.5
+
+[完成] Step 5～6 耗時 30.2 秒，報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step5_selectkbest_models_report.txt

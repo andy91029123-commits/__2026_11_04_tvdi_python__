@@ -1,0 +1,4 @@
+﻿,gold_usd_per_troy_oz,wti_usd_per_barrel,twd_per_usd
+gold_usd_per_troy_oz,1.0,0.077975776248956,-0.2405688395770383
+wti_usd_per_barrel,0.077975776248956,1.0,-0.18307482440302325
+twd_per_usd,-0.2405688395770383,-0.18307482440302325,1.0

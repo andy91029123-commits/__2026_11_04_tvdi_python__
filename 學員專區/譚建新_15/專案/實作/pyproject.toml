@@ -1,0 +1,16 @@
+[project]
+name = "xauusdm-mlops-mt5"
+version = "0.1.0"
+description = "MLOps Supervised Learning & MT5 Execution Pipeline for Exness XAUUSDm (1H Bias + 15M Liquidity Sweep/MSS/iFVG)"
+requires-python = ">=3.11"
+dependencies = [
+    "MetaTrader5>=5.0.45",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "lightgbm>=4.3.0",
+    "scikit-learn>=1.4.0",
+    "mlflow>=2.14.0",
+    "pyyaml>=6.0.1",
+    "joblib>=1.4.0",
+    "pyarrow>=15.0.0",
+]

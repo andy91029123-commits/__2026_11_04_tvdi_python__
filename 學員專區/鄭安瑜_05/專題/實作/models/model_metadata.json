@@ -1,0 +1,110 @@
+{
+  "created_at": "2026-12-17T09:07:26",
+  "dataset": "Pet_Adoption_Cleaned_Test.csv",
+  "n_train": 123349,
+  "n_test": 30762,
+  "split_strategy": "GroupShuffleSplit(group=animal_id, test_size=0.2)",
+  "cv_strategy": {
+    "model_selection": "GroupKFold(n_splits=3, group=animal_id) ROC-AUC",
+    "hyperparameter_tuning": "GroupKFold(n_splits=3, group=animal_id)",
+    "threshold_optimization": "Adopted: 固定預設 0.5（原始資料無明顯類別不平衡）；Long_Stay: GroupKFold(n_splits=3, group=animal_id) OOF F1 最大且閾值介於 0.4–0.6"
+  },
+  "features": [
+    "age_intake_years",
+    "intake_month",
+    "intake_weekday",
+    "animal_type",
+    "intake_type",
+    "sex_upon_intake",
+    "intake_condition",
+    "breed",
+    "color"
+  ],
+  "excluded_features": [
+    "animal_id",
+    "Days_in_Shelter"
+  ],
+  "decision_thresholds": {
+    "Adopted": 0.5,
+    "Long_Stay": 0.5358733396622547
+  },
+  "threshold_search_range": {
+    "Long_Stay": [
+      0.4,
+      0.6
+    ]
+  },
+  "models": {
+    "Adopted": {
+      "best_model_name": "RandomForest",
+      "cv_best_roc_auc": 0.774663581868649,
+      "tuning_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "threshold_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "n_cv_splits": 3,
+      "selection_metric": "GroupKFold CV ROC-AUC (train only)",
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_leaf": 5,
+        "max_depth": 22
+      },
+      "decision_threshold": 0.5,
+      "threshold_method": "fixed_default_0.5",
+      "threshold_rationale": "原始資料 Adopted 正樣本率約 54%，無明顯類別不平衡問題，直接採用預設分類閾值 0.5",
+      "threshold_search_range": null,
+      "oof_best_f1": 0.7366152466497436,
+      "test_metrics": {
+        "Accuracy": 0.7055132956244717,
+        "Precision": 0.7110595770526199,
+        "Recall": 0.7709530651340997,
+        "F1": 0.7397960649145483,
+        "ROC_AUC": 0.772644134160394,
+        "PR_AUC": 0.7842148092130491
+      },
+      "test_metrics_default_threshold": {
+        "Accuracy": 0.7055132956244717,
+        "Precision": 0.7110595770526199,
+        "Recall": 0.7709530651340997,
+        "F1": 0.7397960649145483,
+        "ROC_AUC": 0.772644134160394,
+        "PR_AUC": 0.7842148092130491
+      }
+    },
+    "Long_Stay": {
+      "best_model_name": "RandomForest",
+      "cv_best_roc_auc": 0.7919374331276311,
+      "tuning_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "threshold_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "n_cv_splits": 3,
+      "selection_metric": "GroupKFold CV ROC-AUC (train only)",
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_leaf": 5,
+        "max_depth": 22
+      },
+      "decision_threshold": 0.5358733396622547,
+      "threshold_method": "oof_f1_max_in_range",
+      "threshold_rationale": "以訓練集 GroupKFold OOF 機率在 [0.4, 0.6] 區間內尋找 F1 最大的分類閾值",
+      "threshold_search_range": [
+        0.4,
+        0.6
+      ],
+      "oof_best_f1": 0.5273590082964781,
+      "test_metrics": {
+        "Accuracy": 0.75866328587218,
+        "Precision": 0.4516699845166998,
+        "Recall": 0.6235114503816794,
+        "F1": 0.5238583889173936,
+        "ROC_AUC": 0.793791681747616,
+        "PR_AUC": 0.5474683979055627
+      },
+      "test_metrics_default_threshold": {
+        "Accuracy": 0.7378909043625252,
+        "Precision": 0.4267170396202654,
+        "Recall": 0.6725190839694657,
+        "F1": 0.5221359568541457,
+        "ROC_AUC": 0.793791681747616,
+        "PR_AUC": 0.5474683979055627
+      }
+    }
+  }
+}

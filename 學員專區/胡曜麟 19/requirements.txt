@@ -1,0 +1,16 @@
+
+# 資料處理與分析
+pandas
+numpy
+
+# 資料視覺化
+matplotlib
+
+# 機器學習模型
+scikit-learn
+
+# 模型儲存與載入
+joblib
+
+# Excel 檔案讀取
+openpyxl

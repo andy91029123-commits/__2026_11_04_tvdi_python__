@@ -1,0 +1,10 @@
+開始執行 Step 8 收斂準備：推論引擎冒煙測試 + UI 乾淨字典 + 年薪子集統計彙整...
+
+[1. 推論封裝冒煙測試成功] 模型=LinearSVC + Calibrated (C=0.3), 可用證照/框架=44 項, 略過全零欄=['std_ISO_42001']
+   測試輸入 (PMP + ISO27001 + python/PM/infosec) -> 最高預測: 1_專案與產品管理 (PM/Agile) (49.4%)
+
+[2. 前端乾淨字典已產出] d:\01備份_Python 整合生成式 AI 應用\專題\archive\step8_ui_catalog.json (優先證照/框架: 44 項 | 乾淨技能池: 1551 項)
+
+[3. 提醒] step3_enriched_it_jobs.csv 未直接包含獨立年薪數值欄，現有欄位為: ['job_link', 'job_title', 'company', 'search_country', 'job_level', 'job_skills', 'job_family', 'cert_PMP', 'cert_CAPM', 'cert_PMI_ACP', 'cert_PgMP_PfMP', 'cert_CSM_PSM', 'cert_CSPO', 'cert_CISSP', 'cert_CISM', 'cert_CISA', 'cert_CompTIA_SecPlus', 'cert_CompTIA_CySAPlus', 'cert_CompTIA_CASPPlus', 'cert_SSCP', 'cert_CEH', 'cert_CCSP', 'cert_OSCP', 'cert_CRISC', 'cert_GIAC_GSEC', 'cert_CIPP_CIPM_CIPT', 'cert_AWS', 'cert_Azure', 'cert_GCP', 'cert_CCNA', 'cert_CCNP', 'cert_CCIE', 'cert_MCSE_MCSA', 'cert_CompTIA_NetPlus', 'cert_CompTIA_APlus', 'cert_CompTIA_CloudPlus', 'cert_CompTIA_LinuxPlus', 'cert_CKA_K8s', 'cert_VMware_VCP', 'cert_RHCE_RHCSA', 'cert_Data_BI', 'cert_Salesforce', 'cert_SAP', 'std_ITIL', 'std_NIST', 'std_Six_Sigma', 'std_ISO_27001', 'std_ISO_42001', 'std_SAFe', 'std_TOGAF', 'std_PRINCE2', 'std_COBIT', 'job_skills_pure', 'cert_count', 'has_any_cert', 'std_count', 'has_any_std', 'has_any_cert_or_std', 'salary_min_usd', 'salary_max_usd', 'salary_usd_est', 'split']
+
+[完成] Step 8 收斂準備耗時 3.2 秒，報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step8_prep_report.txt

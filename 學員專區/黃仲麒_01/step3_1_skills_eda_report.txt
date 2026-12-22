@@ -1,0 +1,199 @@
+開始執行 Step 3-1：純 6 類 IT 靶區技能詞彙剖析與證照基準覆蓋率檢核...
+
+載入封板資料集筆數: 79,467 筆
+
+=== 1. 職級 (job_level) 與工作型態 (job_type) 分佈 ===
+
+[job_level]:
+job_level
+Mid senior    71574
+Associate      7893
+Name: count, dtype: int64
+
+[job_type]:
+job_type
+Onsite    79312
+Hybrid       90
+Remote       65
+Name: count, dtype: int64
+
+=== 2. 技能詞彙量與每筆職缺技能數分佈 ===
+不重複技能標籤總數 (Unique Skills): 338,205 種
+每筆職缺平均技能數: 25.64 | 中位數: 23.0 | P25: 17.0 | P75: 31.0 | 最大值: 218
+  出現次數 >=   50 筆之技能數: 4,107 種
+  出現次數 >=  100 筆之技能數: 2,163 種
+  出現次數 >=  300 筆之技能數: 756 種
+  出現次數 >=  500 筆之技能數: 489 種
+  出現次數 >= 1000 筆之技能數: 234 種
+
+=== 3. 全 IT 靶區前 30 大高頻技能 ===
+   1. project management                  : 19,438 筆 (24.46%)
+   2. communication                       : 17,673 筆 (22.24%)
+   3. python                              : 14,840 筆 (18.67%)
+   4. sql                                 : 12,996 筆 (16.35%)
+   5. communication skills                : 10,696 筆 (13.46%)
+   6. java                                :  9,836 筆 (12.38%)
+   7. problem solving                     :  9,589 筆 (12.07%)
+   8. aws                                 :  9,322 筆 (11.73%)
+   9. leadership                          :  8,829 筆 (11.11%)
+  10. data analysis                       :  8,608 筆 (10.83%)
+  11. teamwork                            :  8,021 筆 (10.09%)
+  12. agile                               :  7,437 筆 ( 9.36%)
+  13. troubleshooting                     :  7,142 筆 ( 8.99%)
+  14. collaboration                       :  6,958 筆 ( 8.76%)
+  15. problemsolving                      :  6,936 筆 ( 8.73%)
+  16. analytical skills                   :  6,766 筆 ( 8.51%)
+  17. bachelor's degree                   :  6,752 筆 ( 8.50%)
+  18. javascript                          :  6,709 筆 ( 8.44%)
+  19. software development                :  6,579 筆 ( 8.28%)
+  20. computer science                    :  6,423 筆 ( 8.08%)
+  21. software engineering                :  5,861 筆 ( 7.38%)
+  22. attention to detail                 :  5,406 筆 ( 6.80%)
+  23. kubernetes                          :  5,397 筆 ( 6.79%)
+  24. risk management                     :  5,200 筆 ( 6.54%)
+  25. azure                               :  5,088 筆 ( 6.40%)
+  26. linux                               :  5,045 筆 ( 6.35%)
+  27. docker                              :  4,973 筆 ( 6.26%)
+  28. machine learning                    :  4,926 筆 ( 6.20%)
+  29. engineering                         :  4,880 筆 ( 6.14%)
+  30. cloud computing                     :  4,734 筆 ( 5.96%)
+
+=== 4. 各職務家族 Top 15 高頻技能 (含 PM / BA 資訊純度稽核) ===
+
+[1_專案與產品管理 (PM/Agile)] (母體 18,134 筆):
+   1. project management                  : 11,714 筆 (64.60%)
+   2. communication                       :  6,454 筆 (35.59%)
+   3. leadership                          :  4,264 筆 (23.51%)
+   4. problem solving                     :  3,158 筆 (17.41%)
+   5. risk management                     :  3,019 筆 (16.65%)
+   6. communication skills                :  2,876 筆 (15.86%)
+   7. budgeting                           :  2,494 筆 (13.75%)
+   8. engineering                         :  2,450 筆 (13.51%)
+   9. scheduling                          :  2,373 筆 (13.09%)
+  10. construction management             :  2,148 筆 (11.85%)
+  11. teamwork                            :  2,128 筆 (11.73%)
+  12. time management                     :  2,009 筆 (11.08%)
+  13. collaboration                       :  1,916 筆 (10.57%)
+  14. bachelor's degree                   :  1,843 筆 (10.16%)
+  15. data analysis                       :  1,794 筆 ( 9.89%)
+
+[2_資訊安全與合規 (InfoSec)] (母體 4,747 筆):
+   1. cybersecurity                       :  1,250 筆 (26.33%)
+   2. information security                :    925 筆 (19.49%)
+   3. incident response                   :    862 筆 (18.16%)
+   4. cissp                               :    784 筆 (16.52%)
+   5. risk management                     :    778 筆 (16.39%)
+   6. network security                    :    668 筆 (14.07%)
+   7. penetration testing                 :    660 筆 (13.90%)
+   8. cyber security                      :    646 筆 (13.61%)
+   9. communication                       :    638 筆 (13.44%)
+  10. communication skills                :    625 筆 (13.17%)
+  11. project management                  :    614 筆 (12.93%)
+  12. computer science                    :    605 筆 (12.74%)
+  13. vulnerability management            :    553 筆 (11.65%)
+  14. aws                                 :    535 筆 (11.27%)
+  15. bachelor's degree                   :    505 筆 (10.64%)
+
+[3_數據與人工智慧 (Data/AI)] (母體 9,156 筆):
+   1. python                              :  4,948 筆 (54.04%)
+   2. sql                                 :  4,413 筆 (48.20%)
+   3. data analysis                       :  2,993 筆 (32.69%)
+   4. machine learning                    :  2,977 筆 (32.51%)
+   5. data visualization                  :  2,645 筆 (28.89%)
+   6. tableau                             :  2,077 筆 (22.68%)
+   7. communication                       :  2,036 筆 (22.24%)
+   8. data science                        :  1,777 筆 (19.41%)
+   9. r                                   :  1,642 筆 (17.93%)
+  10. java                                :  1,581 筆 (17.27%)
+  11. aws                                 :  1,510 筆 (16.49%)
+  12. data engineering                    :  1,437 筆 (15.69%)
+  13. business intelligence               :  1,428 筆 (15.60%)
+  14. data analytics                      :  1,410 筆 (15.40%)
+  15. data modeling                       :  1,351 筆 (14.76%)
+
+[4_雲端與基礎架構 (Cloud/Infra)] (母體 13,485 筆):
+   1. python                              :  2,914 筆 (21.61%)
+   2. troubleshooting                     :  2,564 筆 (19.01%)
+   3. aws                                 :  2,169 筆 (16.08%)
+   4. systems engineering                 :  1,761 筆 (13.06%)
+   5. ansible                             :  1,746 筆 (12.95%)
+   6. communication                       :  1,704 筆 (12.64%)
+   7. linux                               :  1,656 筆 (12.28%)
+   8. communication skills                :  1,638 筆 (12.15%)
+   9. devops                              :  1,563 筆 (11.59%)
+  10. kubernetes                          :  1,554 筆 (11.52%)
+  11. project management                  :  1,516 筆 (11.24%)
+  12. powershell                          :  1,493 筆 (11.07%)
+  13. azure                               :  1,434 筆 (10.63%)
+  14. dns                                 :  1,420 筆 (10.53%)
+  15. security                            :  1,358 筆 (10.07%)
+
+[5_軟體工程與開發 (Software Dev)] (母體 23,424 筆):
+   1. java                                :  6,295 筆 (26.87%)
+   2. python                              :  5,655 筆 (24.14%)
+   3. javascript                          :  5,391 筆 (23.01%)
+   4. sql                                 :  4,984 筆 (21.28%)
+   5. aws                                 :  4,525 筆 (19.32%)
+   6. communication                       :  4,041 筆 (17.25%)
+   7. software engineering                :  3,980 筆 (16.99%)
+   8. software development                :  3,946 筆 (16.85%)
+   9. agile                               :  3,579 筆 (15.28%)
+  10. docker                              :  3,064 筆 (13.08%)
+  11. git                                 :  3,042 筆 (12.99%)
+  12. kubernetes                          :  3,022 筆 (12.90%)
+  13. c#                                  :  2,772 筆 (11.83%)
+  14. react                               :  2,662 筆 (11.36%)
+  15. c++                                 :  2,573 筆 (10.98%)
+
+[6_IT支援與系統維運 (IT Support/Ops)] (母體 10,521 筆):
+   1. communication                       :  2,800 筆 (26.61%)
+   2. project management                  :  2,563 筆 (24.36%)
+   3. business analysis                   :  2,062 筆 (19.60%)
+   4. troubleshooting                     :  2,036 筆 (19.35%)
+   5. data analysis                       :  1,856 筆 (17.64%)
+   6. communication skills                :  1,783 筆 (16.95%)
+   7. problem solving                     :  1,572 筆 (14.94%)
+   8. sql                                 :  1,547 筆 (14.70%)
+   9. analytical skills                   :  1,494 筆 (14.20%)
+  10. teamwork                            :  1,399 筆 (13.30%)
+  11. customer service                    :  1,337 筆 (12.71%)
+  12. problemsolving                      :  1,190 筆 (11.31%)
+  13. attention to detail                 :  1,126 筆 (10.70%)
+  14. computer science                    :    997 筆 ( 9.48%)
+  15. documentation                       :    942 筆 ( 8.95%)
+
+=== 5. 核心證照字典於 job_skills 欄位之基準捕獲率 (未掃描 5GB job_summary 前) ===
+  PMP                    :  2,802 筆 ( 3.53%)
+  CISSP                  :  1,780 筆 ( 2.24%)
+  ITIL                   :  1,688 筆 ( 2.12%)
+  CompTIA_Security+      :  1,430 筆 ( 1.80%)
+  CSM_Scrum              :  1,302 筆 ( 1.64%)
+  CCNA                   :  1,297 筆 ( 1.63%)
+  AWS_Cert               :  1,233 筆 ( 1.55%)
+  CCNP                   :    833 筆 ( 1.05%)
+  Six_Sigma              :    807 筆 ( 1.02%)
+  CISM                   :    621 筆 ( 0.78%)
+  GIAC_GSEC              :    595 筆 ( 0.75%)
+  CISA                   :    548 筆 ( 0.69%)
+  ISO_27001              :    374 筆 ( 0.47%)
+  CEH                    :    352 筆 ( 0.44%)
+  CompTIA_Network+       :    346 筆 ( 0.44%)
+  CFA_Data_Misc          :    342 筆 ( 0.43%)
+  VMware_VCP             :    341 筆 ( 0.43%)
+  CompTIA_A+             :    284 筆 ( 0.36%)
+  CCSP                   :    283 筆 ( 0.36%)
+  PRINCE2                :    213 筆 ( 0.27%)
+  CRISC                  :    173 筆 ( 0.22%)
+  CAPM                   :    129 筆 ( 0.16%)
+  OSCP                   :    117 筆 ( 0.15%)
+  Azure_Cert             :    107 筆 ( 0.13%)
+  RHCE_RHCSA             :     96 筆 ( 0.12%)
+  Salesforce_Cert        :     40 筆 ( 0.05%)
+  GCP_Cert               :     36 筆 ( 0.05%)
+  CKA_K8s                :     24 筆 ( 0.03%)
+  SAP_Cert               :      7 筆 ( 0.01%)
+  ISO_42001              :      0 筆 ( 0.00%)
+
+[總計] 僅靠 job_skills 欄位即含至少 1 張目標證照之職缺: 11,697 筆 (14.72%)
+
+[完成] Step 3-1 報表已儲存至: d:\01備份_Python 整合生成式 AI 應用\專題\archive\step3_1_skills_eda_report.txt

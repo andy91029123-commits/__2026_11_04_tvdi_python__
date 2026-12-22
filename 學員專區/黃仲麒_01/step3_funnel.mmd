@@ -1,0 +1,21 @@
+flowchart TD
+    S1["<b>Stage 1：原始全量母體</b><br/>1,348,454 筆 (100.00%)<br/>來源：linkedin_job_postings.csv"]
+    
+    S2["<b>Stage 2：有效技能交集</b><br/>1,294,296 筆 (留存率 95.98%)<br/>與 job_skills.csv 執行 Inner Join"]
+    
+    S3["<b>Stage 3：精準 IT 靶區降維</b><br/>79,706 筆 (佔全母體 5.91%)<br/>IT 白名單篩選 + 排除非資訊雜訊"]
+    
+    S4["<b>Stage 4：純 6 大類收斂</b><br/>79,467 筆 (佔 Stage 3 之 99.70%)<br/>規則順序調整：InfoSec 優先於 PM"]
+    
+    S5["<b>Stage 5：最終建模封板母體 (v4)</b><br/><b>72,700 筆 (佔全母體 5.39%)</b><br/>同步剔除近零變異欄位 job_type (Onsite 99.79%)"]
+
+    S1 -- "剔除 54,158 筆<br/>無技能標籤或無法關聯職缺" --> S2
+    S2 -- "剔除 1,214,590 筆<br/>非 IT 產業、傳統工程、實體保全<br/>及特定非 IT 顧問公司" --> S3
+    S3 -- "剔除 239 筆 (0.30%)<br/>殘餘 7_Other_IT 未分類緩衝池" --> S4
+    S4 -- "剔除 6,767 筆 (V4 跨欄位技能淨化)<br/>泛稱 PM 中隱藏之營建、傳統工程與臨床醫療雜訊" --> S5
+
+    style S1 fill:#1e293b,stroke:#64748b,color:#f8fafc
+    style S2 fill:#1e293b,stroke:#3b82f6,color:#f8fafc
+    style S3 fill:#1e293b,stroke:#0ea5e9,color:#f8fafc
+    style S4 fill:#1e293b,stroke:#14b8a6,color:#f8fafc
+    style S5 fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5

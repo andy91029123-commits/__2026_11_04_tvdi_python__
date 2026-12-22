@@ -1,0 +1,63 @@
+開始執行 Step 2-1 全母體資料剖析，請稍候...
+
+=================================================================
+【資料表剖析】: 1. linkedin_job_postings.csv (職缺主表)
+總列數 (Rows): 1,348,454 | 總欄數 (Columns): 14
+記憶體佔用: 1225.80 MB
+-----------------------------------------------------------------
+               欄位名稱 資料型態 缺失筆數  缺失率(%)     不重複值數                        最高頻樣本值(前35字)
+           job_link  str    0     0.0 1,348,454 https://ae.linkedin.com/jobs/view/a
+last_processed_time  str    0     0.0   722,748       2024-01-19 09:45:09.215838+00
+        got_summary  str    0     0.0         2                                   t
+            got_ner  str    0     0.0         2                                   t
+    is_being_worked  str    0     0.0         2                                   f
+          job_title  str    0     0.0   584,544             LEAD SALES ASSOCIATE-FT
+            company  str   11     0.0    90,605                     Health eCareers
+       job_location  str   19     0.0    29,153                        New York, NY
+         first_seen  str    0     0.0         6                          2024-01-14
+        search_city  str    0     0.0     1,018                             Baytown
+     search_country  str    0     0.0         4                       United States
+    search_position  str    0     0.0     1,993                   Account Executive
+          job_level  str    0     0.0         2                          Mid senior
+           job_type  str    0     0.0         3                              Onsite
+
+=================================================================
+【資料表剖析】: 2. job_skills.csv (技能標籤表)
+總列數 (Rows): 1,296,381 | 總欄數 (Columns): 2
+記憶體佔用: 773.64 MB
+-----------------------------------------------------------------
+      欄位名稱 資料型態  缺失筆數  缺失率(%)     不重複值數                        最高頻樣本值(前35字)
+  job_link  str     0    0.00 1,296,381 https://ae.linkedin.com/jobs/view/b
+job_skills  str 2,085    0.16 1,287,101 Front Counter, DriveThru, Outside O
+
+=================================================================
+【資料表剖析】: 3. job_summary.csv (招募文本庫 - 分塊掃描中...)
+欄位名稱: ['job_link', 'job_summary']
+總列數 (Rows): 1,297,332 | 缺失筆數: 0 (0.00%)
+字元數統計 -> 最小: 21 | 中位數: 3,382 | 平均: 3,819 | 最大: 23,748
+
+=================================================================
+【主表關鍵類別欄位分佈摘要】
+
+--- job_level (含缺失值統計) ---
+                 筆數  佔比(%)
+job_level                 
+Mid senior  1204445  89.32
+Associate    144009  10.68
+
+--- job_type (含缺失值統計) ---
+               筆數  佔比(%)
+job_type                
+Onsite    1337633  99.20
+Hybrid       6562   0.49
+Remote       4259   0.32
+
+--- search_country (含缺失值統計) ---
+                     筆數  佔比(%)
+search_country                
+United States   1149342  85.23
+United Kingdom   113421   8.41
+Canada            55972   4.15
+Australia         29719   2.20
+
+[完成] 剖析報告已同步儲存至 archive 資料夾內的 step2_1_report.txt

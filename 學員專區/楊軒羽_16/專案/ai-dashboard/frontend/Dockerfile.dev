@@ -1,0 +1,15 @@
+FROM node:20-alpine
+WORKDIR /app
+RUN apk add --no-cache libc6-compat
+
+# 避開 Corepack 動態下載，改用 npm 直接全域安裝指定版本的 pnpm
+RUN npm install -g pnpm@12.3.4
+
+# 複製所有檔案
+COPY . .
+
+# 執行安裝
+RUN pnpm install
+
+EXPOSE 3000
+CMD ["pnpm", "dev"]

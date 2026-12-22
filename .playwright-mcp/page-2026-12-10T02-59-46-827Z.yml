@@ -1,0 +1,120 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - region "Muse連結頁面" [ref=e4]:
+      - generic [ref=e6]:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - img "Meta"
+                - generic [ref=e8]:
+                  - button "下載應用程式" [ref=e12] [cursor=pointer]
+                  - status [ref=e18]
+        - region "Muse，能為你完成各項任務的 AI" [ref=e21]:
+          - generic [ref=e22]:
+            - img "Muse" [ref=e23]
+            - generic [ref=e24]:
+              - heading "Muse，能為你完成各項任務的 AI" [level=1] [ref=e25]
+              - generic [aria-hidden] [ref=e26]: Muse，AI
+              - generic [ref=e31]: 能為你完成各項任務
+            - generic [ref=e36]:
+              - heading "登入或建立帳號" [level=2] [ref=e37]
+              - generic [ref=e38]:
+                - generic [ref=e40]:
+                  - generic [ref=e41]: 手機號碼或電子郵件地址 （必填）
+                  - textbox "手機號碼或電子郵件地址" [ref=e43]
+                - paragraph [ref=e44]:
+                  - text: 你可能會透過手機號碼接收我們傳送的簡訊通知。
+                  - link "瞭解詳情" [ref=e45] [cursor=pointer]:
+                    - /url: https://www.meta.com/zh-tw/help/artificial-intelligence/31983416211257755/
+                - button "繼續" [disabled] [ref=e47]
+          - link "瞭解詳情" [ref=e49] [cursor=pointer]:
+            - /url: "#landing-introduction-video-title"
+        - article [ref=e54]:
+          - region "Muse簡介" [ref=e55]:
+            - generic [ref=e57]:
+              - generic [ref=e58]:
+                - heading "圍繞著你的生活而打造" [level=2] [ref=e59]
+                - paragraph [ref=e60]: 為Muse設定目標或任務，剩下的就交給這項工具處理，無論是存錢、改善健康、智慧購物，還是協助你強化人際關係，都能輕鬆完成。
+              - img "Muse應用程式圖示" [ref=e67]
+          - region "Muse功能" [ref=e69]:
+            - region "所有用戶都會獲得自己的雲端電腦，以便與Muse協作。" [ref=e70]:
+              - generic [ref=e72]:
+                - heading "所有用戶都會獲得自己的雲端電腦，以便與Muse協作。" [level=3] [ref=e73]
+                - paragraph [ref=e74]: Muse 安全虛擬機器是一台穩定、獨立的 Linux 電腦，搭配完整瀏覽器，可供你和代理程式用於完成工作，且你隨時都能介入。這是你的電腦和瀏覽器，具備儲存空間、CPU 和記憶體，可處理實際工作。
+            - region "設計符合你已使用的通訊方式" [ref=e77]:
+              - generic [ref=e79]:
+                - heading "設計符合你已使用的通訊方式" [level=3] [ref=e80]
+                - paragraph [ref=e81]: 你可以使用行動版或 Mac 版Muse應用程式，或直接在 WhatsApp 中，透過與其他用戶傳送訊息的相同方式與你的代理聊天。你不需要學習使用方式，只要告訴Muse你想完成的工作即可。
+            - region "隨時掌控代理執行的操作" [ref=e84]:
+              - generic [ref=e86]:
+                - heading "隨時掌控代理執行的操作" [level=3] [ref=e87]
+                - paragraph [ref=e88]: 在代理代表你採取行動前，先核可他們的行動（例如寄送電子郵件和購物）。查看代理完成的所有動作（以及接下來計劃採取的動作）的完整審核紀錄。
+            - region "你可以信任的代理，提供多種控制選項" [ref=e91]:
+              - generic [ref=e93]:
+                - heading "你可以信任的代理，提供多種控制選項" [level=3] [ref=e94]
+                - paragraph [ref=e95]: Meta 從一開始就打造安全、可靠且隱密的Muse。你的Muse會在專屬的安全虛擬機器上執行，受到多層防護機制保護，在執行寄送電子郵件或購物等重要動作前，會先向你確認。
+                - link "瞭解Muse如何保護你" [ref=e97] [cursor=pointer]:
+                  - /url: /security-and-privacy
+            - region "主動協助你達成目標並提供靈感" [ref=e103]:
+              - generic [ref=e105]:
+                - heading "主動協助你達成目標並提供靈感" [level=3] [ref=e106]
+                - paragraph [ref=e107]: Muse可協助你掌握最新資訊、減輕你的工作負擔，並將長期目標轉化為實際進展。它會從對話中學習、反思重要事項並持續精進，然後以你實際需求為出發點，提供更切合需求的建議，並準備好依照你的指示採取行動。
+            - region "連結到你的應用程式並建立專屬工具" [ref=e110]:
+              - generic [ref=e112]:
+                - heading "連結到你的應用程式並建立專屬工具" [level=3] [ref=e113]
+                - paragraph [ref=e114]: 連結你每天使用的應用程式，例如電子郵件、行事曆和 Instagram。由你決定代理可查看的內容和可執行的操作。如果某項工作需要尚未存在的工具，你的代理會為你建立該工具。
+          - region "充分發揮Muse的效益" [ref=e117]:
+            - generic [ref=e118]:
+              - generic [ref=e119]:
+                - heading "充分發揮Muse的效益" [level=2] [ref=e120]
+                - paragraph [ref=e121]: Muse的導覽，從設定第一個目標到完成。
+              - img "產品設計師正在進行 Muse 導覽" [ref=e127]
+          - generic [ref=e128]:
+            - region "深入瞭解Muse" [ref=e129]:
+              - generic [ref=e130]:
+                - generic [ref=e131]:
+                  - heading "深入瞭解Muse" [level=2] [ref=e132]
+                  - paragraph [ref=e133]: 探索Muse背後的選擇，以及我們如何打造值得你信任的產品。
+                  - link "在Muse部落格閱讀更多內容" [ref=e135] [cursor=pointer]:
+                    - /url: /blog
+                - generic [ref=e139]:
+                  - article [ref=e140]:
+                    - link [ref=e141] [cursor=pointer]:
+                      - /url: /blog/how-we-designed-muse
+                      - generic [ref=e148]:
+                        - heading "Muse 的設計過程" [level=3] [ref=e149]
+                        - paragraph [ref=e150]: Muse 運作時，感覺就像魔法一樣。以下是讓這種體驗得以實現的產品選擇。
+                  - article [ref=e155]:
+                    - link [ref=e156] [cursor=pointer]:
+                      - /url: /blog/security-and-safety-for-ai-agents-our-approach-with-muse
+                      - generic [ref=e164]:
+                        - heading "我們如何將安全性融入 Muse" [level=3] [ref=e165]
+                        - paragraph [ref=e166]: Muse 是基於隱私、網路安全和帳號安全而打造。瞭解這些原則如何形塑產品的每個部分。
+                  - article [ref=e171]:
+                    - link [ref=e172] [cursor=pointer]:
+                      - /url: /business
+                      - generic [ref=e179]:
+                        - heading "Muse for Business" [level=3] [ref=e180]
+                        - paragraph [ref=e181]: 認識這個為你的中小企業工作，並在你做出決策時，讓工作流程持續進行的 AI 代理。
+            - region "準備好試用Muse了嗎？" [ref=e186]:
+              - generic [ref=e187]:
+                - heading "準備好試用Muse了嗎？" [level=2] [ref=e188]
+                - generic [ref=e189]:
+                  - button "登入" [ref=e191] [cursor=pointer]
+                  - button "下載應用程式" [ref=e194] [cursor=pointer]
+        - generic "Meta 法律資訊" [ref=e200]:
+          - generic [ref=e202]:
+            - paragraph [ref=e203]: © Meta 2026
+            - navigation "法律連結" [ref=e204]:
+              - link "隱私政策" [ref=e205] [cursor=pointer]:
+                - /url: https://muse.ai/privacy?locale=zh_TW
+              - link "Cookie 政策" [ref=e206] [cursor=pointer]:
+                - /url: https://www.facebook.com/privacy/policies/cookies/?locale=zh_TW
+              - link "《服務條款》" [ref=e207] [cursor=pointer]:
+                - /url: https://muse.ai/terms?locale=zh_TW
+            - generic [ref=e208]:
+              - generic [ref=e209]: 來自
+              - img "Meta" [ref=e210]
+  - region "Notifications alt+T"
+  - alert [ref=e212]

@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#9A3412"
+backgroundColor = "#FFFCF7"
+secondaryBackgroundColor = "#F4EEE6"
+textColor = "#29241F"
+font = "sans-serif"
+headingFont = "serif"
+baseRadius = "medium"
+showWidgetBorder = true
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
+chartCategoricalColors = ["#9A3412", "#2B6174", "#63805B", "#C67A28", "#76618D", "#A74F48", "#6D7772"]
+chartSequentialColors = ["#FFF7ED", "#FDE6CF", "#F9CCA8", "#F3AE81", "#E98D5D", "#D96D42", "#BF512E", "#9A3412", "#76230F", "#51180A"]
+chartDivergingColors = ["#76230F", "#9A3412", "#BF512E", "#D96D42", "#F3AE81", "#D6E4E6", "#A8C6CC", "#78A5AF", "#4D7F8B", "#2B6174"]

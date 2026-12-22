@@ -1,0 +1,20 @@
+Linux CPU / Python 3.12 / scikit-learn 1.10.0 / PyTorch 2.15.0+cpu / Streamlit 1.68.0
+
+test_directions (test_hybrid.HybridTests.test_directions)  PASS
+test_reference (test_hybrid.HybridTests.test_reference)  PASS
+test_seven (test_hybrid.HybridTests.test_seven)  PASS
+test_baseline_improvement_edge_cases (test_ml_pipeline.TestMLPipeline.test_baseline_improvement_edge_cases)  PASS
+test_batch_comparison_consistency_ranking_and_export (test_ml_pipeline.TestMLPipeline.test_batch_comparison_consistency_ranking_and_export)  PASS
+test_batch_comparison_custom_split_and_unchecked_ma20 (test_ml_pipeline.TestMLPipeline.test_batch_comparison_custom_split_and_unchecked_ma20)  PASS
+test_equal_scale_scatter_config (test_ml_pipeline.TestMLPipeline.test_equal_scale_scatter_config)  PASS
+test_load_and_overview (test_ml_pipeline.TestMLPipeline.test_load_and_overview)  PASS
+test_ma20_baseline_and_gradient_boosting_acceptance (test_ml_pipeline.TestMLPipeline.test_ma20_baseline_and_gradient_boosting_acceptance)  PASS
+test_range_ma20_feature_and_unchecked_baseline (test_ml_pipeline.TestMLPipeline.test_range_ma20_feature_and_unchecked_baseline)  PASS
+test_splits_and_custom_date (test_ml_pipeline.TestMLPipeline.test_splits_and_custom_date)  PASS
+test_train_all_supported_models_and_csv_export (test_ml_pipeline.TestMLPipeline.test_train_all_supported_models_and_csv_export)  PASS
+test_validation_errors (test_ml_pipeline.TestMLPipeline.test_validation_errors)  PASS
+test_batch_five_models_comparison_ui (test_ml_pipeline.TestStreamlitWorkbench.test_batch_five_models_comparison_ui)  PASS
+test_three_page_workflow (test_ml_pipeline.TestStreamlitWorkbench.test_three_page_workflow)  PASS
+
+15 項通過。另核對原六份權重、三種子平均、單一特徵與自訂日期、瀏覽器下載 ZIP。
+實驗室測試範圍不含線上部署或 Windows 啟動檔。

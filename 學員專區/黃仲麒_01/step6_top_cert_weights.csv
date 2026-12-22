@@ -1,0 +1,61 @@
+﻿job_family,rank,feature,weight
+1_專案與產品管理 (PM/Agile),1,cert_PMP,0.6639
+1_專案與產品管理 (PM/Agile),2,cert_PMI_ACP,0.5317
+1_專案與產品管理 (PM/Agile),3,cert_CSM_PSM,0.5046
+1_專案與產品管理 (PM/Agile),4,std_PRINCE2,0.3859
+1_專案與產品管理 (PM/Agile),5,cert_PgMP_PfMP,0.3392
+1_專案與產品管理 (PM/Agile),6,cert_CSPO,0.2882
+1_專案與產品管理 (PM/Agile),7,std_COBIT,0.2547
+1_專案與產品管理 (PM/Agile),8,cert_Data_BI,0.228
+1_專案與產品管理 (PM/Agile),9,cert_CEH,0.1915
+1_專案與產品管理 (PM/Agile),10,cert_CompTIA_CASPPlus,0.1139
+2_資訊安全與合規 (InfoSec),1,cert_CIPP_CIPM_CIPT,0.6695
+2_資訊安全與合規 (InfoSec),2,std_NIST,0.5992
+2_資訊安全與合規 (InfoSec),3,cert_CISSP,0.5054
+2_資訊安全與合規 (InfoSec),4,cert_CompTIA_CloudPlus,0.3247
+2_資訊安全與合規 (InfoSec),5,cert_CISM,0.2918
+2_資訊安全與合規 (InfoSec),6,cert_OSCP,0.2767
+2_資訊安全與合規 (InfoSec),7,cert_GIAC_GSEC,0.2599
+2_資訊安全與合規 (InfoSec),8,cert_CEH,0.259
+2_資訊安全與合規 (InfoSec),9,cert_CRISC,0.1888
+2_資訊安全與合規 (InfoSec),10,cert_CSPO,0.1819
+3_數據與人工智慧 (Data/AI),1,cert_CompTIA_LinuxPlus,0.1758
+3_數據與人工智慧 (Data/AI),2,cert_CIPP_CIPM_CIPT,0.1563
+3_數據與人工智慧 (Data/AI),3,cert_CompTIA_CASPPlus,0.1478
+3_數據與人工智慧 (Data/AI),4,cert_CCSP,0.1038
+3_數據與人工智慧 (Data/AI),5,cert_PgMP_PfMP,0.0975
+3_數據與人工智慧 (Data/AI),6,cert_SSCP,0.0947
+3_數據與人工智慧 (Data/AI),7,cert_CISA,0.0914
+3_數據與人工智慧 (Data/AI),8,cert_GIAC_GSEC,0.0725
+3_數據與人工智慧 (Data/AI),9,std_PRINCE2,0.0713
+3_數據與人工智慧 (Data/AI),10,cert_CCIE,0.0588
+4_雲端與基礎架構 (Cloud/Infra),1,cert_CCNP,0.5037
+4_雲端與基礎架構 (Cloud/Infra),2,cert_GCP,0.3726
+4_雲端與基礎架構 (Cloud/Infra),3,cert_AWS,0.3465
+4_雲端與基礎架構 (Cloud/Infra),4,cert_CKA_K8s,0.2605
+4_雲端與基礎架構 (Cloud/Infra),5,cert_Azure,0.213
+4_雲端與基礎架構 (Cloud/Infra),6,cert_CCNA,0.198
+4_雲端與基礎架構 (Cloud/Infra),7,cert_CompTIA_CySAPlus,0.1617
+4_雲端與基礎架構 (Cloud/Infra),8,cert_VMware_VCP,0.1392
+4_雲端與基礎架構 (Cloud/Infra),9,cert_RHCE_RHCSA,0.1218
+4_雲端與基礎架構 (Cloud/Infra),10,cert_CAPM,0.1163
+5_軟體工程與開發 (Software Dev),1,std_TOGAF,0.7135
+5_軟體工程與開發 (Software Dev),2,cert_SAP,0.421
+5_軟體工程與開發 (Software Dev),3,cert_SSCP,0.2477
+5_軟體工程與開發 (Software Dev),4,cert_CompTIA_CASPPlus,0.2178
+5_軟體工程與開發 (Software Dev),5,cert_CCIE,0.0893
+5_軟體工程與開發 (Software Dev),6,cert_RHCE_RHCSA,0.0852
+5_軟體工程與開發 (Software Dev),7,cert_Salesforce,0.0433
+5_軟體工程與開發 (Software Dev),8,cert_CompTIA_CySAPlus,0.0386
+5_軟體工程與開發 (Software Dev),9,cert_CAPM,0.0332
+5_軟體工程與開發 (Software Dev),10,cert_CISA,0.0314
+6_IT支援與系統維運 (IT Support/Ops),1,cert_CompTIA_APlus,0.5382
+6_IT支援與系統維運 (IT Support/Ops),2,cert_GCP,0.4772
+6_IT支援與系統維運 (IT Support/Ops),3,cert_CompTIA_LinuxPlus,0.369
+6_IT支援與系統維運 (IT Support/Ops),4,std_ITIL,0.2369
+6_IT支援與系統維運 (IT Support/Ops),5,cert_CompTIA_CloudPlus,0.2177
+6_IT支援與系統維運 (IT Support/Ops),6,cert_SSCP,0.182
+6_IT支援與系統維運 (IT Support/Ops),7,cert_CompTIA_NetPlus,0.1614
+6_IT支援與系統維運 (IT Support/Ops),8,cert_Salesforce,0.1599
+6_IT支援與系統維運 (IT Support/Ops),9,cert_CCSP,0.1598
+6_IT支援與系統維運 (IT Support/Ops),10,cert_CompTIA_CASPPlus,0.1371

@@ -1,0 +1,74 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e3]:
+    - banner [ref=f18e4]:
+      - generic [ref=f18e6]:
+        - img "Meta" [ref=f18e7]
+        - img "Muse" [ref=f18e8]
+        - link "試試Muse" [ref=f18e10] [cursor=pointer]:
+          - /url: /
+    - main [ref=f18e11]:
+      - generic [ref=f18e12]:
+        - heading "Muse 部落格" [level=1] [ref=f18e13]
+        - list [ref=f18e14]:
+          - listitem [ref=f18e15]:
+            - link [ref=f18e16] [cursor=pointer]:
+              - /url: /blog/poppy-personal-agent-protocol
+              - generic [ref=f18e18]:
+                - heading "Muse 與企業商家合作的更多方式" [level=2] [ref=f18e19]
+                - paragraph [ref=f18e20]: 我們即將發佈第一版的個人代理通訊協定（Personal Agent Protocol，下稱「Poppy」），此協定是有關個人代理如何與企業商家合作的標準。
+              - generic [ref=f18e21]:
+                - paragraph [ref=f18e22]: Johan Duramy
+                - paragraph [ref=f18e23]:
+                  - time [ref=f18e24]: 2026年11月13日
+          - listitem [ref=f18e25]:
+            - link [ref=f18e26] [cursor=pointer]:
+              - /url: /blog/securing-muse
+              - generic [ref=f18e28]:
+                - 'heading "Securing Muse: More Than $1 Million in Bug Bounties Paid Out" [level=2] [ref=f18e29]'
+                - paragraph [ref=f18e30]: We’ve now paid out more than $1 million to security researchers who found and responsibly disclosed issues via the Muse bug bounty program.
+              - generic [ref=f18e31]:
+                - paragraph [ref=f18e32]: David Singleton
+                - paragraph [ref=f18e33]:
+                  - time [ref=f18e34]: 2026年11月2日
+          - listitem [ref=f18e35]:
+            - link [ref=f18e36] [cursor=pointer]:
+              - /url: /blog/security-and-safety-for-ai-agents-our-approach-with-muse
+              - generic [ref=f18e38]:
+                - heading "我們如何將網路安全融入 Muse" [level=2] [ref=f18e39]
+                - paragraph [ref=f18e40]: 我們詳細說明 Muse 的運作機制，希望讓你瞭解Muse 在實務上的運作方式，以及你可以信任的程度。
+              - generic [ref=f18e41]:
+                - paragraph [ref=f18e42]: Tarek Sheasha
+                - paragraph [ref=f18e43]:
+                  - time [ref=f18e44]: 2026年9月8日
+          - listitem [ref=f18e45]:
+            - link [ref=f18e46] [cursor=pointer]:
+              - /url: /blog/how-we-designed-muse
+              - generic [ref=f18e48]:
+                - heading "Muse 的設計過程" [level=2] [ref=f18e49]
+                - paragraph [ref=f18e50]: 對我們來說，Muse 讓我們能夠取回最珍貴的資產：與親友相處的時光。
+              - generic [ref=f18e51]:
+                - paragraph [ref=f18e52]: Mona Sarantakos和Christine Awad
+                - paragraph [ref=f18e53]:
+                  - time [ref=f18e54]: 2026年9月8日
+      - region "準備好透過Muse完成更多任務了嗎？" [ref=f18e55]:
+        - generic [ref=f18e58]:
+          - generic [ref=f18e59]:
+            - paragraph [ref=f18e60]: 試試Muse
+            - heading "準備好透過Muse完成更多任務了嗎？" [level=2] [ref=f18e61]
+          - link "立即開始" [ref=f18e62] [cursor=pointer]:
+            - /url: /
+    - contentinfo "Meta 法律資訊" [ref=f18e63]:
+      - generic [ref=f18e65]:
+        - paragraph [ref=f18e66]: © Meta 2026
+        - navigation "法律連結" [ref=f18e67]:
+          - link "《隱私政策》" [ref=f18e68] [cursor=pointer]:
+            - /url: https://muse.ai/privacy?locale=zh_TW
+          - link "《Cookie 政策》" [ref=f18e69] [cursor=pointer]:
+            - /url: https://www.facebook.com/privacy/policies/cookies/?locale=zh_TW
+          - link "《使用條款》" [ref=f18e70] [cursor=pointer]:
+            - /url: https://muse.ai/terms?locale=zh_TW
+        - generic [ref=f18e71]:
+          - generic [ref=f18e72]: 來自
+          - img "Meta" [ref=f18e73]
+  - region "Notifications alt+T"
+  - alert [ref=f18e74]
