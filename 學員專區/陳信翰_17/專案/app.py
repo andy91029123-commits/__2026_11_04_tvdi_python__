@@ -1,122 +1,20 @@
-"""Steam 單機遊戲遊玩時間預測 demo（Streamlit）。執行：streamlit run app.py"""
-import datetime as dt
-from pathlib import Path
+"""Steam 單機遊戲遊玩時間 Demo（Streamlit）。執行：streamlit run app.py
 
-import joblib
-import numpy as np
-import pandas as pd
+三個分頁放在 app_pages/：資料概覽、模型評估、預測。共用邏輯在 demo_core.py。
+"""
 import streamlit as st
 
-MODEL_PATH = Path(__file__).parent / "model_output_v3" / "model_A.joblib"
-REF_DATE = dt.date(2026, 12, 14)          # 與訓練時計算「上架天數」的基準日相同
-CARD = "功能_Steam Trading Cards"
-SOFTWARE = {"Movie", "Utilities", "Audio Production", "Software Training", "Accounting",
-            "Animation & Modeling", "Game Development", "Design & Illustration",
-            "Video Production", "Photo Editing", "Web Publishing"}
+st.set_page_config(page_title="Steam 遊玩時間預測 Demo", page_icon="🎮", layout="wide")
 
-st.set_page_config(page_title="Steam 遊玩時間預測 Demo", page_icon="🎮", layout="centered")
-
-
-@st.cache_resource
-def load_artifacts():
-    art = joblib.load(MODEL_PATH)
-    art["model"].n_jobs = 1               # 單筆預測不需要平行運算
-    return art
-
-
-try:
-    art = load_artifacts()
-except FileNotFoundError:
-    st.error(f"找不到模型檔：{MODEL_PATH}\n請先執行 feature_model.py。")
-    st.stop()
-
-model, cols, fill = art["model"], list(art["columns"]), art["fill"]
-
-
-def options(prefix):
-    return sorted(c[len(prefix):] for c in cols if c.startswith(prefix))
-
-
-GENRES = [g for g in options("類型_") if g not in SOFTWARE]
-TAGS = options("標籤_")
-FEATS = [f for f in options("功能_") if f != "Steam Trading Cards"]
-DEFAULT_LANG = int(round(float(fill.get("語言數", 5))))
-
-# ---------- 預設值與範例 ----------
-DEFAULTS = dict(genres=[], tags=[], feats=[], price=9.99, rel=dt.date(2022, 1, 1),
-                ach=20, card=False, zh=False, dlc=0, lang=DEFAULT_LANG, audio=False)
-for k, v in DEFAULTS.items():
-    st.session_state.setdefault(k, v)
-
-EXAMPLES = {
-    "範例 1：RPG／策略、有卡牌": dict(genres=["RPG", "Strategy"], price=19.99,
-                                rel=dt.date(2020, 6, 1), ach=50, card=True, zh=True),
-    "範例 2：動作、無卡牌": dict(genres=["Action"], price=9.99,
-                            rel=dt.date(2020, 6, 1), ach=10, card=False, zh=False),
-}
-
-
-def load_example(name):
-    st.session_state.update(DEFAULTS)
-    ex = dict(EXAMPLES[name])
-    ex["genres"] = [g for g in ex.get("genres", []) if g in GENRES]
-    st.session_state.update(ex)
-
-
-# ---------- 介面 ----------
-st.title("🎮 Steam 單機遊戲遊玩時間預測")
-st.caption("輸入遊戲規格，模型會估計這類遊戲的「遊玩時間中位數」。僅供課堂示範。")
-
-c1, c2 = st.columns(2)
-for col_, name in zip((c1, c2), EXAMPLES):
-    col_.button(name, on_click=load_example, args=(name,), use_container_width=True)
-
-st.multiselect("遊戲類型", GENRES, key="genres")
-a, b = st.columns(2)
-a.number_input("原價（資料集單位，通常為美元；0 代表免費）", min_value=0.0, step=1.0,
-            format="%.2f", key="price")
-b.date_input("上架日期", min_value=dt.date(2003, 1, 1), max_value=dt.date(2026, 12, 31),
-            key="rel")
-a.number_input("成就數", min_value=0, step=1, key="ach")
-b.write("")
-b.checkbox("有 Steam 集換式卡牌", key="card")
-b.checkbox("支援中文（繁或簡）", key="zh")
-
-with st.expander("進階設定"):
-    st.multiselect("玩法標籤（資料中最常見的 30 個）", TAGS, key="tags")
-    st.multiselect("其他功能", FEATS, key="feats")
-    x, y_ = st.columns(2)
-    x.number_input("DLC 數", min_value=0, step=1, key="dlc")
-    y_.number_input("支援語言數", min_value=1, step=1, key="lang")
-    st.checkbox("有完整配音", key="audio")
-
-# ---------- 組成特徵並預測 ----------
-s = st.session_state
-row = pd.Series(0.0, index=cols)
-price = float(s.price)
-days = max((REF_DATE - s.rel).days, 0)
-row["原價"] = np.log1p(price)              # 訓練時價格、DLC、成就數都取過 log1p
-row["是否免費"] = int(price == 0)
-row["上架天數"] = days
-row["DLC數"] = np.log1p(s.dlc)
-row["成就數"] = np.log1p(s.ach)
-row["語言數"] = s.lang
-row["語言數異常"] = 0
-row["支援中文"] = int(s.zh)
-row["完整配音"] = int(s.audio)
-for g in s.genres:
-    row[f"類型_{g}"] = 1
-for t in s.tags:
-    row[f"標籤_{t}"] = 1
-for f in s.feats:
-    row[f"功能_{f}"] = 1
-if CARD in row.index:
-    row[CARD] = int(s.card)
-
-pred_log = float(model.predict(pd.DataFrame([row])[cols])[0])
-hours = np.expm1(pred_log) / 60
-
-st.divider()
-st.metric("預估遊玩時間中位數", f"約 {hours:.1f} 小時")
-st.caption("模型：隨機森林（測試集平均誤差約 8 小時）。結果反映資料中的關聯，"
-        "不代表「加上某個功能就會讓玩家玩更久」。")
+page = st.navigation(
+    [
+        st.Page("app_pages/overview.py", title="資料概覽", icon=":material/table_chart:",
+                help="steam_data_clean3.csv 排除 30 款非遊戲後的筆數、欄位與遊玩時間中位數的基本統計。"),
+        st.Page("app_pages/evaluation.py", title="模型評估", icon=":material/analytics:",
+                help="A–E 版比較、預測 vs 實際、特徵重要度、換亂數種子重訓，以及上傳新模型替換。"),
+        st.Page("app_pages/predict.py", title="預測", icon=":material/sports_esports:",
+                help="輸入遊戲規格，用 A 版隨機森林估計遊玩時間中位數。"),
+    ],
+    position="top",
+)
+page.run()
