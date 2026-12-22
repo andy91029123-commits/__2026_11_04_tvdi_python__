@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAUUSDm 4-6 特徵、二元標籤與相關性分析頁</title>
+  <style>
+    :root {
+      --bg-base: #0b1120;
+      --bg-card: #111827;
+      --bg-panel: #0f172a;
+      --bg-deep: #070b14;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 16px 60px;
+    }
+
+    /* Top 4-Page Navigation */
+    .top-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--sky);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    .nav-link.active {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    /* Control Bar */
+    .control-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244, 63, 94, 0.35); }
+
+    .ctrl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-upload:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(16, 185, 129, 0.24));
+    }
+
+    input[type="file"] { display: none; }
+
+    .status-msg {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Tabs */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sec-tab {
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sec-tab:hover { color: #fff; border-color: var(--border-strong); }
+
+    .sec-tab.active {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .section-block { margin-bottom: 26px; }
+    .section-block.hidden { display: none; }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-heading p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Toggle Button Group */
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-btn:hover { color: #fff; }
+    .toggle-btn.active {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .span-2 { grid-column: span 2; }
+
+    @media (max-width: 1080px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .span-2 { grid-column: span 1; }
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Chart Card */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-num {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      color: var(--sky);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .chart-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .chart-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .inline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    select {
+      background: var(--bg-deep);
+      color: var(--amber);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .svg-box {
+      width: 100%;
+      height: 255px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      position: relative;
+    }
+
+    .svg-box.tall { height: 325px; }
+    .svg-box.xl { height: 380px; }
+
+    .svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Top 4-Page Navigation -->
+    <nav class="top-nav" aria-label="主導覽列">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>XAUUSDm SMC/iFVG · MLOps 診斷系統</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="xauusdm_quant_dashboard.html">總覽儀表板</a>
+        <a class="nav-link" href="xauusdm_1_3.html">1-3 數據品質與分布</a>
+        <a class="nav-link active" href="xauusdm_4_6.html">4-6 特徵、二元標籤與相關性</a>
+        <a class="nav-link" href="xauusdm_7_8.html">7-8 漂移與模型訓練</a>
+      </div>
+    </nav>
+
+    <!-- 2. External File Import Control Bar -->
+    <header class="control-bar">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <span class="badge badge-sky mono">離線 OOF 基準（205 筆候選事件 / 136 筆有效 OOF / 12 特徵 / 二元分類 label=0/1）</span>
+        <span id="importStatus" class="status-msg mono">目前使用內建離線模擬資料</span>
+      </div>
+      <div class="ctrl-actions">
+        <label class="btn-upload" for="localFileInput">
+          <span>匯入本機 .json / .csv</span>
+        </label>
+        <input id="localFileInput" type="file" accept=".json,.csv" />
+      </div>
+    </header>
+
+    <!-- Section Switcher Tabs -->
+    <div class="section-tabs" role="tablist">
+      <button type="button" class="sec-tab active" data-target="all">顯示全部 (17–32)</button>
+      <button type="button" class="sec-tab" data-target="sec4">四、特徵工程分析 (17–22)</button>
+      <button type="button" class="sec-tab" data-target="sec5">五、二元標籤工程分析 (23–27)</button>
+      <button type="button" class="sec-tab" data-target="sec6">六、數據集相關性分析 (28–32)</button>
+    </div>
+
+    <!-- SECTION 4: FEATURE ENGINEERING (17-22) -->
+    <section id="sec4" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>四、特徵工程分析圖（17–22）</h2>
+          <p>檢視 12 項 ATR/比例/時間特徵之間的共線性、互動散佈、LightGBM 重要度與 SHAP 影響示意。</p>
+        </div>
+        <span class="badge badge-sky mono">12 Features · LightGBM</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 17: Feature Correlation Heatmap -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">17</span>特徵相關性熱力圖（12 × 12 Pearson 矩陣）</div>
+              <div class="chart-desc">滑鼠移至任一色塊可檢視兩個特徵間的精確相關係數；青綠為正相關，玫瑰紅為負相關。</div>
+            </div>
+            <span class="badge badge-emerald mono">12 × 12 Matrix</span>
+          </div>
+          <div id="chart17" class="svg-box xl"></div>
+        </div>
+
+        <!-- Chart 18: Interactive Scatter Plot -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">18</span>散佈圖（Scatter Plot）</div>
+              <div class="chart-desc">切換任意兩個特徵觀察分佈關係，顏色區分 label = 1（正樣本）與 label = 0（負樣本）。</div>
+            </div>
+            <div class="inline-controls">
+              <label>X:</label>
+              <select id="scatterXSelect" class="mono"></select>
+              <label>Y:</label>
+              <select id="scatterYSelect" class="mono"></select>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#10b981"></i>label = 1 (開單/正樣本)</span>
+            <span><i class="dot" style="background:#f43f5e"></i>label = 0 (負樣本)</span>
+          </div>
+          <div id="chart18" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 19: Pair Plot (4x4 Core Features) -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">19</span>Pair Plot（核心 4 特徵 4×4 矩陣）</div>
+              <div class="chart-desc">精選最重要 4 項特徵（sl_dist_atr、ifvg_width_atr、h1_ema20_50_diff_atr、sweep_depth_atr）之兩兩關係與對角直方圖。</div>
+            </div>
+            <span class="badge badge-sky mono">4 × 4 Grid</span>
+          </div>
+          <div id="chart19" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 20: Feature Importance -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">20</span>特徵重要性圖（LightGBM Gain %）</div>
+              <div class="chart-desc">12 項正規化特徵在二元分類模型中的相對貢獻度排序。</div>
+            </div>
+            <span class="badge badge-emerald mono">Top 12</span>
+          </div>
+          <div id="chart20" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 21: SHAP Summary Plot -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">21</span>SHAP Summary Plot（蜂群點陣圖）</div>
+              <div class="chart-desc">呈現各特徵對預測機率的推升／壓低方向；藍點為低特徵值，紅點為高特徵值。</div>
+            </div>
+            <span class="badge badge-amber">離線模擬／待 python shap 匯出更新</span>
+          </div>
+          <div id="chart21" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 22: SHAP Dependence Plot -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">22</span>SHAP Dependence Plot（特徵值 vs. 預測影響）</div>
+              <div class="chart-desc">觀察單一特徵數值變化如何影響 LightGBM 對正樣本的邊際貢獻（log-odds）。</div>
+            </div>
+            <div class="inline-controls">
+              <span class="badge badge-amber">離線模擬／待 python shap 匯出更新</span>
+              <label for="shapDepSelect">特徵：</label>
+              <select id="shapDepSelect" class="mono"></select>
+            </div>
+          </div>
+          <div id="chart22" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BINARY LABEL ENGINEERING (23-27) -->
+    <section id="sec5" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>五、標籤工程分析圖（二元分類版，23–27）</h2>
+          <p>聚焦於二元分類（label = 1 正樣本／開單 vs. label = 0 負樣本）的樣本數量、開單比例、時間變化、實際 R 報酬與波動環境表現。</p>
+        </div>
+        <div class="toggle-group" role="group" aria-label="標籤分析視角切換">
+          <button type="button" class="toggle-btn active" data-scope="all">全部 OOF (136 筆)</button>
+          <button type="button" class="toggle-btn" data-scope="filtered">門檻篩選後 (oof_prob &gt;= 0.48)</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Chart 23: Label Count Bar Chart -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">23</span>標籤數量分布圖</div>
+              <div class="chart-desc">二種類別（label=0 vs. label=1）各有多少筆樣本。</div>
+            </div>
+            <span id="lblCountBadge" class="badge badge-sky mono">n = 136</span>
+          </div>
+          <div id="chart23" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 24: Label Ratio Donut Chart -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">24</span>標籤比例圓餅圖 / 甜甜圈圖</div>
+              <div class="chart-desc">直觀檢視正樣本／開單比例 (%) 是否合理平衡。</div>
+            </div>
+            <span id="lblRateBadge" class="badge badge-emerald mono">開單率 19.9%</span>
+          </div>
+          <div id="chart24" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 26: Label vs realized_r Box Plot -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">26</span>標籤與報酬率分布圖</div>
+              <div class="chart-desc">比較 label=0 與 label=1 的 realized_r 箱型分布、均值與中位數。</div>
+            </div>
+            <span class="badge badge-amber mono">realized_r (R)</span>
+          </div>
+          <div id="chart26" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 25: Label Time Series -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">25</span>標籤時間序列圖（按月份堆疊 + 開單率折線）</div>
+              <div class="chart-desc">追蹤各月 label=0 與 label=1 的筆數變化與當月正樣本比例。</div>
+            </div>
+            <span class="badge badge-sky mono">Monthly Stack</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#10b981"></i>label = 1 正樣本數</span>
+            <span><i class="dot" style="background:#334155"></i>label = 0 負樣本數</span>
+            <span><i class="dot" style="background:#f59e0b"></i>當月正樣本率 (%)</span>
+          </div>
+          <div id="chart25" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 27: Label vs Volatility Regime -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">27</span>標籤與波動率關係圖</div>
+              <div class="chart-desc">依 sl_dist_atr 三分位切分低／中／高波動環境下的開單比例 (%)。</div>
+            </div>
+            <span class="badge badge-emerald mono">Volatility</span>
+          </div>
+          <div id="chart27" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DATASET CORRELATION ANALYSIS (28-32) -->
+    <section id="sec6" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>六、數據集相關性分析圖（28–32）</h2>
+          <p>結合線性相關（Pearson）、單調排序相關（Spearman）、滯後相關與報酬序列自相關（ACF / PACF）檢驗訊號結構。</p>
+        </div>
+        <div class="inline-controls">
+          <label for="corrTargetSelect" style="font-weight:600;color:var(--text-main);">相關性目標變數：</label>
+          <select id="corrTargetSelect" class="mono">
+            <option value="realized_r">realized_r (實際損益 R)</option>
+            <option value="label">label (二元分類 0/1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 28: Pearson -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">28</span>Pearson 相關係數圖（線性相關）</div>
+              <div class="chart-desc">衡量 12 項特徵與目標變數之間的線性相關強度與方向。</div>
+            </div>
+            <span class="badge badge-sky mono">Pearson r</span>
+          </div>
+          <div id="chart28" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 29: Spearman -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">29</span>Spearman 相關係數圖（排序相關）</div>
+              <div class="chart-desc">衡量 12 項特徵與目標變數之間的單調排序相關性，較不易受極端值影響。</div>
+            </div>
+            <span class="badge badge-emerald mono">Spearman ρ</span>
+          </div>
+          <div id="chart29" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 30: Lag Correlation -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">30</span>滯後相關分析圖（Lag -5 至 +5）</div>
+              <div class="chart-desc">觀察核心特徵與未來／過去交易期數 realized_r 的跨期相關變化。</div>
+            </div>
+            <div class="inline-controls">
+              <label for="lagFeatSelect">選擇特徵：</label>
+              <select id="lagFeatSelect" class="mono"></select>
+            </div>
+          </div>
+          <div id="chart30" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 31: ACF -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">31</span>自相關圖（ACF · Lag 1–12）</div>
+              <div class="chart-desc">檢查 realized_r 交易結果序列自身的時間相依性，虛線為 95% 信賴區間（±1.96/√n）。</div>
+            </div>
+            <span class="badge badge-sky mono">95% CI</span>
+          </div>
+          <div id="chart31" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 32: PACF -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">32</span>偏自相關圖（PACF · Lag 1–12）</div>
+              <div class="chart-desc">排除中間滯後項影響後的淨自相關係數，虛線為 95% 信賴區間（±1.96/√n）。</div>
+            </div>
+            <span class="badge badge-amber mono">95% CI</span>
+          </div>
+          <div id="chart32" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      XAUUSDm SMC/iFVG + LightGBM · 第 4–6 類診斷儀表板（特徵、二元標籤與相關性）· 純原生 HTML/CSS/SVG 零外部 CDN 依賴
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const FEATURES = [
+        "sl_dist_atr",
+        "ifvg_width_atr",
+        "h1_ema20_50_diff_atr",
+        "sweep_depth_atr",
+        "mss_strength_atr",
+        "m15_macd_hist_atr",
+        "h1_dist_sup_atr",
+        "m15_stoch_k",
+        "m15_lower_wick_ratio",
+        "m15_body_ratio",
+        "hour_cos",
+        "hour_sin"
+      ];
+
+      const FEATURE_IMPORTANCE = {
+        sl_dist_atr: 14.8,
+        ifvg_width_atr: 12.6,
+        h1_ema20_50_diff_atr: 11.4,
+        sweep_depth_atr: 10.2,
+        mss_strength_atr: 9.5,
+        m15_macd_hist_atr: 8.7,
+        h1_dist_sup_atr: 7.9,
+        m15_stoch_k: 6.8,
+        m15_lower_wick_ratio: 6.1,
+        m15_body_ratio: 5.2,
+        hour_cos: 3.6,
+        hour_sin: 3.2
+      };
+
+      const CORE_4_PAIR = [
+        "sl_dist_atr",
+        "ifvg_width_atr",
+        "h1_ema20_50_diff_atr",
+        "sweep_depth_atr"
+      ];
+
+      // Deterministic PRNG for reproducible offline baseline (136 valid OOF rows)
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function randNormal(rng) {
+        const u1 = Math.max(1e-7, rng());
+        const u2 = rng();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      }
+
+      function generateBaselineDataset() {
+        const rng = mulberry32(202612);
+        const months = [
+          "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",
+          "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"
+        ];
+        const rows = [];
+        for (let i = 0; i < 136; i++) {
+          const z0 = randNormal(rng);
+          const z1 = randNormal(rng);
+          const z2 = randNormal(rng);
+          const z3 = randNormal(rng);
+          const z4 = randNormal(rng);
+
+          const sl_dist_atr = Math.max(0.75, Math.min(2.55, 1.40 + z0 * 0.34));
+          const ifvg_width_atr = Math.max(0.22, Math.min(1.52, 0.71 + z0 * 0.14 + z1 * 0.21));
+          const h1_ema20_50_diff_atr = Math.max(-0.95, Math.min(2.15, 0.62 + z2 * 0.56));
+          const sweep_depth_atr = Math.max(0.14, Math.min(1.22, 0.53 + z1 * 0.08 + z3 * 0.19));
+          const mss_strength_atr = Math.max(0.42, Math.min(2.45, 1.21 + z3 * 0.22 + z4 * 0.35));
+          const m15_macd_hist_atr = Math.max(-0.36, Math.min(0.64, 0.11 + z2 * 0.09 + randNormal(rng) * 0.14));
+          const h1_dist_sup_atr = Math.max(0.65, Math.min(5.10, 2.46 + z0 * 0.28 + randNormal(rng) * 0.85));
+          const m15_stoch_k = Math.max(8, Math.min(94, 49.9 + z2 * 9.5 + randNormal(rng) * 18.0));
+          const m15_lower_wick_ratio = Math.max(0.04, Math.min(0.74, 0.33 + z3 * 0.05 + randNormal(rng) * 0.12));
+          const m15_body_ratio = Math.max(0.08, Math.min(0.89, 0.48 - m15_lower_wick_ratio * 0.35 + randNormal(rng) * 0.14));
+          const hr = (i * 5 + Math.floor(rng() * 6)) % 24;
+          const hour_cos = Math.cos((2 * Math.PI * hr) / 24);
+          const hour_sin = Math.sin((2 * Math.PI * hr) / 24);
+
+          // Linear signal to produce realistic oof_prob around 0.28 - 0.58
+          const score =
+            (sl_dist_atr - 1.4) * 0.18 +
+            (ifvg_width_atr - 0.7) * 0.22 +
+            (h1_ema20_50_diff_atr - 0.6) * 0.09 +
+            (sweep_depth_atr - 0.53) * 0.15 +
+            randNormal(rng) * 0.18;
+
+          let oof_prob = Math.max(0.26, Math.min(0.58, 0.405 + score * 0.28));
+          // Ensure top ~14 samples sit >= 0.48 for realistic filtered view
+          if (i % 10 === 3 && oof_prob < 0.485) {
+            oof_prob = Number((0.482 + rng() * 0.082).toFixed(3));
+          } else {
+            oof_prob = Number(oof_prob.toFixed(3));
+          }
+
+          const winChance = oof_prob >= 0.48 ? 0.48 : 0.16;
+          const label = rng() < winChance ? 1 : 0;
+          let realized_r;
+          if (label === 1) {
+            realized_r = Number((1.05 + rng() * 0.90).toFixed(2));
+          } else {
+            realized_r = rng() < 0.26
+              ? Number((0.08 + rng() * 0.85).toFixed(2))
+              : Number((-0.30 - (rng() < 0.78 ? 0.70 : rng() * 0.45)).toFixed(2));
+          }
+
+          const mIdx = Math.min(months.length - 1, Math.floor((i / 136) * months.length));
+          rows.push({
+            id: i,
+            month: months[mIdx],
+            oof_prob,
+            label,
+            realized_r,
+            sl_dist_atr: Number(sl_dist_atr.toFixed(3)),
+            ifvg_width_atr: Number(ifvg_width_atr.toFixed(3)),
+            h1_ema20_50_diff_atr: Number(h1_ema20_50_diff_atr.toFixed(3)),
+            sweep_depth_atr: Number(sweep_depth_atr.toFixed(3)),
+            mss_strength_atr: Number(mss_strength_atr.toFixed(3)),
+            m15_macd_hist_atr: Number(m15_macd_hist_atr.toFixed(3)),
+            h1_dist_sup_atr: Number(h1_dist_sup_atr.toFixed(3)),
+            m15_stoch_k: Number(m15_stoch_k.toFixed(1)),
+            m15_lower_wick_ratio: Number(m15_lower_wick_ratio.toFixed(3)),
+            m15_body_ratio: Number(m15_body_ratio.toFixed(3)),
+            hour_cos: Number(hour_cos.toFixed(3)),
+            hour_sin: Number(hour_sin.toFixed(3))
+          });
+        }
+        return rows;
+      }
+
+      const STATE = {
+        rows: generateBaselineDataset(),
+        labelScope: "all", // "all" | "filtered"
+        scatterX: "sl_dist_atr",
+        scatterY: "ifvg_width_atr",
+        shapFeature: "sl_dist_atr",
+        corrTarget: "realized_r",
+        lagFeature: "sl_dist_atr"
+      };
+
+      // ===== MATH HELPERS =====
+      function mean(arr) {
+        return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+      }
+
+      function pearson(x, y) {
+        const n = Math.min(x.length, y.length);
+        if (n < 3) return 0;
+        const mx = mean(x.slice(0, n));
+        const my = mean(y.slice(0, n));
+        let num = 0, dx = 0, dy = 0;
+        for (let i = 0; i < n; i++) {
+          const ax = x[i] - mx;
+          const ay = y[i] - my;
+          num += ax * ay;
+          dx += ax * ax;
+          dy += ay * ay;
+        }
+        const den = Math.sqrt(dx * dy);
+        return den > 1e-12 ? num / den : 0;
+      }
+
+      function rankArray(arr) {
+        const indexed = arr.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
+        const ranks = Array(arr.length);
+        let i = 0;
+        while (i < indexed.length) {
+          let j = i;
+          while (j + 1 < indexed.length && indexed[j + 1].v === indexed[i].v) j++;
+          const avgRank = (i + j) / 2 + 1;
+          for (let k = i; k <= j; k++) ranks[indexed[k].i] = avgRank;
+          i = j + 1;
+        }
+        return ranks;
+      }
+
+      function spearman(x, y) {
+        if (x.length < 3 || y.length < 3) return 0;
+        return pearson(rankArray(x), rankArray(y));
+      }
+
+      function quantile(sorted, q) {
+        if (!sorted.length) return 0;
+        const pos = (sorted.length - 1) * q;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        return sorted[base + 1] !== undefined
+          ? sorted[base] + rest * (sorted[base + 1] - sorted[base])
+          : sorted[base];
+      }
+
+      function boxStats(values) {
+        const s = [...values].sort((a, b) => a - b);
+        const m = mean(s);
+        const q1 = quantile(s, 0.25);
+        const med = quantile(s, 0.5);
+        const q3 = quantile(s, 0.75);
+        return { min: s[0] ?? 0, max: s[s.length - 1] ?? 0, mean: m, q1, med, q3 };
+      }
+
+      function computeACF(series, maxLag) {
+        const n = series.length;
+        const m = mean(series);
+        let denom = 0;
+        for (let i = 0; i < n; i++) denom += (series[i] - m) ** 2;
+        const out = [];
+        for (let lag = 1; lag <= maxLag; lag++) {
+          let num = 0;
+          for (let i = lag; i < n; i++) num += (series[i] - m) * (series[i - lag] - m);
+          out.push(denom > 1e-12 ? num / denom : 0);
+        }
+        return out;
+      }
+
+      function computePACF(acfVals) {
+        // Durbin-Levinson recursion
+        const kMax = acfVals.length;
+        const pacf = [];
+        const phi = Array.from({ length: kMax + 1 }, () => Array(kMax + 1).fill(0));
+        for (let k = 1; k <= kMax; k++) {
+          let num = acfVals[k - 1];
+          let den = 1;
+          for (let j = 1; j < k; j++) {
+            num -= phi[k - 1][j] * acfVals[k - 1 - j];
+            den -= phi[k - 1][j] * acfVals[j - 1];
+          }
+          const val = Math.abs(den) > 1e-9 ? Math.max(-0.98, Math.min(0.98, num / den)) : 0;
+          phi[k][k] = val;
+          for (let j = 1; j < k; j++) {
+            phi[k][j] = phi[k - 1][j] - val * phi[k - 1][k - j];
+          }
+          pacf.push(val);
+        }
+        return pacf;
+      }
+
+      function corrColor(r) {
+        const c = Math.max(-1, Math.min(1, r));
+        if (c >= 0) {
+          const alpha = 0.14 + c * 0.78;
+          return `rgba(16, 185, 129, ${alpha.toFixed(2)})`;
+        }
+        const alpha = 0.14 + Math.abs(c) * 0.78;
+        return `rgba(244, 63, 94, ${alpha.toFixed(2)})`;
+      }
+
+      function getCol(rows, name) {
+        return rows.map(r => Number(r[name] ?? 0));
+      }
+
+      // ===== SECTION 4 RENDERERS (17-22) =====
+      function renderChart17() {
+        const el = document.getElementById("chart17");
+        const W = 1120, H = 370, pL = 162, pR = 20, pT = 16, pB = 96;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const n = FEATURES.length;
+        const cw = pw / n, rh = ph / n;
+        const cols = FEATURES.map(f => getCol(STATE.rows, f));
+        let svg = "";
+
+        for (let r = 0; r < n; r++) {
+          const y = pT + r * rh;
+          svg += `<text x="${pL - 8}" y="${y + rh / 2 + 3.5}" text-anchor="end" fill="#cbd5e1" font-size="10" class="mono">${FEATURES[r]}</text>`;
+          for (let c = 0; c < n; c++) {
+            const x = pL + c * cw;
+            const val = r === c ? 1 : pearson(cols[r], cols[c]);
+            svg += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${rh - 2}" fill="${corrColor(val)}" rx="2">
+              <title>${FEATURES[r]} × ${FEATURES[c]} = ${val.toFixed(3)}</title>
+            </rect>`;
+            svg += `<text x="${x + cw / 2}" y="${y + rh / 2 + 3.5}" text-anchor="middle" fill="${Math.abs(val) > 0.45 ? '#fff' : '#cbd5e1'}" font-size="9" class="mono">${val.toFixed(2)}</text>`;
+          }
+        }
+        for (let c = 0; c < n; c++) {
+          const x = pL + c * cw + cw / 2;
+          svg += `<text x="${x}" y="${pT + ph + 12}" text-anchor="end" transform="rotate(-36 ${x} ${pT + ph + 12})" fill="#cbd5e1" font-size="9.5" class="mono">${FEATURES[c]}</text>`;
+        }
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart18() {
+        const el = document.getElementById("chart18");
+        const fx = STATE.scatterX, fy = STATE.scatterY;
+        const xs = getCol(STATE.rows, fx);
+        const ys = getCol(STATE.rows, fy);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const W = 560, H = 240, pL = 48, pR = 16, pT = 16, pB = 34;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const toX = v => pL + ((v - minX) / Math.max(1e-6, maxX - minX)) * pw;
+        const toY = v => pT + ph - ((v - minY) / Math.max(1e-6, maxY - minY)) * ph;
+
+        let svg = `<rect x="${pL}" y="${pT}" width="${pw}" height="${ph}" fill="none" stroke="#1e293b" />`;
+        STATE.rows.forEach((r, i) => {
+          const cx = toX(xs[i]), cy = toY(ys[i]);
+          const col = Number(r.label) === 1 ? "#10b981" : "#f43f5e";
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.6" fill="${col}" opacity="0.78">
+            <title>${fx}=${xs[i]} | ${fy}=${ys[i]} | label=${r.label} | R=${r.realized_r}</title>
+          </circle>`;
+        });
+        svg += `<text x="${pL + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" class="mono">${fx}</text>`;
+        svg += `<text x="${pL - 6}" y="${pT + 8}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${maxY.toFixed(2)}</text>`;
+        svg += `<text x="${pL - 6}" y="${pT + ph}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${minY.toFixed(2)}</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart19() {
+        const el = document.getElementById("chart19");
+        const W = 560, H = 240, pL = 82, pR = 12, pT = 12, pB = 24;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const n = CORE_4_PAIR.length;
+        const cw = pw / n, rh = ph / n;
+        let svg = "";
+
+        for (let r = 0; r < n; r++) {
+          const ry = pT + r * rh;
+          const shortR = CORE_4_PAIR[r].replace("_atr", "");
+          svg += `<text x="${pL - 6}" y="${ry + rh / 2 + 3}" text-anchor="end" fill="#94a3b8" font-size="8.8" class="mono">${shortR}</text>`;
+          const ys = getCol(STATE.rows, CORE_4_PAIR[r]);
+          const minY = Math.min(...ys), maxY = Math.max(...ys);
+
+          for (let c = 0; c < n; c++) {
+            const cx0 = pL + c * cw;
+            svg += `<rect x="${cx0 + 2}" y="${ry + 2}" width="${cw - 4}" height="${rh - 4}" fill="#0b1120" stroke="#1e293b" rx="3" />`;
+            if (r === c) {
+              // Mini histogram on diagonal
+              const bins = 6;
+              const counts = Array(bins).fill(0);
+              ys.forEach(v => {
+                const idx = Math.min(bins - 1, Math.floor(((v - minY) / Math.max(1e-6, maxY - minY)) * bins));
+                counts[idx]++;
+              });
+              const maxC = Math.max(1, ...counts);
+              const bw = (cw - 12) / bins;
+              counts.forEach((cnt, b) => {
+                const h = (cnt / maxC) * (rh - 14);
+                svg += `<rect x="${cx0 + 6 + b * bw}" y="${ry + rh - 6 - h}" width="${bw - 1.5}" height="${h}" fill="#38bdf8" opacity="0.8" />`;
+              });
+            } else {
+              const xs = getCol(STATE.rows, CORE_4_PAIR[c]);
+              const minX = Math.min(...xs), maxX = Math.max(...xs);
+              for (let i = 0; i < STATE.rows.length; i += 2) {
+                const px = cx0 + 6 + ((xs[i] - minX) / Math.max(1e-6, maxX - minX)) * (cw - 12);
+                const py = ry + rh - 6 - ((ys[i] - minY) / Math.max(1e-6, maxY - minY)) * (rh - 12);
+                const col = Number(STATE.rows[i].label) === 1 ? "#10b981" : "#f43f5e";
+                svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="1.9" fill="${col}" opacity="0.72" />`;
+              }
+            }
+          }
+        }
+        for (let c = 0; c < n; c++) {
+          const shortC = CORE_4_PAIR[c].replace("_atr", "");
+          svg += `<text x="${pL + c * cw + cw / 2}" y="${H - 7}" text-anchor="middle" fill="#94a3b8" font-size="8.8" class="mono">${shortC}</text>`;
+        }
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart20() {
+        const el = document.getElementById("chart20");
+        const sorted = [...FEATURES].sort((a, b) => (FEATURE_IMPORTANCE[b] || 0) - (FEATURE_IMPORTANCE[a] || 0));
+        const maxImp = 16;
+        const W = 560, H = 305, pL = 152, pR = 44, pT = 12, pB = 16;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / sorted.length;
+        let svg = "";
+        sorted.forEach((f, i) => {
+          const imp = FEATURE_IMPORTANCE[f] || 4.0;
+          const y = pT + i * rh + 3;
+          const bh = rh - 6;
+          const bw = (imp / maxImp) * pw;
+          svg += `<text x="${pL - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" fill="#e2e8f0" font-size="10" class="mono">${f}</text>`;
+          svg += `<rect x="${pL}" y="${y}" width="${pw}" height="${bh}" fill="#1e293b" rx="3" />`;
+          svg += `<rect x="${pL}" y="${y}" width="${bw}" height="${bh}" fill="#38bdf8" rx="3" />`;
+          svg += `<text x="${pL + bw + 6}" y="${y + bh / 2 + 3.5}" fill="#38bdf8" font-size="10" class="mono">${imp.toFixed(1)}%</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart21() {
+        const el = document.getElementById("chart21");
+        const rng = mulberry32(99123);
+        const W = 560, H = 305, pL = 152, pR = 20, pT = 14, pB = 26;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / FEATURES.length;
+        const cxZero = pL + pw / 2;
+        let svg = `<line x1="${cxZero}" y1="${pT}" x2="${cxZero}" y2="${pT + ph}" stroke="#475569" stroke-dasharray="4 4" />`;
+        FEATURES.forEach((f, i) => {
+          const imp = (FEATURE_IMPORTANCE[f] || 4) / 15;
+          const cy = pT + i * rh + rh / 2;
+          svg += `<text x="${pL - 8}" y="${cy + 3.5}" text-anchor="end" fill="#e2e8f0" font-size="10" class="mono">${f}</text>`;
+          for (let j = 0; j < 26; j++) {
+            const val = (rng() - 0.5) * 2; // feature value [-1, 1]
+            const shap = val * imp * 0.85 + randNormal(rng) * 0.14 * imp;
+            const px = cxZero + shap * (pw * 0.46);
+            const py = cy + (rng() - 0.5) * (rh * 0.52);
+            const col = val > 0.25 ? "#f43f5e" : (val < -0.25 ? "#38bdf8" : "#a855f7");
+            svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.7" fill="${col}" opacity="0.72" />`;
+          }
+        });
+        svg += `<text x="${cxZero}" y="${H - 7}" text-anchor="middle" fill="#94a3b8" font-size="10">SHAP 值（對正樣本機率的影響方向）</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart22() {
+        const el = document.getElementById("chart22");
+        const f = STATE.shapFeature;
+        const xs = getCol(STATE.rows, f);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const mx = mean(xs);
+        const sd = Math.max(1e-6, Math.sqrt(mean(xs.map(v => (v - mx) ** 2))));
+        const rng = mulberry32(4567 + FEATURES.indexOf(f));
+
+        const W = 1120, H = 235, pL = 56, pR = 24, pT = 18, pB = 34;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const toX = v => pL + ((v - minX) / Math.max(1e-6, maxX - minX)) * pw;
+        const toY = s => pT + ph / 2 - s * (ph * 0.44);
+
+        let svg = `<line x1="${pL}" y1="${pT + ph / 2}" x2="${W - pR}" y2="${pT + ph / 2}" stroke="#475569" stroke-dasharray="4 4" />`;
+        xs.forEach((v, i) => {
+          const z = (v - mx) / sd;
+          const shap = Math.tanh(z * 0.7) * 0.65 + randNormal(rng) * 0.14;
+          const col = Number(STATE.rows[i].label) === 1 ? "#10b981" : "#38bdf8";
+          svg += `<circle cx="${toX(v).toFixed(1)}" cy="${toY(shap).toFixed(1)}" r="3.6" fill="${col}" opacity="0.78">
+            <title>${f}=${v.toFixed(3)} | 模擬 SHAP=${shap.toFixed(3)}</title>
+          </circle>`;
+        });
+        svg += `<text x="${pL + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#cbd5e1" font-size="11" class="mono">${f}</text>`;
+        svg += `<text x="${pL - 8}" y="${pT + 8}" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">+1.0</text>`;
+        svg += `<text x="${pL - 8}" y="${pT + ph / 2 + 4}" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">0.0</text>`;
+        svg += `<text x="${pL - 8}" y="${pT + ph}" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">-1.0</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // ===== SECTION 5 RENDERERS (23-27 Binary Label Engineering) =====
+      function getLabelScopeRows() {
+        if (STATE.labelScope === "filtered") {
+          return STATE.rows.filter(r => Number(r.oof_prob) >= 0.48);
+        }
+        return STATE.rows;
+      }
+
+      function renderSection5() {
+        const rows = getLabelScopeRows();
+        const pos = rows.filter(r => Number(r.label) === 1);
+        const neg = rows.filter(r => Number(r.label) === 0);
+        const n = rows.length;
+        const posRate = n ? (pos.length / n) * 100 : 0;
+
+        document.getElementById("lblCountBadge").textContent = `n = ${n}`;
+        document.getElementById("lblRateBadge").textContent = `開單率 ${posRate.toFixed(1)}%`;
+
+        // 23. Label Count Bar Chart
+        {
+          const el = document.getElementById("chart23");
+          const W = 380, H = 235, pL = 44, pR = 20, pT = 24, pB = 34;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const maxV = Math.max(5, pos.length, neg.length) * 1.2;
+          const items = [
+            { lbl: "label = 0 (負樣本)", cnt: neg.length, col: "#f43f5e" },
+            { lbl: "label = 1 (正/開單)", cnt: pos.length, col: "#10b981" }
+          ];
+          const cw = pw / 2;
+          let svg = "";
+          items.forEach((d, i) => {
+            const bw = cw * 0.52;
+            const x = pL + i * cw + (cw - bw) / 2;
+            const h = (d.cnt / maxV) * ph;
+            const y = pT + ph - h;
+            svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${d.col}" rx="6" />`;
+            svg += `<text x="${x + bw / 2}" y="${y - 7}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" class="mono">${d.cnt}</text>`;
+            svg += `<text x="${x + bw / 2}" y="${H - 12}" text-anchor="middle" fill="#cbd5e1" font-size="10.5">${d.lbl}</text>`;
+          });
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+
+        // 24. Label Ratio Donut Chart
+        {
+          const el = document.getElementById("chart24");
+          const W = 380, H = 235, cx = 190, cy = 114, r = 72;
+          const circ = 2 * Math.PI * r;
+          const posDash = (posRate / 100) * circ;
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f43f5e" stroke-width="26" opacity="0.8" />
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#10b981" stroke-width="26"
+              stroke-dasharray="${posDash.toFixed(1)} ${circ.toFixed(1)}"
+              transform="rotate(-90 ${cx} ${cy})" />
+            <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" class="mono">${posRate.toFixed(1)}%</text>
+            <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#94a3b8" font-size="11">正樣本 / 開單比例</text>
+          </svg>`;
+        }
+
+        // 26. Label vs realized_r Box Plot
+        {
+          const el = document.getElementById("chart26");
+          const negR = neg.map(d => Number(d.realized_r));
+          const posR = pos.map(d => Number(d.realized_r));
+          const st0 = boxStats(negR.length ? negR : [0]);
+          const st1 = boxStats(posR.length ? posR : [0]);
+          const W = 380, H = 235, pL = 46, pR = 20, pT = 22, pB = 36;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const minY = -1.35, maxY = 2.25;
+          const toY = v => pT + ph - ((v - minY) / (maxY - minY)) * ph;
+
+          let svg = "";
+          [-1, 0, 1, 2].forEach(yv => {
+            const y = toY(yv);
+            svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="${yv === 0 ? '#475569' : '#1e293b'}" ${yv === 0 ? 'stroke-dasharray="4 4"' : ''} />`;
+            svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">${yv > 0 ? '+' + yv : yv}R</text>`;
+          });
+          [
+            { st: st0, cx: pL + pw * 0.28, col: "#f43f5e", lbl: "label = 0" },
+            { st: st1, cx: pL + pw * 0.72, col: "#10b981", lbl: "label = 1" }
+          ].forEach(g => {
+            svg += `<line x1="${g.cx}" y1="${toY(g.st.min)}" x2="${g.cx}" y2="${toY(g.st.max)}" stroke="#94a3b8" stroke-width="1.6" />`;
+            svg += `<rect x="${g.cx - 24}" y="${toY(g.st.q3)}" width="48" height="${Math.max(4, toY(g.st.q1) - toY(g.st.q3))}" fill="${g.col}" opacity="0.32" stroke="${g.col}" stroke-width="2" rx="4" />`;
+            svg += `<line x1="${g.cx - 24}" y1="${toY(g.st.med)}" x2="${g.cx + 24}" y2="${toY(g.st.med)}" stroke="#fff" stroke-width="2.2" />`;
+            svg += `<text x="${g.cx}" y="${H - 12}" text-anchor="middle" fill="#cbd5e1" font-size="10.5">${g.lbl} (均值 ${g.st.mean >= 0 ? '+' : ''}${g.st.mean.toFixed(2)}R)</text>`;
+          });
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+
+        // 25. Label Time Series (Monthly stacked + positive rate line)
+        {
+          const el = document.getElementById("chart25");
+          const map = {};
+          rows.forEach(r => {
+            const m = String(r.month || "2026-01").slice(0, 7);
+            if (!map[m]) map[m] = { pos: 0, neg: 0 };
+            if (Number(r.label) === 1) map[m].pos++;
+            else map[m].neg++;
+          });
+          const months = Object.keys(map).sort();
+          const W = 740, H = 235, pL = 40, pR = 40, pT = 18, pB = 34;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const maxTot = Math.max(4, ...months.map(m => map[m].pos + map[m].neg)) * 1.2;
+          const cw = pw / Math.max(1, months.length);
+          let svg = "";
+          const ratePts = [];
+          months.forEach((m, i) => {
+            const d = map[m];
+            const tot = d.pos + d.neg;
+            const rate = tot ? d.pos / tot : 0;
+            const bw = cw * 0.54;
+            const x = pL + i * cw + (cw - bw) / 2;
+            const hPos = (d.pos / maxTot) * ph;
+            const hNeg = (d.neg / maxTot) * ph;
+            svg += `<rect x="${x}" y="${pT + ph - hPos}" width="${bw}" height="${hPos}" fill="#10b981" rx="2"><title>${m}: label=1 (${d.pos})</title></rect>`;
+            svg += `<rect x="${x}" y="${pT + ph - hPos - hNeg}" width="${bw}" height="${hNeg}" fill="#334155" rx="2"><title>${m}: label=0 (${d.neg})</title></rect>`;
+            svg += `<text x="${x + bw / 2}" y="${H - 11}" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">${m.slice(2)}</text>`;
+            ratePts.push(`${(x + bw / 2).toFixed(1)},${(pT + ph - rate * ph).toFixed(1)}`);
+          });
+          if (ratePts.length > 1) {
+            svg += `<polyline points="${ratePts.join(" ")}" fill="none" stroke="#f59e0b" stroke-width="2.2" />`;
+          }
+          svg += `<text x="${W - pR + 6}" y="${pT + 8}" fill="#f59e0b" font-size="9.5" class="mono">100%</text>`;
+          svg += `<text x="${W - pR + 6}" y="${pT + ph}" fill="#f59e0b" font-size="9.5" class="mono">0%</text>`;
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+
+        // 27. Label vs Volatility Regime
+        {
+          const el = document.getElementById("chart27");
+          const vols = rows.map(r => Number(r.sl_dist_atr || 1.4)).sort((a, b) => a - b);
+          const t1 = quantile(vols, 0.333);
+          const t2 = quantile(vols, 0.666);
+          const regimes = [
+            { name: "低波動", pos: 0, neg: 0 },
+            { name: "中波動", pos: 0, neg: 0 },
+            { name: "高波動", pos: 0, neg: 0 }
+          ];
+          rows.forEach(r => {
+            const v = Number(r.sl_dist_atr || 1.4);
+            const g = v <= t1 ? regimes[0] : (v <= t2 ? regimes[1] : regimes[2]);
+            if (Number(r.label) === 1) g.pos++; else g.neg++;
+          });
+
+          const W = 380, H = 235, pL = 40, pR = 16, pT = 22, pB = 34;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const cw = pw / 3;
+          let svg = "";
+          regimes.forEach((g, i) => {
+            const tot = Math.max(1, g.pos + g.neg);
+            const pPct = (g.pos / tot) * 100;
+            const bw = cw * 0.56;
+            const x = pL + i * cw + (cw - bw) / 2;
+            const hPos = (pPct / 100) * ph;
+            svg += `<rect x="${x}" y="${pT}" width="${bw}" height="${ph}" fill="#334155" rx="4" />`;
+            svg += `<rect x="${x}" y="${pT + ph - hPos}" width="${bw}" height="${hPos}" fill="#10b981" rx="4" />`;
+            svg += `<text x="${x + bw / 2}" y="${pT + ph - hPos - 6}" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700" class="mono">${pPct.toFixed(1)}%</text>`;
+            svg += `<text x="${x + bw / 2}" y="${H - 12}" text-anchor="middle" fill="#cbd5e1" font-size="11">${g.name}</text>`;
+          });
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+      }
+
+      // ===== SECTION 6 RENDERERS (28-32) =====
+      function renderCorrBarChart(containerId, valuesByFeat, accentPos, accentNeg) {
+        const el = document.getElementById(containerId);
+        const items = FEATURES.map(f => ({ name: f, val: valuesByFeat[f] || 0 }))
+          .sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
+        const W = 560, H = 305, pL = 152, pR = 46, pT = 14, pB = 20;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / items.length;
+        const cx = pL + pw / 2;
+        const maxAbs = Math.max(0.25, ...items.map(d => Math.abs(d.val))) * 1.18;
+
+        let svg = `<line x1="${cx}" y1="${pT}" x2="${cx}" y2="${pT + ph}" stroke="#475569" />`;
+        items.forEach((d, i) => {
+          const y = pT + i * rh + 3;
+          const bh = rh - 6;
+          const bw = (Math.abs(d.val) / maxAbs) * (pw / 2);
+          const x = d.val >= 0 ? cx : cx - bw;
+          const col = d.val >= 0 ? accentPos : accentNeg;
+          svg += `<text x="${pL - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" fill="#e2e8f0" font-size="10" class="mono">${d.name}</text>`;
+          svg += `<rect x="${x}" y="${y}" width="${Math.max(2, bw)}" height="${bh}" fill="${col}" rx="3" />`;
+          svg += `<text x="${d.val >= 0 ? x + bw + 5 : x - 5}" y="${y + bh / 2 + 3.5}" text-anchor="${d.val >= 0 ? 'start' : 'end'}" fill="${col}" font-size="9.5" class="mono">${d.val >= 0 ? '+' : ''}${d.val.toFixed(3)}</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderSection6() {
+        const target = getCol(STATE.rows, STATE.corrTarget);
+        const pMap = {}, sMap = {};
+        FEATURES.forEach(f => {
+          const col = getCol(STATE.rows, f);
+          pMap[f] = pearson(col, target);
+          sMap[f] = spearman(col, target);
+        });
+        renderCorrBarChart("chart28", pMap, "#38bdf8", "#f43f5e");
+        renderCorrBarChart("chart29", sMap, "#10b981", "#f43f5e");
+
+        // 30. Lag Correlation (-5 to +5)
+        {
+          const el = document.getElementById("chart30");
+          const fx = getCol(STATE.rows, STATE.lagFeature);
+          const ry = getCol(STATE.rows, "realized_r");
+          const lags = [];
+          for (let lag = -5; lag <= 5; lag++) {
+            const xs = [], ys = [];
+            for (let i = 0; i < fx.length; i++) {
+              const j = i + lag;
+              if (j >= 0 && j < ry.length) {
+                xs.push(fx[i]);
+                ys.push(ry[j]);
+              }
+            }
+            lags.push({ lag, r: pearson(xs, ys) });
+          }
+          const W = 1120, H = 225, pL = 52, pR = 24, pT = 20, pB = 34;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const cy = pT + ph / 2;
+          const cw = pw / lags.length;
+          const maxA = Math.max(0.25, ...lags.map(d => Math.abs(d.r))) * 1.2;
+          let svg = `<line x1="${pL}" y1="${cy}" x2="${W - pR}" y2="${cy}" stroke="#475569" />`;
+          lags.forEach((d, i) => {
+            const bw = cw * 0.48;
+            const x = pL + i * cw + (cw - bw) / 2;
+            const h = (Math.abs(d.r) / maxA) * (ph / 2);
+            const y = d.r >= 0 ? cy - h : cy;
+            const col = d.lag === 0 ? "#f59e0b" : (d.r >= 0 ? "#38bdf8" : "#f43f5e");
+            svg += `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2, h)}" fill="${col}" rx="3" />`;
+            svg += `<text x="${x + bw / 2}" y="${d.r >= 0 ? y - 5 : y + h + 12}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" class="mono">${d.r >= 0 ? '+' : ''}${d.r.toFixed(2)}</text>`;
+            svg += `<text x="${x + bw / 2}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">Lag ${d.lag >= 0 ? '+' + d.lag : d.lag}</text>`;
+          });
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+
+        // 31 & 32. ACF / PACF
+        const rSeries = getCol(STATE.rows, "realized_r");
+        const acfVals = computeACF(rSeries, 12);
+        const pacfVals = computePACF(acfVals);
+        const ci = 1.96 / Math.sqrt(Math.max(10, rSeries.length));
+
+        function drawStem(elId, vals, color) {
+          const el = document.getElementById(elId);
+          const W = 560, H = 225, pL = 48, pR = 20, pT = 18, pB = 30;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const cy = pT + ph / 2;
+          const maxA = Math.max(0.38, ci * 1.6, ...vals.map(v => Math.abs(v))) * 1.15;
+          const toY = v => cy - (v / maxA) * (ph / 2);
+          const cw = pw / vals.length;
+          let svg = `
+            <line x1="${pL}" y1="${cy}" x2="${W - pR}" y2="${cy}" stroke="#475569" />
+            <line x1="${pL}" y1="${toY(ci)}" x2="${W - pR}" y2="${toY(ci)}" stroke="#f59e0b" stroke-dasharray="4 4" />
+            <line x1="${pL}" y1="${toY(-ci)}" x2="${W - pR}" y2="${toY(-ci)}" stroke="#f59e0b" stroke-dasharray="4 4" />
+            <text x="${pL - 6}" y="${toY(ci) + 3.5}" text-anchor="end" fill="#f59e0b" font-size="9" class="mono">+${ci.toFixed(2)}</text>
+            <text x="${pL - 6}" y="${toY(-ci) + 3.5}" text-anchor="end" fill="#f59e0b" font-size="9" class="mono">-${ci.toFixed(2)}</text>
+          `;
+          vals.forEach((v, i) => {
+            const cx = pL + i * cw + cw / 2;
+            const yv = toY(v);
+            svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${yv}" stroke="${color}" stroke-width="2.4" />`;
+            svg += `<circle cx="${cx}" cy="${yv}" r="3.6" fill="${color}"><title>Lag ${i+1}: ${v.toFixed(3)}</title></circle>`;
+            svg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">${i+1}</text>`;
+          });
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+        drawStem("chart31", acfVals, "#38bdf8");
+        drawStem("chart32", pacfVals, "#10b981");
+      }
+
+      // ===== LOCAL JSON / CSV IMPORT =====
+      function parseCsv(text) {
+        const lines = text.trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+        return lines.slice(1).map(line => {
+          const cols = line.split(",");
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = cols[i] !== undefined ? cols[i].trim() : ""; });
+          return obj;
+        });
+      }
+
+      document.getElementById("localFileInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const txt = String(ev.target.result || "");
+            let rows = [];
+            if (file.name.toLowerCase().endsWith(".json")) {
+              const parsed = JSON.parse(txt);
+              rows = Array.isArray(parsed) ? parsed : (parsed.oof_predictions || parsed.trades || parsed.data || []);
+            } else {
+              rows = parseCsv(txt);
+            }
+            if (!rows.length) {
+              document.getElementById("importStatus").textContent = "匯入失敗：無有效資料列";
+              return;
+            }
+            // Merge numeric fields cleanly with fallback to baseline defaults if a column is missing
+            STATE.rows = rows.map((r, i) => {
+              const obj = {
+                id: i,
+                month: String(r.month || r.timestamp || r.entry_time || r.date || "2026-01").slice(0, 7),
+                oof_prob: Number(r.oof_prob ?? 0.45),
+                label: Number(r.label ?? 0),
+                realized_r: Number(r.realized_r ?? 0)
+              };
+              FEATURES.forEach(f => { obj[f] = Number(r[f] ?? 0); });
+              return obj;
+            });
+            document.getElementById("importStatus").textContent = `已載入 ${file.name}（${rows.length} 筆）`;
+            renderAll();
+          } catch (err) {
+            document.getElementById("importStatus").textContent = "解析錯誤：" + err.message;
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      // ===== BIND SELECTORS & TABS =====
+      function populateSelect(id, defaultVal) {
+        const sel = document.getElementById(id);
+        FEATURES.forEach(f => {
+          const opt = document.createElement("option");
+          opt.value = f;
+          opt.textContent = f;
+          sel.appendChild(opt);
+        });
+        sel.value = defaultVal;
+      }
+
+      populateSelect("scatterXSelect", STATE.scatterX);
+      populateSelect("scatterYSelect", STATE.scatterY);
+      populateSelect("shapDepSelect", STATE.shapFeature);
+      populateSelect("lagFeatSelect", STATE.lagFeature);
+
+      document.getElementById("scatterXSelect").addEventListener("change", e => {
+        STATE.scatterX = e.target.value; renderChart18();
+      });
+      document.getElementById("scatterYSelect").addEventListener("change", e => {
+        STATE.scatterY = e.target.value; renderChart18();
+      });
+      document.getElementById("shapDepSelect").addEventListener("change", e => {
+        STATE.shapFeature = e.target.value; renderChart22();
+      });
+      document.getElementById("corrTargetSelect").addEventListener("change", e => {
+        STATE.corrTarget = e.target.value; renderSection6();
+      });
+      document.getElementById("lagFeatSelect").addEventListener("change", e => {
+        STATE.lagFeature = e.target.value; renderSection6();
+      });
+
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          STATE.labelScope = btn.dataset.scope;
+          renderSection5();
+        });
+      });
+
+      document.querySelectorAll(".sec-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sec-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.dataset.target;
+          ["sec4", "sec5", "sec6"].forEach(id => {
+            const sec = document.getElementById(id);
+            if (target === "all" || target === id) sec.classList.remove("hidden");
+            else sec.classList.add("hidden");
+          });
+        });
+      });
+
+      function renderAll() {
+        renderChart17();
+        renderChart18();
+        renderChart19();
+        renderChart20();
+        renderChart21();
+        renderChart22();
+        renderSection5();
+        renderSection6();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

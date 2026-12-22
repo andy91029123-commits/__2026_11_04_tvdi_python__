@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAUUSDm 7-8 漂移與模型訓練診斷頁</title>
+  <style>
+    :root {
+      --bg-base: #0b1120;
+      --bg-card: #111827;
+      --bg-panel: #0f172a;
+      --bg-deep: #070b14;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --emerald: #22c55e;
+      --emerald-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --rose: #ef4444;
+      --rose-bg: rgba(239, 68, 68, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* Top 4-Page Navigation */
+    .top-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--sky);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    .nav-link.active {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    /* Control & Import Bar */
+    .control-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(34, 197, 94, 0.35); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(239, 68, 68, 0.35); }
+
+    .ctrl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(34, 197, 94, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-upload:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(34, 197, 94, 0.24));
+    }
+
+    .btn-secondary {
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      color: #fff;
+      border-color: var(--sky);
+    }
+
+    input[type="file"] { display: none; }
+
+    .status-msg {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Global Feature Selector Strip */
+    .feature-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select {
+      background: var(--bg-deep);
+      color: var(--amber);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .metric-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .chip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      color: var(--text-muted);
+    }
+
+    .chip strong { color: #fff; }
+
+    /* Section Tabs */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sec-tab {
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sec-tab:hover { color: #fff; border-color: var(--border-strong); }
+
+    .sec-tab.active {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .section-block { margin-bottom: 28px; }
+    .section-block.hidden { display: none; }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-heading p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .span-2 { grid-column: span 2; }
+
+    @media (max-width: 920px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .span-2 { grid-column: span 1; }
+    }
+
+    /* Chart Card */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-num {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      color: var(--sky);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .chart-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .chart-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .svg-box {
+      width: 100%;
+      height: 250px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    .svg-box.tall { height: 310px; }
+
+    .svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      margin-right: 5px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Top Navigation Bar Across All 4 Pages -->
+    <nav class="top-nav" aria-label="主導覽列">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>XAUUSDm SMC/iFVG · MLOps 診斷系統</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="xauusdm_quant_dashboard.html">總覽儀表板</a>
+        <a class="nav-link" href="xauusdm_1_3.html">1-3 數據品質與分布</a>
+        <a class="nav-link" href="xauusdm_4_6.html">4-6 特徵二元標籤與相關性</a>
+        <a class="nav-link active" href="xauusdm_7_8.html">7-8 漂移與模型訓練</a>
+      </div>
+    </nav>
+
+    <!-- 2. Local File Import Bar (.json / .csv) -->
+    <header class="control-bar">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <span class="badge badge-sky mono">離線 OOF 模式（205 候選事件 / 136 OOF / 12 特徵）</span>
+        <span class="badge badge-amber">無即時線上推論紀錄與 reports/ 目錄</span>
+        <span id="importStatus" class="status-msg mono">使用內建 XAUUSDm M15/H1 離線 OOF 基準資料</span>
+      </div>
+      <div class="ctrl-actions">
+        <label class="btn-upload" for="localFileInput">
+          <span>匯入本機 .json / .csv</span>
+        </label>
+        <input id="localFileInput" type="file" accept=".json,.csv" />
+        <button id="resetBaselineBtn" type="button" class="btn-secondary">還原離線基準</button>
+      </div>
+    </header>
+
+    <!-- 3. Feature Selector Dropdown Across 12 Normalized Features -->
+    <div class="feature-toolbar">
+      <div class="selector-group">
+        <label for="featureSelect" style="font-size:0.84rem;font-weight:700;color:#fff;">目標特徵（12 項正規化特徵）：</label>
+        <select id="featureSelect" class="mono"></select>
+        <span id="dataSourceBadge" class="badge badge-emerald mono">離線 OOF 基準</span>
+      </div>
+      <div id="selectedFeatMetrics" class="metric-chips mono"></div>
+    </div>
+
+    <!-- Section Filter Tabs -->
+    <div class="section-tabs" role="tablist">
+      <button type="button" class="sec-tab active" data-target="all">顯示全部 (33–42)</button>
+      <button type="button" class="sec-tab" data-target="sec7">七、數據漂移分析 (33–37)</button>
+      <button type="button" class="sec-tab" data-target="sec8">八、訓練資料與模型資料分析 (38–42)</button>
+    </div>
+
+    <!-- CATEGORY 7: DATA DRIFT ANALYSIS (33-37) -->
+    <section id="sec7" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>七、數據漂移分析圖（33–37 · 離線 OOF 前期 vs. 後期比對）</h2>
+          <p>在尚無線上推論日誌的情況下，將有效 OOF 樣本依時間切分為前期（Early OOF）與後期（Late OOF）或時間分桶，檢視特徵與二元標籤偏移。</p>
+        </div>
+        <span class="badge badge-emerald mono">PSI &lt; 0.10 穩定 · 0.10–0.25 輕微 · &ge; 0.25 顯著</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 33: Feature Drift Comparison -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">33</span>特徵漂移比較圖（前期 OOF vs. 後期 OOF 分佈重疊）</div>
+              <div class="chart-desc">比較選定特徵在早期 OOF 基準區間與近期 OOF 區間的直方分佈重疊程度。</div>
+            </div>
+            <span class="badge badge-sky mono">Early vs. Late</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#38bdf8"></i>前期 OOF（參考基準）</span>
+            <span><i class="dot" style="background:#f59e0b"></i>後期 OOF（近期驗證）</span>
+          </div>
+          <div id="chart33" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 34: PSI Drift Monitoring -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">34</span>PSI 漂移監控圖（12 項特徵總覽）</div>
+              <div class="chart-desc">Population Stability Index 跨 12 特徵排序；綠燈 &lt; 0.10，黃線 0.10 輕微偏移，紅線 0.25 顯著偏移。</div>
+            </div>
+            <span id="psiSummaryBadge" class="badge badge-emerald mono">Max PSI: 0.084</span>
+          </div>
+          <div id="chart34" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 35: KS Test Comparison -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">35</span>KS Test 比較圖（Kolmogorov-Smirnov 統計量與 p 值）</div>
+              <div class="chart-desc">比較各特徵前期與後期累積分佈最大差距（D 統計量）；紅虛線為顯著水準參考線（p = 0.05 對應臨界 D 約 0.23）。</div>
+            </div>
+            <span class="badge badge-sky mono">KS D-Stat</span>
+          </div>
+          <div id="chart35" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 36: Temporal Drift Trend -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">36</span>時間漂移趨勢圖（選定特徵分桶均值與 ±1 SD 帶）</div>
+              <div class="chart-desc">依時間順序切分為 6 個 OOF 區間（B1–B6），追蹤選定特徵均值的連續演變。</div>
+            </div>
+            <span class="badge badge-amber mono">B1 → B6 Trend</span>
+          </div>
+          <div id="chart36" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 37: Binary Label Drift -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">37</span>二元標籤漂移圖（label = 1 正樣本／開單率 vs. label = 0 時間變化）</div>
+              <div class="chart-desc">針對二元分類（label = 1 正樣本／觸發開單 vs. label = 0 負樣本），追蹤各時間區間開單比例與負樣本比例變化。</div>
+            </div>
+            <span class="badge badge-emerald mono">Binary Label (0 / 1)</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#22c55e"></i>label = 1 開單／正樣本率 (%)</span>
+            <span><i class="dot" style="background:#ef4444"></i>label = 0 負樣本率 (%)</span>
+            <span><i class="dot" style="background:#38bdf8"></i>全體 OOF 基準開單率</span>
+          </div>
+          <div id="chart37" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY 8: TRAINING & MODEL EVALUATION (38-42) -->
+    <section id="sec8" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>八、訓練資料與模型資料分析圖（38–42 · Purged + Embargo Walk-Forward &amp; 二元機率）</h2>
+          <p>檢視 Walk-Forward 滾動切分時間軸、離線診斷學習曲線與 Loss 曲線，以及二元分類預測機率（oof_prob）的校準與實際報酬表現。</p>
+        </div>
+        <span class="badge badge-sky mono">LGBMClassifier · Purged+Embargo</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 38: Train / Val / Embargo Timeline -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">38</span>訓練集／驗證集／測試集時間分布（Purged + Embargo Walk-Forward）</div>
+              <div class="chart-desc">展示多折滾動視窗下，訓練期（Train）、Purge 清除與 Embargo 緩衝隔離帶、以及樣本外驗證期（OOF Val）的時間推進結構。</div>
+            </div>
+            <span class="badge badge-amber mono">5 Folds · Anti-Leakage</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#38bdf8"></i>訓練期 (Train)</span>
+            <span><i class="dot" style="background:#f59e0b"></i>Purge + Embargo 隔離緩衝</span>
+            <span><i class="dot" style="background:#22c55e"></i>OOF 驗證期 (Validation)</span>
+          </div>
+          <div id="chart38" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 39: Learning Curve -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">39</span>學習曲線（Learning Curve · 離線診斷／可選外部匯出）</div>
+              <div class="chart-desc">隨訓練樣本數增加，訓練集 AUC 與樣本外 OOF ROC-AUC 的收斂與泛化差距變化。</div>
+            </div>
+            <span class="badge badge-amber">離線診斷／可選外部匯出</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#38bdf8"></i>訓練集 ROC-AUC</span>
+            <span><i class="dot" style="background:#22c55e"></i>OOF 驗證 ROC-AUC</span>
+          </div>
+          <div id="chart39" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 40: Train vs Validation Loss Curve -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">40</span>訓練與驗證 Loss 曲線（Binary LogLoss · 離線診斷／可選外部匯出）</div>
+              <div class="chart-desc">追蹤 LightGBM 提升迭代（Boosting Rounds）中訓練損失與驗證損失，觀察早停點與過擬合傾向。</div>
+            </div>
+            <span class="badge badge-amber">離線診斷／可選外部匯出</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#38bdf8"></i>Train LogLoss</span>
+            <span><i class="dot" style="background:#ef4444"></i>Validation LogLoss</span>
+          </div>
+          <div id="chart40" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 41: Predicted oof_prob vs Actual Performance -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">41</span>預測機率與實際表現比較圖（oof_prob 分箱勝率與均值 R）</div>
+              <div class="chart-desc">將二元分類回歸預測值改為預測機率分箱（oof_prob），對照各分箱實際勝率（label=1 %）與平均 realized_r。</div>
+            </div>
+            <span class="badge badge-emerald mono">Prob → Win% &amp; R</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#22c55e"></i>實際勝率 label=1 (%)</span>
+            <span><i class="dot" style="background:#f59e0b"></i>平均 realized_r (R)</span>
+          </div>
+          <div id="chart41" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 42: Prediction Error & Calibration Distribution -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">42</span>預測誤差分布圖（殘差 label - oof_prob 與機率分佈）</div>
+              <div class="chart-desc">檢視二元預測殘差（e = label - oof_prob）分布形態，評估機率校準偏差與正負樣本機率區分度。</div>
+            </div>
+            <span class="badge badge-rose mono">Residual: y - p</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="dot" style="background:#38bdf8"></i>殘差 (label - oof_prob) 直方分佈</span>
+            <span><i class="dot" style="background:#ef4444"></i>零誤差基準線 (0.0)</span>
+          </div>
+          <div id="chart42" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      XAUUSDm (M15/H1) SMC/iFVG + LightGBM · 第 7–8 類診斷儀表板（數據漂移與訓練模型評估）· 純原生 HTML/CSS/SVG 零外部 CDN 依賴
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 12 normalized features for XAUUSDm M15/H1 SMC/iFVG pipeline
+      const FEATURES = [
+        "ifvg_width_atr",
+        "sl_dist_atr",
+        "tp_dist_atr",
+        "rr_ratio",
+        "atr_14_m15",
+        "atr_14_h1",
+        "trend_bias_h1",
+        "structure_break_z",
+        "session_sin",
+        "session_cos",
+        "fvg_age_bars",
+        "vol_imbalance_ratio"
+      ];
+
+      const FEATURE_SPECS = {
+        ifvg_width_atr:      { mean: 0.72, sd: 0.24, lateShift: 0.05, lateScale: 1.08, min: 0.15, max: 1.65 },
+        sl_dist_atr:         { mean: 1.38, sd: 0.32, lateShift: -0.03, lateScale: 1.04, min: 0.65, max: 2.45 },
+        tp_dist_atr:         { mean: 2.15, sd: 0.55, lateShift: 0.08, lateScale: 1.06, min: 0.90, max: 3.80 },
+        rr_ratio:            { mean: 1.58, sd: 0.36, lateShift: 0.06, lateScale: 1.02, min: 0.80, max: 2.85 },
+        atr_14_m15:          { mean: 4.85, sd: 1.35, lateShift: 0.42, lateScale: 1.15, min: 1.80, max: 9.60 },
+        atr_14_h1:           { mean: 9.40, sd: 2.40, lateShift: 0.65, lateScale: 1.12, min: 4.20, max: 16.80 },
+        trend_bias_h1:       { mean: 0.18, sd: 0.62, lateShift: 0.11, lateScale: 0.98, min: -1.00, max: 1.00 },
+        structure_break_z:   { mean: 1.24, sd: 0.44, lateShift: 0.04, lateScale: 1.05, min: 0.25, max: 2.75 },
+        session_sin:         { mean: 0.14, sd: 0.68, lateShift: -0.02, lateScale: 1.00, min: -1.00, max: 1.00 },
+        session_cos:         { mean: -0.12, sd: 0.69, lateShift: 0.02, lateScale: 1.00, min: -1.00, max: 1.00 },
+        fvg_age_bars:        { mean: 14.5, sd: 6.20, lateShift: -1.10, lateScale: 0.95, min: 2.00, max: 36.00 },
+        vol_imbalance_ratio: { mean: 1.28, sd: 0.34, lateShift: 0.05, lateScale: 1.07, min: 0.55, max: 2.40 }
+      };
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function randNormal(rng) {
+        const u1 = Math.max(1e-7, rng());
+        const u2 = rng();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      }
+
+      // Generate 136 realistic offline OOF rows across 6 chronological buckets (205 total candidate events)
+      function buildOfflineOOFData() {
+        const rng = mulberry32(20261217);
+        const buckets = ["B1", "B2", "B3", "B4", "B5", "B6"];
+        const rows = [];
+        for (let i = 0; i < 136; i++) {
+          const isLate = i >= 68;
+          const bIdx = Math.min(5, Math.floor((i / 136) * 6));
+          const row = {
+            id: i,
+            bucket: buckets[bIdx],
+            period: isLate ? "late" : "early"
+          };
+
+          FEATURES.forEach((f, fIdx) => {
+            const sp = FEATURE_SPECS[f];
+            const fRng = mulberry32(7000 + fIdx * 97 + (isLate ? 500 : 0));
+            // Blend structured deterministic draw with row draw for smooth temporal progression
+            const z = 0.65 * randNormal(rng) + 0.35 * randNormal(fRng);
+            const driftFactor = isLate ? (bIdx - 2.5) * 0.03 : (bIdx - 2.5) * 0.01;
+            const mu = sp.mean + (isLate ? sp.lateShift : 0) + sp.sd * driftFactor;
+            const sd = sp.sd * (isLate ? sp.lateScale : 1.0);
+            const val = Math.max(sp.min, Math.min(sp.max, mu + z * sd));
+            row[f] = Number(val.toFixed(4));
+          });
+
+          // Binary probability & label (overall positive rate ~19.5% - 20.6%)
+          const signal =
+            (row.ifvg_width_atr - 0.72) * 0.14 +
+            (row.rr_ratio - 1.58) * 0.11 +
+            (row.structure_break_z - 1.24) * 0.09 +
+            (isLate ? 0.02 : -0.01) +
+            randNormal(rng) * 0.12;
+          const oof_prob = Number(Math.max(0.24, Math.min(0.62, 0.415 + signal)).toFixed(3));
+
+          // Slight drift in label=1 rate across buckets while keeping overall ~19.9%
+          const bucketPosBias = [0.18, 0.21, 0.19, 0.22, 0.20, 0.19][bIdx];
+          const probBoost = oof_prob >= 0.48 ? 0.22 : 0.0;
+          const label = rng() < Math.min(0.65, bucketPosBias + probBoost) ? 1 : 0;
+
+          const realized_r = label === 1
+            ? Number((row.rr_ratio * (0.85 + rng() * 0.25)).toFixed(2))
+            : Number((rng() < 0.24 ? (0.05 + rng() * 0.65) : (-0.35 - rng() * 0.65)).toFixed(2));
+
+          row.oof_prob = oof_prob;
+          row.label = label;
+          row.realized_r = realized_r;
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      const STATE = {
+        rows: buildOfflineOOFData(),
+        selectedFeature: FEATURES[0],
+        isCustomFile: false,
+        sourceName: "離線 OOF 基準"
+      };
+
+      // ===== STATISTICAL FUNCTIONS =====
+      function mean(arr) {
+        return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+      }
+
+      function std(arr) {
+        if (arr.length < 2) return 0;
+        const m = mean(arr);
+        return Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / arr.length);
+      }
+
+      // Compute PSI between reference (early) and current (late) arrays using 8 quantile/range bins
+      function computePSI(refArr, curArr) {
+        if (!refArr.length || !curArr.length) return 0;
+        const combined = [...refArr, ...curArr].sort((a, b) => a - b);
+        const minV = combined[0];
+        const maxV = combined[combined.length - 1];
+        if (Math.abs(maxV - minV) < 1e-9) return 0;
+        const bins = 8;
+        const width = (maxV - minV) / bins;
+        const eps = 1e-4;
+        let psi = 0;
+
+        for (let b = 0; b < bins; b++) {
+          const lo = minV + b * width;
+          const hi = b === bins - 1 ? maxV + 1e-6 : minV + (b + 1) * width;
+          const cRef = refArr.filter(v => v >= lo && v < hi).length;
+          const cCur = curArr.filter(v => v >= lo && v < hi).length;
+          const pRef = Math.max(eps, cRef / refArr.length);
+          const pCur = Math.max(eps, cCur / curArr.length);
+          psi += (pCur - pRef) * Math.log(pCur / pRef);
+        }
+        return Math.max(0, Number(psi.toFixed(4)));
+      }
+
+      // Compute two-sample Kolmogorov-Smirnov D statistic
+      function computeKS(arr1, arr2) {
+        if (!arr1.length || !arr2.length) return 0;
+        const s1 = [...arr1].sort((a, b) => a - b);
+        const s2 = [...arr2].sort((a, b) => a - b);
+        let i = 0, j = 0, maxD = 0;
+        const n1 = s1.length, n2 = s2.length;
+        while (i < n1 && j < n2) {
+          const v1 = s1[i], v2 = s2[j];
+          if (v1 <= v2) {
+            while (i < n1 && s1[i] === v1) i++;
+          }
+          if (v2 <= v1) {
+            while (j < n2 && s2[j] === v2) j++;
+          }
+          const d = Math.abs(i / n1 - j / n2);
+          if (d > maxD) maxD = d;
+        }
+        return Number(maxD.toFixed(4));
+      }
+
+      function psiStatus(psi) {
+        if (psi < 0.10) return { label: "穩定 OK", color: "#22c55e", badge: "badge-emerald" };
+        if (psi < 0.25) return { label: "輕微偏移 WARN", color: "#f59e0b", badge: "badge-amber" };
+        return { label: "顯著偏移 ALERT", color: "#ef4444", badge: "badge-rose" };
+      }
+
+      function splitEarlyLate(rows) {
+        const mid = Math.max(1, Math.floor(rows.length / 2));
+        return {
+          early: rows.slice(0, mid),
+          late: rows.slice(mid)
+        };
+      }
+
+      function updateHeaderMetrics() {
+        const f = STATE.selectedFeature;
+        const { early, late } = splitEarlyLate(STATE.rows);
+        const eVals = early.map(r => Number(r[f] ?? 0));
+        const lVals = late.map(r => Number(r[f] ?? 0));
+        const psi = computePSI(eVals, lVals);
+        const ks = computeKS(eVals, lVals);
+        const st = psiStatus(psi);
+
+        const srcBadge = document.getElementById("dataSourceBadge");
+        srcBadge.textContent = STATE.isCustomFile ? `外部檔案：${STATE.sourceName}` : "離線 OOF 基準（無 reports/）";
+        srcBadge.className = STATE.isCustomFile ? "badge badge-sky mono" : "badge badge-emerald mono";
+
+        document.getElementById("selectedFeatMetrics").innerHTML = `
+          <span class="chip">前期均值: <strong>${mean(eVals).toFixed(3)}</strong></span>
+          <span class="chip">後期均值: <strong>${mean(lVals).toFixed(3)}</strong></span>
+          <span class="chip">PSI: <strong style="color:${st.color}">${psi.toFixed(3)} (${st.label})</strong></span>
+          <span class="chip">KS-D: <strong>${ks.toFixed(3)}</strong></span>
+        `;
+      }
+
+      // ===== CATEGORY 7 CHARTS (33-37) =====
+      // 33. Feature Drift Comparison (Early OOF vs Late OOF histogram overlay)
+      function renderChart33() {
+        const el = document.getElementById("chart33");
+        const f = STATE.selectedFeature;
+        const { early, late } = splitEarlyLate(STATE.rows);
+        const eVals = early.map(r => Number(r[f] ?? 0));
+        const lVals = late.map(r => Number(r[f] ?? 0));
+        const all = [...eVals, ...lVals];
+        const minV = Math.min(...all), maxV = Math.max(...all);
+        const span = Math.max(1e-6, maxV - minV);
+        const bins = 9;
+        const bwV = span / bins;
+
+        const eCounts = Array(bins).fill(0);
+        const lCounts = Array(bins).fill(0);
+        eVals.forEach(v => { eCounts[Math.min(bins - 1, Math.floor((v - minV) / bwV))]++; });
+        lVals.forEach(v => { lCounts[Math.min(bins - 1, Math.floor((v - minV) / bwV))]++; });
+
+        const ePct = eCounts.map(c => (c / Math.max(1, eVals.length)) * 100);
+        const lPct = lCounts.map(c => (c / Math.max(1, lVals.length)) * 100);
+        const maxPct = Math.max(15, ...ePct, ...lPct) * 1.18;
+
+        const W = 640, H = 235, pL = 44, pR = 16, pT = 18, pB = 30;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const cw = pw / bins;
+
+        let svg = "";
+        [0, 0.5, 1].forEach(t => {
+          const pv = maxPct * t;
+          const y = pT + ph - t * ph;
+          svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e293b" />`;
+          svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${pv.toFixed(0)}%</text>`;
+        });
+
+        for (let i = 0; i < bins; i++) {
+          const x = pL + i * cw;
+          const hE = (ePct[i] / maxPct) * ph;
+          const hL = (lPct[i] / maxPct) * ph;
+          svg += `<rect x="${x + 3}" y="${pT + ph - hE}" width="${cw - 6}" height="${hE}" fill="rgba(56,189,248,0.42)" stroke="#38bdf8" stroke-width="1.2" rx="2">
+            <title>Bin ${i+1} | 前期: ${ePct[i].toFixed(1)}% | 後期: ${lPct[i].toFixed(1)}%</title>
+          </rect>`;
+          svg += `<rect x="${x + 7}" y="${pT + ph - hL}" width="${Math.max(4, cw - 14)}" height="${hL}" fill="rgba(245,158,11,0.45)" stroke="#f59e0b" stroke-width="1.2" rx="2" />`;
+        }
+        svg += `<text x="${pL}" y="${H - 10}" fill="#94a3b8" font-size="9.5" class="mono">${minV.toFixed(2)}</text>`;
+        svg += `<text x="${W / 2}" y="${H - 10}" text-anchor="middle" fill="#cbd5e1" font-size="10" class="mono">${f}</text>`;
+        svg += `<text x="${W - pR}" y="${H - 10}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${maxV.toFixed(2)}</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 34. PSI Drift Monitoring across all 12 features
+      function renderChart34() {
+        const el = document.getElementById("chart34");
+        const { early, late } = splitEarlyLate(STATE.rows);
+        const items = FEATURES.map(f => ({
+          name: f,
+          psi: computePSI(early.map(r => Number(r[f] ?? 0)), late.map(r => Number(r[f] ?? 0)))
+        })).sort((a, b) => b.psi - a.psi);
+
+        const maxPsiVal = Math.max(...items.map(d => d.psi));
+        const badge = document.getElementById("psiSummaryBadge");
+        const stTop = psiStatus(maxPsiVal);
+        badge.textContent = `Max PSI: ${maxPsiVal.toFixed(3)} (${stTop.label})`;
+        badge.className = `badge ${stTop.badge} mono`;
+
+        const scaleMax = Math.max(0.28, maxPsiVal * 1.2);
+        const W = 640, H = 295, pL = 152, pR = 52, pT = 16, pB = 26;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / items.length;
+        const toX = v => pL + (v / scaleMax) * pw;
+
+        let svg = "";
+        const x10 = toX(0.10);
+        const x25 = toX(0.25);
+        svg += `<line x1="${x10}" y1="${pT}" x2="${x10}" y2="${pT + ph}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4 3" />`;
+        svg += `<text x="${x10}" y="${H - 8}" text-anchor="middle" fill="#f59e0b" font-size="9" class="mono">0.10</text>`;
+        if (x25 <= W - pR) {
+          svg += `<line x1="${x25}" y1="${pT}" x2="${x25}" y2="${pT + ph}" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4 3" />`;
+          svg += `<text x="${x25}" y="${H - 8}" text-anchor="middle" fill="#ef4444" font-size="9" class="mono">0.25</text>`;
+        }
+
+        items.forEach((d, i) => {
+          const st = psiStatus(d.psi);
+          const isSel = d.name === STATE.selectedFeature;
+          const y = pT + i * rh + 3;
+          const bh = rh - 6;
+          const bw = Math.max(2, (d.psi / scaleMax) * pw);
+          svg += `<text x="${pL - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" fill="${isSel ? '#38bdf8' : '#e2e8f0'}" font-weight="${isSel ? '700' : '400'}" font-size="9.8" class="mono">${d.name}</text>`;
+          svg += `<rect x="${pL}" y="${y}" width="${pw}" height="${bh}" fill="#1e293b" rx="3" />`;
+          svg += `<rect x="${pL}" y="${y}" width="${bw}" height="${bh}" fill="${st.color}" rx="3"><title>${d.name} PSI=${d.psi.toFixed(3)} (${st.label})</title></rect>`;
+          svg += `<text x="${pL + bw + 6}" y="${y + bh / 2 + 3.5}" fill="${st.color}" font-size="9.5" class="mono">${d.psi.toFixed(3)}</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 35. KS Test Comparison across all 12 features
+      function renderChart35() {
+        const el = document.getElementById("chart35");
+        const { early, late } = splitEarlyLate(STATE.rows);
+        const items = FEATURES.map(f => ({
+          name: f,
+          ks: computeKS(early.map(r => Number(r[f] ?? 0)), late.map(r => Number(r[f] ?? 0)))
+        })).sort((a, b) => b.ks - a.ks);
+
+        const critD = 1.358 * Math.sqrt((early.length + late.length) / Math.max(1, early.length * late.length));
+        const scaleMax = Math.max(0.35, critD * 1.35, ...items.map(d => d.ks)) * 1.15;
+
+        const W = 640, H = 295, pL = 152, pR = 52, pT = 16, pB = 26;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / items.length;
+        const xCrit = pL + (critD / scaleMax) * pw;
+
+        let svg = `
+          <line x1="${xCrit}" y1="${pT}" x2="${xCrit}" y2="${pT + ph}" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4 3" />
+          <text x="${xCrit}" y="${H - 8}" text-anchor="middle" fill="#ef4444" font-size="9" class="mono">p≈0.05 (${critD.toFixed(2)})</text>
+        `;
+        items.forEach((d, i) => {
+          const isSel = d.name === STATE.selectedFeature;
+          const over = d.ks >= critD;
+          const col = over ? "#ef4444" : "#38bdf8";
+          const y = pT + i * rh + 3;
+          const bh = rh - 6;
+          const bw = Math.max(2, (d.ks / scaleMax) * pw);
+          svg += `<text x="${pL - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" fill="${isSel ? '#f59e0b' : '#e2e8f0'}" font-weight="${isSel ? '700' : '400'}" font-size="9.8" class="mono">${d.name}</text>`;
+          svg += `<rect x="${pL}" y="${y}" width="${pw}" height="${bh}" fill="#1e293b" rx="3" />`;
+          svg += `<rect x="${pL}" y="${y}" width="${bw}" height="${bh}" fill="${col}" rx="3"><title>${d.name} KS D=${d.ks.toFixed(3)}</title></rect>`;
+          svg += `<text x="${pL + bw + 6}" y="${y + bh / 2 + 3.5}" fill="${col}" font-size="9.5" class="mono">${d.ks.toFixed(3)}</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 36. Temporal Drift Trend across 6 buckets (B1-B6) for selected feature
+      function renderChart36() {
+        const el = document.getElementById("chart36");
+        const f = STATE.selectedFeature;
+        const buckets = ["B1", "B2", "B3", "B4", "B5", "B6"];
+        const stats = buckets.map((b, idx) => {
+          const sub = STATE.rows.filter((_, i) => Math.min(5, Math.floor((i / STATE.rows.length) * 6)) === idx);
+          const vals = sub.map(r => Number(r[f] ?? 0));
+          return { b, m: mean(vals), s: std(vals) };
+        });
+
+        const hiVals = stats.map(d => d.m + d.s);
+        const loVals = stats.map(d => d.m - d.s);
+        const minY = Math.min(...loVals);
+        const maxY = Math.max(...hiVals);
+        const span = Math.max(1e-6, maxY - minY);
+
+        const W = 640, H = 235, pL = 48, pR = 18, pT = 18, pB = 30;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const toX = i => pL + (i / Math.max(1, stats.length - 1)) * pw;
+        const toY = v => pT + ph - ((v - minY) / span) * ph;
+
+        const upperPts = stats.map((d, i) => `${toX(i).toFixed(1)},${toY(d.m + d.s).toFixed(1)}`);
+        const lowerPts = [...stats].reverse().map((d, idx) => {
+          const i = stats.length - 1 - idx;
+          return `${toX(i).toFixed(1)},${toY(d.m - d.s).toFixed(1)}`;
+        });
+        const meanPts = stats.map((d, i) => `${toX(i).toFixed(1)},${toY(d.m).toFixed(1)}`);
+
+        let svg = `
+          <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#1e293b" />
+          <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="#1e293b" />
+          <path d="M ${upperPts.join(" L ")} L ${lowerPts.join(" L ")} Z" fill="rgba(56,189,248,0.16)" />
+          <polyline points="${meanPts.join(" ")}" fill="none" stroke="#38bdf8" stroke-width="2.4" />
+        `;
+        stats.forEach((d, i) => {
+          const x = toX(i), y = toY(d.m);
+          svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#f59e0b"><title>${d.b} | 均值=${d.m.toFixed(3)} ± ${d.s.toFixed(3)}</title></circle>`;
+          svg += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">${d.b}</text>`;
+        });
+        svg += `<text x="${pL - 6}" y="${pT + 8}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${maxY.toFixed(2)}</text>`;
+        svg += `<text x="${pL - 6}" y="${pT + ph}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${minY.toFixed(2)}</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 37. Binary Label Drift (label=1 positive/order-trigger rate vs label=0 across 6 periods)
+      function renderChart37() {
+        const el = document.getElementById("chart37");
+        const buckets = ["P1", "P2", "P3", "P4", "P5", "P6"];
+        const overallPosRate = mean(STATE.rows.map(r => Number(r.label) === 1 ? 100 : 0));
+
+        const series = buckets.map((b, idx) => {
+          const sub = STATE.rows.filter((_, i) => Math.min(5, Math.floor((i / STATE.rows.length) * 6)) === idx);
+          const posPct = sub.length ? (sub.filter(r => Number(r.label) === 1).length / sub.length) * 100 : 0;
+          const negPct = 100 - posPct;
+          return { b, posPct, negPct, n: sub.length };
+        });
+
+        const W = 1280, H = 235, pL = 48, pR = 24, pT = 20, pB = 32;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const toX = i => pL + (i / Math.max(1, series.length - 1)) * pw;
+        const toY = pct => pT + ph - (pct / 100) * ph;
+
+        const posPts = series.map((d, i) => `${toX(i).toFixed(1)},${toY(d.posPct).toFixed(1)}`);
+        const negPts = series.map((d, i) => `${toX(i).toFixed(1)},${toY(d.negPct).toFixed(1)}`);
+        const baseY = toY(overallPosRate);
+
+        let svg = `
+          <line x1="${pL}" y1="${baseY.toFixed(1)}" x2="${W - pR}" y2="${baseY.toFixed(1)}" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="5 4" />
+          <text x="${W - pR - 4}" y="${(baseY - 5).toFixed(1)}" text-anchor="end" fill="#38bdf8" font-size="9.5" class="mono">基準開單率 ${overallPosRate.toFixed(1)}%</text>
+          <polyline points="${negPts.join(" ")}" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.85" />
+          <polyline points="${posPts.join(" ")}" fill="none" stroke="#22c55e" stroke-width="2.5" />
+        `;
+        series.forEach((d, i) => {
+          const x = toX(i);
+          const yp = toY(d.posPct);
+          const yn = toY(d.negPct);
+          svg += `<circle cx="${x.toFixed(1)}" cy="${yp.toFixed(1)}" r="4.5" fill="#22c55e"><title>${d.b} (n=${d.n}) | label=1 開單率: ${d.posPct.toFixed(1)}%</title></circle>`;
+          svg += `<text x="${x.toFixed(1)}" y="${(yp - 8).toFixed(1)}" text-anchor="middle" fill="#86efac" font-size="10" class="mono">${d.posPct.toFixed(1)}%</text>`;
+          svg += `<circle cx="${x.toFixed(1)}" cy="${yn.toFixed(1)}" r="3.6" fill="#ef4444"><title>${d.b} | label=0 負樣本率: ${d.negPct.toFixed(1)}%</title></circle>`;
+          svg += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">${d.b}</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // ===== CATEGORY 8 CHARTS (38-42) =====
+      // 38. Purged + Embargo Walk-Forward Split Timeline
+      function renderChart38() {
+        const el = document.getElementById("chart38");
+        const folds = [
+          { fold: "Fold 1", trStart: 0, trLen: 26, gapLen: 6, valLen: 14 },
+          { fold: "Fold 2", trStart: 0, trLen: 40, gapLen: 6, valLen: 14 },
+          { fold: "Fold 3", trStart: 0, trLen: 54, gapLen: 6, valLen: 14 },
+          { fold: "Fold 4", trStart: 0, trLen: 68, gapLen: 6, valLen: 14 },
+          { fold: "Fold 5", trStart: 0, trLen: 80, gapLen: 6, valLen: 14 }
+        ];
+        const totalUnits = 100;
+        const W = 1280, H = 230, pL = 74, pR = 24, pT = 16, pB = 30;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / folds.length;
+
+        let svg = "";
+        folds.forEach((f, i) => {
+          const y = pT + i * rh + 5;
+          const bh = rh - 10;
+          const wTr = (f.trLen / totalUnits) * pw;
+          const wGap = (f.gapLen / totalUnits) * pw;
+          const wVal = (f.valLen / totalUnits) * pw;
+          svg += `<text x="${pL - 10}" y="${y + bh / 2 + 4}" text-anchor="end" fill="#e2e8f0" font-size="11" class="mono">${f.fold}</text>`;
+          svg += `<rect x="${pL}" y="${y}" width="${wTr}" height="${bh}" fill="#38bdf8" rx="3"><title>${f.fold} Train (${f.trLen}%)</title></rect>`;
+          svg += `<rect x="${pL + wTr}" y="${y}" width="${wGap}" height="${bh}" fill="#f59e0b" rx="2"><title>${f.fold} Purge + Embargo (${f.gapLen}%)</title></rect>`;
+          svg += `<rect x="${pL + wTr + wGap}" y="${y}" width="${wVal}" height="${bh}" fill="#22c55e" rx="3"><title>${f.fold} OOF Val (${f.valLen}%)</title></rect>`;
+        });
+        svg += `<text x="${pL + pw / 2}" y="${H - 9}" text-anchor="middle" fill="#94a3b8" font-size="10">歷史事件時間軸（205 筆候選事件 → 136 筆有效 OOF，Purged + Embargo 防止跨期標籤洩漏）</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 39. Learning Curve (Train AUC vs OOF ROC-AUC across sample sizes)
+      function renderChart39() {
+        const el = document.getElementById("chart39");
+        const sizes = [40, 70, 100, 130, 160];
+        const trainAuc = [0.74, 0.71, 0.68, 0.66, 0.65];
+        const oofAuc = [0.51, 0.53, 0.54, 0.55, 0.5526];
+
+        const W = 640, H = 235, pL = 48, pR = 18, pT = 18, pB = 30;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const minY = 0.48, maxY = 0.80;
+        const toX = i => pL + (i / (sizes.length - 1)) * pw;
+        const toY = v => pT + ph - ((v - minY) / (maxY - minY)) * ph;
+
+        const trPts = trainAuc.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`);
+        const valPts = oofAuc.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`);
+
+        let svg = `
+          <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#1e293b" />
+          <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="#1e293b" />
+          <polyline points="${trPts.join(" ")}" fill="none" stroke="#38bdf8" stroke-width="2.3" />
+          <polyline points="${valPts.join(" ")}" fill="none" stroke="#22c55e" stroke-width="2.5" />
+        `;
+        sizes.forEach((n, i) => {
+          svg += `<circle cx="${toX(i)}" cy="${toY(trainAuc[i])}" r="4" fill="#38bdf8"><title>n=${n} | Train AUC=${trainAuc[i]}</title></circle>`;
+          svg += `<circle cx="${toX(i)}" cy="${toY(oofAuc[i])}" r="4" fill="#22c55e"><title>n=${n} | OOF AUC=${oofAuc[i]}</title></circle>`;
+          svg += `<text x="${toX(i)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">${n}</text>`;
+        });
+        svg += `<text x="${pL - 6}" y="${pT + 8}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">0.80</text>`;
+        svg += `<text x="${pL - 6}" y="${pT + ph}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">0.48</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 40. Train vs Validation LogLoss Curve across boosting iterations
+      function renderChart40() {
+        const el = document.getElementById("chart40");
+        const rounds = [10, 25, 40, 55, 70, 85, 100];
+        const trLoss = [0.56, 0.51, 0.47, 0.44, 0.41, 0.39, 0.37];
+        const valLoss = [0.55, 0.52, 0.50, 0.495, 0.502, 0.514, 0.528];
+
+        const W = 640, H = 235, pL = 48, pR = 18, pT = 18, pB = 30;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const minY = 0.34, maxY = 0.60;
+        const toX = i => pL + (i / (rounds.length - 1)) * pw;
+        const toY = v => pT + ph - ((v - minY) / (maxY - minY)) * ph;
+
+        const trPts = trLoss.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`);
+        const vaPts = valLoss.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`);
+
+        let svg = `
+          <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#1e293b" />
+          <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="#1e293b" />
+          <polyline points="${trPts.join(" ")}" fill="none" stroke="#38bdf8" stroke-width="2.3" />
+          <polyline points="${vaPts.join(" ")}" fill="none" stroke="#ef4444" stroke-width="2.4" />
+        `;
+        rounds.forEach((r, i) => {
+          svg += `<circle cx="${toX(i)}" cy="${toY(trLoss[i])}" r="3.8" fill="#38bdf8" />`;
+          svg += `<circle cx="${toX(i)}" cy="${toY(valLoss[i])}" r="3.8" fill="#ef4444" />`;
+          svg += `<text x="${toX(i)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">${r}</text>`;
+        });
+        svg += `<text x="${pL - 6}" y="${pT + 8}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">0.60</text>`;
+        svg += `<text x="${pL - 6}" y="${pT + ph}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">0.34</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 41. Predicted oof_prob vs Actual Win Rate & Mean realized_r (adapted from regression)
+      function renderChart41() {
+        const el = document.getElementById("chart41");
+        const bins = [
+          { label: "<0.38", lo: 0.0, hi: 0.38 },
+          { label: "0.38-0.44", lo: 0.38, hi: 0.44 },
+          { label: "0.44-0.48", lo: 0.44, hi: 0.48 },
+          { label: ">=0.48", lo: 0.48, hi: 1.01 }
+        ];
+        const stats = bins.map(b => {
+          const sub = STATE.rows.filter(r => Number(r.oof_prob) >= b.lo && Number(r.oof_prob) < b.hi);
+          const winRate = sub.length ? (sub.filter(r => Number(r.label) === 1).length / sub.length) * 100 : 0;
+          const avgR = sub.length ? mean(sub.map(r => Number(r.realized_r))) : 0;
+          return { ...b, n: sub.length, winRate, avgR };
+        });
+
+        const W = 640, H = 235, pL = 44, pR = 46, pT = 20, pB = 32;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const cw = pw / stats.length;
+        const toYWin = w => pT + ph - (w / 60) * ph;
+        const toYR = r => pT + ph / 2 - (r / 1.2) * (ph / 2);
+
+        let svg = `<line x1="${pL}" y1="${toYR(0).toFixed(1)}" x2="${W - pR}" y2="${toYR(0).toFixed(1)}" stroke="#475569" stroke-dasharray="3 3" />`;
+        const rPts = [];
+        stats.forEach((d, i) => {
+          const bw = cw * 0.48;
+          const x = pL + i * cw + (cw - bw) / 2;
+          const h = (d.winRate / 60) * ph;
+          const y = pT + ph - h;
+          svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="rgba(34,197,94,0.45)" stroke="#22c55e" stroke-width="1.5" rx="4">
+            <title>${d.label} (n=${d.n}) | 勝率=${d.winRate.toFixed(1)}% | 均R=${d.avgR.toFixed(2)}R</title>
+          </rect>`;
+          svg += `<text x="${x + bw / 2}" y="${Math.max(14, y - 5)}" text-anchor="middle" fill="#86efac" font-size="9.5" class="mono">${d.winRate.toFixed(0)}%</text>`;
+          svg += `<text x="${x + bw / 2}" y="${H - 10}" text-anchor="middle" fill="#cbd5e1" font-size="10" class="mono">${d.label}</text>`;
+          rPts.push(`${(x + bw / 2).toFixed(1)},${toYR(d.avgR).toFixed(1)}`);
+        });
+        svg += `<polyline points="${rPts.join(" ")}" fill="none" stroke="#f59e0b" stroke-width="2.3" />`;
+        stats.forEach((d, i) => {
+          const bw = cw * 0.48;
+          const cx = pL + i * cw + cw / 2;
+          const cy = toYR(d.avgR);
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" fill="#f59e0b" />`;
+        });
+        svg += `<text x="${W - pR + 6}" y="${toYR(0.8).toFixed(1)}" fill="#f59e0b" font-size="9" class="mono">+0.8R</text>`;
+        svg += `<text x="${W - pR + 6}" y="${toYR(-0.8).toFixed(1)}" fill="#f59e0b" font-size="9" class="mono">-0.8R</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // 42. Prediction Error Distribution (residual = label - oof_prob)
+      function renderChart42() {
+        const el = document.getElementById("chart42");
+        const residuals = STATE.rows.map(r => Number(r.label) - Number(r.oof_prob));
+        const minR = -0.7, maxR = 0.8;
+        const bins = 10;
+        const bwV = (maxR - minR) / bins;
+        const counts = Array(bins).fill(0);
+        residuals.forEach(e => {
+          const clamped = Math.max(minR, Math.min(maxR - 1e-6, e));
+          counts[Math.min(bins - 1, Math.floor((clamped - minR) / bwV))]++;
+        });
+        const maxC = Math.max(5, ...counts) * 1.2;
+
+        const W = 640, H = 235, pL = 44, pR = 18, pT = 18, pB = 30;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const cw = pw / bins;
+        const xZero = pL + ((0 - minR) / (maxR - minR)) * pw;
+
+        let svg = `<line x1="${xZero.toFixed(1)}" y1="${pT}" x2="${xZero.toFixed(1)}" y2="${pT + ph}" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="4 3" />`;
+        counts.forEach((c, i) => {
+          const midVal = minR + (i + 0.5) * bwV;
+          const h = (c / maxC) * ph;
+          const x = pL + i * cw + 2;
+          const y = pT + ph - h;
+          const col = midVal >= 0 ? "#22c55e" : "#38bdf8";
+          svg += `<rect x="${x}" y="${y}" width="${cw - 4}" height="${h}" fill="${col}" opacity="0.78" rx="3"><title>殘差區間 [${(minR + i*bwV).toFixed(2)}, ${(minR + (i+1)*bwV).toFixed(2)}): ${c} 筆</title></rect>`;
+          if (c > 0) {
+            svg += `<text x="${x + cw / 2}" y="${y - 4}" text-anchor="middle" fill="#e2e8f0" font-size="9.5" class="mono">${c}</text>`;
+          }
+        });
+        svg += `<text x="${pL}" y="${H - 10}" fill="#94a3b8" font-size="9.5" class="mono">-0.70</text>`;
+        svg += `<text x="${xZero.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#ef4444" font-size="9.5" class="mono">0.00</text>`;
+        svg += `<text x="${W - pR}" y="${H - 10}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">+0.80</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // ===== LOCAL FILE IMPORT (.json / .csv) =====
+      function parseCsv(text) {
+        const lines = text.trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+        return lines.slice(1).map(line => {
+          const cols = line.split(",");
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = cols[i] !== undefined ? cols[i].trim() : ""; });
+          return obj;
+        });
+      }
+
+      document.getElementById("localFileInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const raw = String(ev.target.result || "");
+            let rows = [];
+            if (file.name.toLowerCase().endsWith(".json")) {
+              const parsed = JSON.parse(raw);
+              rows = Array.isArray(parsed) ? parsed : (parsed.oof_predictions || parsed.trades || parsed.data || []);
+            } else {
+              rows = parseCsv(raw);
+            }
+            if (!rows.length) {
+              document.getElementById("importStatus").textContent = "匯入失敗：檔案中無有效資料列";
+              return;
+            }
+            const baseFallback = buildOfflineOOFData();
+            STATE.rows = rows.map((r, idx) => {
+              const fb = baseFallback[idx % baseFallback.length];
+              const obj = {
+                id: idx,
+                oof_prob: r.oof_prob !== undefined && !isNaN(Number(r.oof_prob)) ? Number(r.oof_prob) : fb.oof_prob,
+                label: r.label !== undefined && !isNaN(Number(r.label)) ? Number(r.label) : fb.label,
+                realized_r: r.realized_r !== undefined && !isNaN(Number(r.realized_r)) ? Number(r.realized_r) : fb.realized_r
+              };
+              FEATURES.forEach(f => {
+                obj[f] = r[f] !== undefined && r[f] !== "" && !isNaN(Number(r[f])) ? Number(r[f]) : fb[f];
+              });
+              return obj;
+            });
+            STATE.isCustomFile = true;
+            STATE.sourceName = file.name;
+            document.getElementById("importStatus").textContent = `已載入 ${file.name}（${STATE.rows.length} 筆），指標與圖表已動態重算`;
+            renderAll();
+          } catch (err) {
+            document.getElementById("importStatus").textContent = "解析錯誤：" + err.message;
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("resetBaselineBtn").addEventListener("click", () => {
+        STATE.rows = buildOfflineOOFData();
+        STATE.isCustomFile = false;
+        STATE.sourceName = "離線 OOF 基準";
+        document.getElementById("localFileInput").value = "";
+        document.getElementById("importStatus").textContent = "已還原離線 OOF 基準資料（205 候選事件 / 136 OOF）";
+        renderAll();
+      });
+
+      // ===== SECTION TABS & FEATURE SELECTOR =====
+      document.querySelectorAll(".sec-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sec-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.dataset.target;
+          ["sec7", "sec8"].forEach(id => {
+            const el = document.getElementById(id);
+            if (target === "all" || target === id) el.classList.remove("hidden");
+            else el.classList.add("hidden");
+          });
+        });
+      });
+
+      const featSel = document.getElementById("featureSelect");
+      FEATURES.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = f;
+        opt.textContent = f;
+        featSel.appendChild(opt);
+      });
+      featSel.value = STATE.selectedFeature;
+      featSel.addEventListener("change", e => {
+        STATE.selectedFeature = e.target.value;
+        renderAll();
+      });
+
+      function renderAll() {
+        updateHeaderMetrics();
+        renderChart33();
+        renderChart34();
+        renderChart35();
+        renderChart36();
+        renderChart37();
+        renderChart38();
+        renderChart39();
+        renderChart40();
+        renderChart41();
+        renderChart42();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

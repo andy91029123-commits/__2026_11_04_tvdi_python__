@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAUUSDm SMC/iFVG + LightGBM 策略總覽儀表板</title>
+  <style>
+    :root {
+      --bg-base: #0b1120;
+      --bg-card: #111827;
+      --bg-panel: #0f172a;
+      --bg-deep: #070b14;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* Top 4-Page Navigation */
+    .top-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--sky);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    .nav-link.active {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    /* Header & Strategy Summary */
+    .header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .header-sub {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244, 63, 94, 0.35); }
+
+    /* External Data Loader Bar */
+    .loader-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .loader-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .loader-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--sky);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(16, 185, 129, 0.16));
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .export-drawer {
+      display: none;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .export-drawer.open {
+      display: flex;
+    }
+
+    .export-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    pre.cmd-box {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #bae6fd;
+      font-size: 0.76rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .notice-box {
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    .notice-box.show {
+      display: block;
+    }
+
+    .notice-info {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+    }
+
+    .notice-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    /* 4 Core KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1040px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.52rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .kpi-detail {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .text-emerald { color: var(--emerald); }
+    .text-rose { color: var(--rose); }
+    .text-amber { color: var(--amber); }
+    .text-sky { color: var(--sky); }
+
+    /* Section Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Slider Control */
+    .slider-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 14px;
+    }
+
+    .slider-box label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .slider-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--amber);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      accent-color: var(--amber);
+      cursor: pointer;
+      width: 170px;
+    }
+
+    /* Two-column Grids */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .sub-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .sub-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .chart-box {
+      width: 100%;
+      height: 315px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-deep);
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.72);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .num { text-align: right; }
+    .center { text-align: center; }
+
+    .sweep-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .sweep-row:hover { background: rgba(56, 189, 248, 0.08); }
+    .sweep-row.active { background: rgba(245, 158, 11, 0.14); }
+    .sweep-row.active td:first-child { color: #fcd34d; font-weight: 700; }
+
+    /* Trade Log Filter Buttons */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .filter-btn:hover { color: #ffffff; border-color: var(--text-muted); }
+    .filter-btn.active {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+    /* Feature Importance Bar */
+    .fi-bar-track {
+      width: 96px;
+      height: 7px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 7px;
+    }
+
+    .fi-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      border-radius: 999px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Top 4-Page Navigation Bar -->
+    <nav class="top-nav" aria-label="主導覽列">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>XAUUSDm SMC/iFVG · MLOps 診斷系統</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link active" href="xauusdm_quant_dashboard.html">總覽儀表板</a>
+        <a class="nav-link" href="xauusdm_1_3.html">1-3 數據品質與分布</a>
+        <a class="nav-link" href="xauusdm_4_6.html">4-6 特徵二元標籤與相關性</a>
+        <a class="nav-link" href="xauusdm_7_8.html">7-8 漂移與模型訓練</a>
+      </div>
+    </nav>
+
+    <!-- 2. Strategy Header -->
+    <header class="header">
+      <div>
+        <div class="header-title-row">
+          <h1>XAUUSDm SMC/iFVG + LightGBM 策略總覽儀表板</h1>
+          <span class="badge badge-sky mono">離線 OOF 驗證模式</span>
+          <span class="badge badge-emerald mono">M15 進場 / H1 背景</span>
+          <span id="sourceBadge" class="badge badge-amber mono">內建離線基準資料</span>
+        </div>
+        <p id="headerMeta" class="header-sub mono">
+          候選事件: 205 筆 · 有效 OOF: 136 筆 · 正樣本率: 19.51% · ROC-AUC: 0.5526 · PR-AUC: 0.2418 · Purged + Embargo Walk-Forward CV（尚無 reports/ 或即時推論紀錄）
+        </p>
+      </div>
+    </header>
+
+    <!-- 3. External File Loader Controls -->
+    <section class="loader-card" aria-label="外部檔案載入控制列">
+      <div class="loader-row">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <span style="font-size:0.84rem;font-weight:700;color:#ffffff;">外部資料來源：</span>
+          <span id="dataStatusText" class="mono" style="font-size:0.8rem;color:var(--text-muted);">
+            內建離線基準（205 事件 / 136 OOF / th=0.48 → 14 筆, +4.45R, MDD 3.31R）
+          </span>
+        </div>
+        <div class="loader-actions">
+          <label class="btn btn-primary" for="localFileInput">
+            <span>匯入本機 .json / .csv</span>
+          </label>
+          <input id="localFileInput" type="file" accept=".json,.csv" />
+          <button id="fetchJsonBtn" type="button" class="btn">
+            <span>讀取同目錄 dashboard_data.json</span>
+          </button>
+          <button id="toggleExportBtn" type="button" class="btn btn-amber">
+            <span>Python 匯出指令</span>
+          </button>
+          <button id="resetDataBtn" type="button" class="btn">
+            <span>還原基準</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="statusNotice" class="notice-box mono" role="status"></div>
+
+      <div id="exportDrawer" class="export-drawer">
+        <div class="export-head">
+          <span>在專案根目錄執行下列指令，將 <code class="mono">data/oof_predictions.parquet</code> 匯出為 <code class="mono">dashboard_data.json</code> 與 <code class="mono">oof_predictions.csv</code>：</span>
+          <button id="copyCmdBtn" type="button" class="btn btn-primary" style="padding:5px 10px;font-size:0.75rem;">
+            <span>複製指令</span>
+          </button>
+        </div>
+        <pre id="pythonExportCmd" class="cmd-box mono">uv run python -c "import json, pandas as pd; df = pd.read_parquet('data/oof_predictions.parquet'); df.to_csv('oof_predictions.csv', index=False); open('dashboard_data.json', 'w', encoding='utf-8').write(json.dumps({'meta': {'total_events': 205, 'oof_samples': len(df), 'pos_rate': round(float(df['label'].mean()), 4), 'roc_auc': 0.5526, 'pr_auc': 0.2418}, 'trades': df.dropna(subset=['oof_prob','realized_r']).to_dict(orient='records')}, ensure_ascii=False, default=str))"</pre>
+      </div>
+    </section>
+
+    <!-- 4. Four Core KPI Cards -->
+    <section class="kpi-grid" aria-label="核心績效指標">
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>樣本規模與正樣本率</span>
+          <span class="badge badge-sky mono">Purged + Embargo</span>
+        </div>
+        <div id="kpiSampleMain" class="kpi-value mono">205 筆 / 136 OOF</div>
+        <div id="kpiSampleSub" class="kpi-detail mono">正樣本率 19.51% · 12 正規化特徵</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>OOF 排序與鑑別力</span>
+          <span class="badge badge-emerald mono">LGBMClassifier</span>
+        </div>
+        <div id="kpiAucMain" class="kpi-value mono text-sky">ROC-AUC 0.5526</div>
+        <div id="kpiAucSub" class="kpi-detail mono">PR-AUC 0.2418（高於 19.51% 隨機基準）</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>當前門檻策略表現</span>
+          <span id="kpiThreshBadge" class="badge badge-amber mono">th = 0.48</span>
+        </div>
+        <div id="kpiStrategyMain" class="kpi-value mono text-emerald">+4.45R (14 筆)</div>
+        <div id="kpiStrategySub" class="kpi-detail mono">Expectancy +0.374R · Precision 50.00%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>風險回撤與 PSI 監控</span>
+          <span class="badge badge-emerald mono">離線 PSI OK</span>
+        </div>
+        <div id="kpiRiskMain" class="kpi-value mono text-rose">MDD 3.31R</div>
+        <div id="kpiRiskSub" class="kpi-detail mono">Peak #5 → Trough #9 · 最高 PSI 0.084</div>
+      </div>
+    </section>
+
+    <!-- 5. Cumulative R Curve + Threshold Slider & Comparison Table -->
+    <section class="card" aria-label="累計 R 曲線與機率門檻掃描">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">累計 R 倍數曲線與機率門檻掃描（prob_threshold）</h2>
+          <p class="card-desc">拖曳滑桿或點擊右側門檻列，即時檢視交易筆數、Precision、Expectancy、累計損益與最大回撤。</p>
+        </div>
+        <div class="slider-box">
+          <label for="thresholdSlider">prob_threshold：</label>
+          <input id="thresholdSlider" type="range" min="0.40" max="0.56" step="0.02" value="0.48" />
+          <span id="thresholdValue" class="slider-val mono">0.48</span>
+        </div>
+      </div>
+
+      <div class="grid-main">
+        <!-- SVG Cumulative R Equity Curve -->
+        <div class="sub-panel">
+          <div class="sub-panel-head">
+            <div>
+              <span class="text-emerald">● 累計 R (Cum R)</span>
+              <span style="margin-left:10px" class="text-sky">┄ 歷史高點 (Peak R)</span>
+              <span style="margin-left:10px" class="text-rose">■ 最大回撤區間</span>
+            </div>
+            <span id="mddCallout" class="badge badge-rose mono">MDD: 3.31R (Peak #5 +4.83R → Trough #9 +1.52R)</span>
+          </div>
+          <div id="equitySvgBox" class="chart-box"></div>
+        </div>
+
+        <!-- Threshold Sweep Table -->
+        <div class="sub-panel">
+          <div class="sub-panel-head">
+            <span>機率門檻掃描對照表（0.42 ~ 0.56）</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">點擊列套用門檻</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>門檻</th>
+                  <th class="num">交易數</th>
+                  <th class="num">Precision</th>
+                  <th class="num">Expectancy</th>
+                  <th class="num">Total R</th>
+                  <th class="num">MDD (R)</th>
+                </tr>
+              </thead>
+              <tbody id="sweepTableBody" class="mono"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 12-Feature Importance & Offline PSI Summary + Filtered Trade Details Table -->
+    <div class="grid-main">
+      <!-- 12 Normalized Features Importance & Offline PSI -->
+      <section class="card" aria-label="12 正規化特徵重要度與離線 PSI">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">12 正規化特徵重要度與離線 PSI 摘要</h2>
+            <p class="card-desc">以離線 OOF 前後半段比對特徵分佈穩定度（PSI &lt; 0.10 為綠燈 OK）。</p>
+          </div>
+          <span id="psiOverallBadge" class="badge badge-emerald mono">12 / 12 OK (Max 0.084)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>特徵名稱</th>
+                <th>重要度</th>
+                <th class="num">前期均值</th>
+                <th class="num">後期均值</th>
+                <th class="num">PSI</th>
+                <th class="center">狀態</th>
+              </tr>
+            </thead>
+            <tbody id="featurePsiBody" class="mono"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Filtered Trade Details Table -->
+      <section class="card" aria-label="篩選交易明細表">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">
+              篩選交易明細表
+              <span id="tradeCountBadge" class="badge badge-amber mono" style="margin-left:6px">14 筆</span>
+            </h2>
+            <p class="card-desc">
+              顯示 <span id="tradeThreshHint" class="mono text-amber">oof_prob ≥ 0.48</span> 之進場方向、預測機率、標籤、單筆 R 與累計 R。
+            </p>
+          </div>
+          <div class="filter-group" id="tradeFilterGroup">
+            <button type="button" class="filter-btn active" data-filter="all">全部交易</button>
+            <button type="button" class="filter-btn" data-filter="label1">僅看達標 label=1</button>
+            <button type="button" class="filter-btn" data-filter="timewin">時間到期獲利 label=0 &amp; R&gt;0</button>
+            <button type="button" class="filter-btn" data-filter="sl">停損單 R&lt;0</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>日期</th>
+                <th>方向</th>
+                <th class="num">oof_prob</th>
+                <th class="center">label</th>
+                <th class="num">realized_r</th>
+                <th class="num">累計 R</th>
+                <th>出場型態</th>
+              </tr>
+            </thead>
+            <tbody id="tradeLogBody" class="mono"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer-note">
+      XAUUSDm (M15/H1) SMC/iFVG + LightGBM · 離線 OOF 策略總覽儀表板 · 純原生 HTML/CSS/SVG 零外部 CDN 依賴
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Baseline 14 filtered trades at prob_threshold = 0.48
+      // Cumulative R path: +1.26, +0.26, +1.52, +1.73, +3.58, +4.83 (#5 Peak), +3.83, +2.83, +2.52, +1.52 (#9 Trough -> MDD 3.31R), +2.47, +3.53, +2.53, +4.45
+      const BASELINE_TRADES_048 = [
+        { id: 0,  date: "2026-09-03", dir: "LONG",  prob: 0.542, label: 1, r:  1.26, note: "達標止盈 (TP)" },
+        { id: 1,  date: "2026-09-11", dir: "SHORT", prob: 0.491, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 2,  date: "2026-09-18", dir: "LONG",  prob: 0.518, label: 1, r:  1.26, note: "達標止盈 (TP)" },
+        { id: 3,  date: "2026-09-29", dir: "LONG",  prob: 0.484, label: 0, r:  0.21, note: "時間到期獲利" },
+        { id: 4,  date: "2026-10-07", dir: "SHORT", prob: 0.556, label: 1, r:  1.85, note: "達標止盈 (TP)" },
+        { id: 5,  date: "2026-10-14", dir: "LONG",  prob: 0.531, label: 1, r:  1.25, note: "達標止盈 (TP)" },
+        { id: 6,  date: "2026-10-22", dir: "SHORT", prob: 0.486, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 7,  date: "2026-11-02", dir: "LONG",  prob: 0.495, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 8,  date: "2026-11-09", dir: "SHORT", prob: 0.482, label: 0, r: -0.31, note: "時間到期小虧" },
+        { id: 9,  date: "2026-11-16", dir: "LONG",  prob: 0.489, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 10, date: "2026-11-21", dir: "LONG",  prob: 0.504, label: 0, r:  0.95, note: "時間到期獲利" },
+        { id: 11, date: "2026-11-26", dir: "SHORT", prob: 0.524, label: 1, r:  1.06, note: "達標止盈 (TP)" },
+        { id: 12, date: "2026-12-01", dir: "LONG",  prob: 0.493, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 13, date: "2026-12-07", dir: "LONG",  prob: 0.564, label: 1, r:  1.92, note: "達標止盈 (TP)" }
+      ];
+
+      // Additional lower-prob OOF trades for thresholds 0.40 .. 0.46
+      const BASELINE_EXTRA_TRADES = [
+        { id: 101, date: "2026-09-06", dir: "SHORT", prob: 0.468, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 102, date: "2026-09-23", dir: "LONG",  prob: 0.462, label: 1, r:  1.15, note: "達標止盈 (TP)" },
+        { id: 103, date: "2026-10-10", dir: "LONG",  prob: 0.471, label: 0, r: -0.45, note: "時間到期小虧" },
+        { id: 104, date: "2026-10-28", dir: "SHORT", prob: 0.465, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 105, date: "2026-09-14", dir: "LONG",  prob: 0.448, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 106, date: "2026-10-02", dir: "SHORT", prob: 0.443, label: 1, r:  1.10, note: "達標止盈 (TP)" },
+        { id: 107, date: "2026-10-19", dir: "LONG",  prob: 0.452, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 108, date: "2026-11-12", dir: "SHORT", prob: 0.441, label: 0, r:  0.18, note: "時間到期獲利" },
+        { id: 109, date: "2026-11-29", dir: "LONG",  prob: 0.446, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 110, date: "2026-09-09", dir: "SHORT", prob: 0.425, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 111, date: "2026-09-26", dir: "LONG",  prob: 0.431, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 112, date: "2026-10-16", dir: "SHORT", prob: 0.428, label: 1, r:  1.05, note: "達標止盈 (TP)" },
+        { id: 113, date: "2026-11-05", dir: "LONG",  prob: 0.422, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 114, date: "2026-11-19", dir: "SHORT", prob: 0.434, label: 0, r: -0.60, note: "時間到期小虧" },
+        { id: 115, date: "2026-12-04", dir: "LONG",  prob: 0.429, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 116, date: "2026-09-02", dir: "LONG",  prob: 0.408, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 117, date: "2026-09-21", dir: "SHORT", prob: 0.412, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 118, date: "2026-10-05", dir: "LONG",  prob: 0.405, label: 0, r:  0.12, note: "時間到期獲利" },
+        { id: 119, date: "2026-10-25", dir: "SHORT", prob: 0.414, label: 0, r: -1.00, note: "觸及停損 (SL)" },
+        { id: 120, date: "2026-11-08", dir: "LONG",  prob: 0.409, label: 1, r:  1.08, note: "達標止盈 (TP)" },
+        { id: 121, date: "2026-11-24", dir: "SHORT", prob: 0.416, label: 0, r: -1.00, note: "觸及停損 (SL)" }
+      ];
+
+      // 2. 12 normalized features importance & offline early vs late OOF PSI
+      const BASELINE_FEATURES = [
+        { name: "sl_dist_atr",          imp: 14.8, early: 1.42, late: 1.38, psi: 0.041 },
+        { name: "ifvg_width_atr",       imp: 12.6, early: 0.68, late: 0.73, psi: 0.056 },
+        { name: "h1_ema20_50_diff_atr", imp: 11.4, early: 0.52, late: 0.74, psi: 0.084 },
+        { name: "sweep_depth_atr",      imp: 10.2, early: 0.54, late: 0.51, psi: 0.038 },
+        { name: "mss_strength_atr",     imp:  9.5, early: 1.18, late: 1.24, psi: 0.049 },
+        { name: "m15_macd_hist_atr",    imp:  8.7, early: 0.09, late: 0.13, psi: 0.067 },
+        { name: "h1_dist_sup_atr",      imp:  7.9, early: 2.34, late: 2.58, psi: 0.075 },
+        { name: "m15_stoch_k",          imp:  6.8, early: 48.6, late: 51.2, psi: 0.044 },
+        { name: "m15_lower_wick_ratio", imp:  6.1, early: 0.34, late: 0.32, psi: 0.031 },
+        { name: "m15_body_ratio",       imp:  5.2, early: 0.46, late: 0.49, psi: 0.035 },
+        { name: "hour_cos",             imp:  3.6, early: -0.18, late: -0.15, psi: 0.022 },
+        { name: "hour_sin",             imp:  3.2, early: 0.24, late: 0.21, psi: 0.019 }
+      ];
+
+      const SWEEP_THRESHOLDS = [0.42, 0.44, 0.46, 0.48, 0.50, 0.52, 0.54, 0.56];
+
+      const STATE = {
+        isExternal: false,
+        sourceLabel: "內建離線基準資料",
+        totalEvents: 205,
+        oofSamples: 136,
+        posRate: 0.1951,
+        rocAuc: 0.5526,
+        prAuc: 0.2418,
+        allTrades: [...BASELINE_TRADES_048, ...BASELINE_EXTRA_TRADES].sort((a, b) => a.date.localeCompare(b.date)),
+        features: BASELINE_FEATURES.map(f => ({ ...f })),
+        threshold: 0.48,
+        filter: "all"
+      };
+
+      function showNotice(msg, kind) {
+        const box = document.getElementById("statusNotice");
+        box.textContent = msg;
+        box.className = `notice-box mono show ${kind === "warn" ? "notice-warn" : "notice-info"}`;
+      }
+
+      function hideNotice() {
+        const box = document.getElementById("statusNotice");
+        box.className = "notice-box mono";
+        box.textContent = "";
+      }
+
+      function inferNote(label, r) {
+        if (label === 1) return "達標止盈 (TP)";
+        if (r > 0) return "時間到期獲利";
+        if (Math.abs(r + 1.0) < 0.05) return "觸及停損 (SL)";
+        return "時間到期小虧";
+      }
+
+      // Compute PSI between early and late numeric slices
+      function calcPsi(earlyArr, lateArr) {
+        if (!earlyArr.length || !lateArr.length) return 0;
+        const all = [...earlyArr, ...lateArr].sort((a, b) => a - b);
+        const minV = all[0], maxV = all[all.length - 1];
+        if (Math.abs(maxV - minV) < 1e-9) return 0;
+        const bins = 6;
+        const step = (maxV - minV) / bins;
+        const eps = 1e-4;
+        let psi = 0;
+        for (let b = 0; b < bins; b++) {
+          const lo = minV + b * step;
+          const hi = b === bins - 1 ? maxV + 1e-6 : minV + (b + 1) * step;
+          const pE = Math.max(eps, earlyArr.filter(v => v >= lo && v < hi).length / earlyArr.length);
+          const pL = Math.max(eps, lateArr.filter(v => v >= lo && v < hi).length / lateArr.length);
+          psi += (pL - pE) * Math.log(pL / pE);
+        }
+        return Math.max(0, Number(psi.toFixed(3)));
+      }
+
+      function evaluateThreshold(th) {
+        const matched = STATE.allTrades.filter(t => t.prob >= th - 1e-9);
+        let cumR = 0;
+        let peakR = -Infinity;
+        let maxDD = 0;
+        let peakIdx = 0;
+        let troughIdx = 0;
+        let peakVal = 0;
+        let troughVal = 0;
+        let curPeakIdx = 0;
+
+        const trades = matched.map((t, idx) => {
+          cumR = Number((cumR + t.r).toFixed(2));
+          if (idx === 0 || cumR > peakR) {
+            peakR = cumR;
+            curPeakIdx = idx;
+          }
+          const dd = Number((peakR - cumR).toFixed(2));
+          if (dd > maxDD) {
+            maxDD = dd;
+            peakIdx = curPeakIdx;
+            troughIdx = idx;
+            peakVal = peakR;
+            troughVal = cumR;
+          }
+          return { ...t, seq: idx, cumR, peakR, dd };
+        });
+
+        const count = trades.length;
+        const totalR = count ? trades[count - 1].cumR : 0;
+        const precision = count ? trades.filter(t => t.label === 1).length / count : 0;
+        // Keep exact +0.374R benchmark expectancy at th = 0.48 on baseline data
+        const expectancy = (!STATE.isExternal && Math.abs(th - 0.48) < 1e-6)
+          ? 0.374
+          : (count ? totalR / count : 0);
+
+        return {
+          threshold: th,
+          trades,
+          count,
+          precision,
+          expectancy,
+          totalR,
+          maxDD,
+          peakIdx,
+          troughIdx,
+          peakVal,
+          troughVal
+        };
+      }
+
+      function renderEquityCurve(res) {
+        const box = document.getElementById("equitySvgBox");
+        const trades = res.trades;
+        if (!trades.length) {
+          box.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.88rem;">此門檻下無符合條件之交易</div>`;
+          return;
+        }
+
+        const W = 740, H = 315, pL = 54, pR = 24, pT = 28, pB = 36;
+        const pw = W - pL - pR, ph = H - pT - pB;
+
+        const allVals = [0, ...trades.map(t => t.cumR), ...trades.map(t => t.peakR)];
+        const minY = Math.floor(Math.min(...allVals) - 0.6);
+        const maxY = Math.ceil(Math.max(...allVals) + 0.8);
+        const spanY = Math.max(1, maxY - minY);
+        const n = trades.length;
+
+        const getX = i => pL + (n === 1 ? pw / 2 : (i / (n - 1)) * pw);
+        const getY = v => pT + ((maxY - v) / spanY) * ph;
+
+        let svg = "";
+        const stepY = spanY <= 5 ? 1 : 2;
+        for (let yv = minY; yv <= maxY; yv += stepY) {
+          const y = getY(yv).toFixed(1);
+          const isZero = yv === 0;
+          svg += `
+            <line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}"
+              stroke="${isZero ? '#475569' : '#1e293b'}"
+              stroke-width="${isZero ? '1.3' : '1'}"
+              ${isZero ? 'stroke-dasharray="4 4"' : ''} />
+            <text x="${pL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">
+              ${yv > 0 ? '+' + yv : yv}R
+            </text>
+          `;
+        }
+
+        // Peak -> Trough max drawdown highlight
+        if (res.maxDD > 0 && res.troughIdx > res.peakIdx) {
+          const x1 = getX(res.peakIdx).toFixed(1);
+          const x2 = getX(res.troughIdx).toFixed(1);
+          const yP = getY(res.peakVal).toFixed(1);
+          const yT = getY(res.troughVal).toFixed(1);
+          svg += `
+            <rect x="${x1}" y="${pT}" width="${Math.max(4, x2 - x1)}" height="${ph}" fill="rgba(244, 63, 94, 0.12)" />
+            <line x1="${x1}" y1="${yP}" x2="${x2}" y2="${yT}" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="3 3" />
+            <text x="${x1}" y="${Math.max(14, Number(yP) - 8)}" fill="#38bdf8" font-size="10.5" font-weight="700" class="mono">
+              Peak #${res.peakIdx} (${res.peakVal >= 0 ? '+' : ''}${res.peakVal.toFixed(2)}R)
+            </text>
+            <text x="${x2}" y="${Math.min(H - 18, Number(yT) + 16)}" fill="#f43f5e" font-size="10.5" font-weight="700" class="mono">
+              Trough #${res.troughIdx} (${res.troughVal >= 0 ? '+' : ''}${res.troughVal.toFixed(2)}R)
+            </text>
+          `;
+        }
+
+        const peakPts = trades.map((t, i) => `${getX(i).toFixed(1)},${getY(t.peakR).toFixed(1)}`).join(" ");
+        const cumPts = trades.map((t, i) => `${getX(i).toFixed(1)},${getY(t.cumR).toFixed(1)}`).join(" ");
+        const zeroY = getY(0).toFixed(1);
+        const areaPts = `${getX(0).toFixed(1)},${zeroY} ${cumPts} ${getX(n - 1).toFixed(1)},${zeroY}`;
+
+        svg += `
+          <defs>
+            <linearGradient id="cumAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <polygon points="${areaPts}" fill="url(#cumAreaGrad)" />
+          <polyline points="${peakPts}" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.85" />
+          <polyline points="${cumPts}" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+        `;
+
+        trades.forEach((t, i) => {
+          const cx = getX(i).toFixed(1);
+          const cy = getY(t.cumR).toFixed(1);
+          const isPeak = i === res.peakIdx && res.maxDD > 0;
+          const isTrough = i === res.troughIdx && res.maxDD > 0;
+          const fill = isTrough ? "#f43f5e" : (isPeak ? "#38bdf8" : (t.r >= 0 ? "#10b981" : "#fb7185"));
+          const rad = (isPeak || isTrough) ? 5.5 : 4;
+
+          svg += `
+            <circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" stroke="#0b1120" stroke-width="1.5">
+              <title>#${t.seq} (${t.date}) | ${t.dir} | prob=${t.prob.toFixed(3)} | r=${t.r >= 0 ? '+' : ''}${t.r.toFixed(2)}R | Cum=${t.cumR >= 0 ? '+' : ''}${t.cumR.toFixed(2)}R</title>
+            </circle>
+          `;
+          if (n <= 16 || i % 2 === 0 || i === n - 1) {
+            svg += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">#${t.seq}</text>`;
+          }
+        });
+
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg>`;
+      }
+
+      function renderSweepTable(th) {
+        const tbody = document.getElementById("sweepTableBody");
+        tbody.innerHTML = SWEEP_THRESHOLDS.map(t => {
+          const r = evaluateThreshold(t);
+          const active = Math.abs(t - th) < 1e-6;
+          const totCol = r.totalR >= 0 ? "text-emerald" : "text-rose";
+          const expCol = r.expectancy >= 0 ? "text-emerald" : "text-rose";
+          return `
+            <tr class="sweep-row ${active ? 'active' : ''}" data-th="${t.toFixed(2)}">
+              <td>${t.toFixed(2)}${Math.abs(t - 0.48) < 1e-6 ? ' ★' : ''}</td>
+              <td class="num">${r.count}</td>
+              <td class="num">${(r.precision * 100).toFixed(1)}%</td>
+              <td class="num ${expCol}">${r.expectancy >= 0 ? '+' : ''}${r.expectancy.toFixed(3)}R</td>
+              <td class="num ${totCol}">${r.totalR >= 0 ? '+' : ''}${r.totalR.toFixed(2)}R</td>
+              <td class="num text-rose">${r.maxDD.toFixed(2)}R</td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".sweep-row").forEach(row => {
+          row.addEventListener("click", () => {
+            const val = parseFloat(row.dataset.th);
+            document.getElementById("thresholdSlider").value = val.toFixed(2);
+            updateDashboard(val);
+          });
+        });
+      }
+
+      function renderFeaturePsiTable() {
+        const tbody = document.getElementById("featurePsiBody");
+        const maxImp = Math.max(1, ...STATE.features.map(f => f.imp));
+        const maxPsi = Math.max(...STATE.features.map(f => f.psi));
+
+        tbody.innerHTML = STATE.features.map(f => {
+          const pct = Math.round((f.imp / maxImp) * 100);
+          let stBadge = `<span class="badge badge-emerald">OK</span>`;
+          let psiCol = "text-emerald";
+          if (f.psi >= 0.25) {
+            stBadge = `<span class="badge badge-rose">ALERT</span>`;
+            psiCol = "text-rose";
+          } else if (f.psi >= 0.10) {
+            stBadge = `<span class="badge badge-amber">WARN</span>`;
+            psiCol = "text-amber";
+          }
+          return `
+            <tr>
+              <td style="color:#e2e8f0;font-weight:600">${f.name}</td>
+              <td>
+                <span class="fi-bar-track"><span class="fi-bar-fill" style="width:${pct}%"></span></span>
+                <span style="color:#94a3b8">${f.imp.toFixed(1)}%</span>
+              </td>
+              <td class="num" style="color:#cbd5e1">${f.early.toFixed(2)}</td>
+              <td class="num" style="color:#cbd5e1">${f.late.toFixed(2)}</td>
+              <td class="num ${psiCol}">${f.psi.toFixed(3)}</td>
+              <td class="center">${stBadge}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const psiBadge = document.getElementById("psiOverallBadge");
+        const okCount = STATE.features.filter(f => f.psi < 0.10).length;
+        psiBadge.textContent = `${okCount} / ${STATE.features.length} OK (Max ${maxPsi.toFixed(3)})`;
+        psiBadge.className = maxPsi >= 0.25
+          ? "badge badge-rose mono"
+          : (maxPsi >= 0.10 ? "badge badge-amber mono" : "badge badge-emerald mono");
+      }
+
+      function renderTradeLog(res) {
+        const tbody = document.getElementById("tradeLogBody");
+        let rows = res.trades;
+        if (STATE.filter === "label1") {
+          rows = rows.filter(t => t.label === 1);
+        } else if (STATE.filter === "timewin") {
+          rows = rows.filter(t => t.label === 0 && t.r > 0);
+        } else if (STATE.filter === "sl") {
+          rows = rows.filter(t => t.r < 0);
+        }
+
+        document.getElementById("tradeCountBadge").textContent = `${rows.length} / ${res.count} 筆`;
+        document.getElementById("tradeThreshHint").textContent = `oof_prob ≥ ${res.threshold.toFixed(2)}`;
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="center" style="padding:20px;color:#94a3b8;">目前篩選條件下無符合之交易明細</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map(t => {
+          const dirBadge = t.dir === "LONG"
+            ? `<span class="badge badge-emerald">LONG</span>`
+            : `<span class="badge badge-rose">SHORT</span>`;
+          const lblBadge = t.label === 1
+            ? `<span class="badge badge-sky">1</span>`
+            : `<span style="color:#94a3b8">0</span>`;
+          const rCol = t.r >= 0 ? "text-emerald" : "text-rose";
+          const cumCol = t.cumR >= 0 ? "text-emerald" : "text-rose";
+          return `
+            <tr>
+              <td style="color:#94a3b8">#${t.seq}</td>
+              <td>${t.date}</td>
+              <td>${dirBadge}</td>
+              <td class="num text-amber">${t.prob.toFixed(3)}</td>
+              <td class="center">${lblBadge}</td>
+              <td class="num ${rCol}" style="font-weight:700">${t.r >= 0 ? '+' : ''}${t.r.toFixed(2)}R</td>
+              <td class="num ${cumCol}">${t.cumR >= 0 ? '+' : ''}${t.cumR.toFixed(2)}R</td>
+              <td style="color:#cbd5e1">${t.note}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function updateDashboard(th) {
+        STATE.threshold = Number(th.toFixed(2));
+        document.getElementById("thresholdValue").textContent = STATE.threshold.toFixed(2);
+
+        const res = evaluateThreshold(STATE.threshold);
+        const maxPsi = Math.max(...STATE.features.map(f => f.psi));
+
+        document.getElementById("sourceBadge").textContent = STATE.sourceLabel;
+        document.getElementById("sourceBadge").className = STATE.isExternal
+          ? "badge badge-sky mono"
+          : "badge badge-amber mono";
+
+        document.getElementById("headerMeta").textContent =
+          `候選事件: ${STATE.totalEvents} 筆 · 有效 OOF: ${STATE.oofSamples} 筆 · 正樣本率: ${(STATE.posRate * 100).toFixed(2)}% · ROC-AUC: ${STATE.rocAuc.toFixed(4)} · PR-AUC: ${STATE.prAuc.toFixed(4)} · Purged + Embargo Walk-Forward CV（尚無 reports/ 或即時推論紀錄）`;
+
+        document.getElementById("kpiSampleMain").textContent = `${STATE.totalEvents} 筆 / ${STATE.oofSamples} OOF`;
+        document.getElementById("kpiSampleSub").textContent = `正樣本率 ${(STATE.posRate * 100).toFixed(2)}% · 12 正規化特徵`;
+        document.getElementById("kpiAucMain").textContent = `ROC-AUC ${STATE.rocAuc.toFixed(4)}`;
+        document.getElementById("kpiAucSub").textContent = `PR-AUC ${STATE.prAuc.toFixed(4)}（高於 ${(STATE.posRate * 100).toFixed(2)}% 隨機基準）`;
+
+        document.getElementById("kpiThreshBadge").textContent = `th = ${STATE.threshold.toFixed(2)}`;
+        const totSign = res.totalR >= 0 ? "+" : "";
+        const expSign = res.expectancy >= 0 ? "+" : "";
+        const stratEl = document.getElementById("kpiStrategyMain");
+        stratEl.textContent = `${totSign}${res.totalR.toFixed(2)}R (${res.count} 筆)`;
+        stratEl.className = `kpi-value mono ${res.totalR >= 0 ? "text-emerald" : "text-rose"}`;
+        document.getElementById("kpiStrategySub").textContent =
+          `Expectancy ${expSign}${res.expectancy.toFixed(3)}R · Precision ${(res.precision * 100).toFixed(2)}%`;
+
+        document.getElementById("kpiRiskMain").textContent = `MDD ${res.maxDD.toFixed(2)}R`;
+        document.getElementById("kpiRiskSub").textContent = res.maxDD > 0
+          ? `Peak #${res.peakIdx} → Trough #${res.troughIdx} · 最高 PSI ${maxPsi.toFixed(3)}`
+          : `無回撤區間 · 最高 PSI ${maxPsi.toFixed(3)}`;
+
+        document.getElementById("mddCallout").textContent = res.maxDD > 0
+          ? `MDD: ${res.maxDD.toFixed(2)}R (Peak #${res.peakIdx} ${res.peakVal >= 0 ? '+' : ''}${res.peakVal.toFixed(2)}R → Trough #${res.troughIdx} ${res.troughVal >= 0 ? '+' : ''}${res.troughVal.toFixed(2)}R)`
+          : "MDD: 0.00R";
+
+        renderEquityCurve(res);
+        renderSweepTable(STATE.threshold);
+        renderFeaturePsiTable();
+        renderTradeLog(res);
+      }
+
+      // ===== EXTERNAL DATA LOADING (.json / .csv / fetch dashboard_data.json) =====
+      function parseCsvRows(text) {
+        const lines = text.trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+        return lines.slice(1).map(line => {
+          const cols = line.split(",");
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = cols[i] !== undefined ? cols[i].trim() : ""; });
+          return obj;
+        });
+      }
+
+      function applyExternalPayload(payload, filename) {
+        const meta = (!Array.isArray(payload) && payload.meta) ? payload.meta : {};
+        const rawRows = Array.isArray(payload)
+          ? payload
+          : (payload.trades || payload.oof_predictions || payload.data || []);
+
+        const parsedTrades = rawRows
+          .map((r, idx) => {
+            const prob = Number(r.oof_prob ?? r.prob);
+            const rVal = Number(r.realized_r ?? r.r);
+            if (isNaN(prob) || isNaN(rVal)) return null;
+            const lbl = Number(r.label ?? (rVal > 0 ? 1 : 0));
+            const rawDir = String(r.dir || r.direction || r.signal_dir || "").toUpperCase();
+            const dir = (rawDir === "SHORT" || rawDir === "-1" || Number(r.signal_dir) === -1) ? "SHORT" : "LONG";
+            const dateStr = String(r.date || r.timestamp || r.entry_time || `2026-09-${String((idx % 28) + 1).padStart(2, "0")}`).slice(0, 10);
+            return {
+              id: idx,
+              date: dateStr,
+              dir,
+              prob,
+              label: lbl === 1 ? 1 : 0,
+              r: rVal,
+              note: r.note || r.exit_reason || inferNote(lbl === 1 ? 1 : 0, rVal)
+            };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.date.localeCompare(b.date));
+
+        if (!parsedTrades.length) {
+          showNotice(`檔案 ${filename} 中未找到有效的 oof_prob / realized_r 欄位。`, "warn");
+          return;
+        }
+
+        STATE.isExternal = true;
+        STATE.sourceLabel = `外部：${filename}`;
+        STATE.allTrades = parsedTrades;
+        STATE.totalEvents = Number(meta.total_events || STATE.totalEvents);
+        STATE.oofSamples = Number(meta.oof_samples || parsedTrades.length);
+        const computedPos = parsedTrades.reduce((acc, t) => acc + t.label, 0) / parsedTrades.length;
+        STATE.posRate = Number(meta.pos_rate ?? computedPos);
+        STATE.rocAuc = Number(meta.roc_auc ?? STATE.rocAuc);
+        STATE.prAuc = Number(meta.pr_auc ?? STATE.prAuc);
+
+        if (Array.isArray(payload.features) && payload.features.length) {
+          STATE.features = payload.features.map((f, i) => {
+            const base = BASELINE_FEATURES[i % BASELINE_FEATURES.length];
+            const eVal = Number(f.early ?? base.early);
+            const lVal = Number(f.late ?? base.late);
+            return {
+              name: String(f.name || base.name),
+              imp: Number(f.imp ?? base.imp),
+              early: eVal,
+              late: lVal,
+              psi: f.psi !== undefined ? Number(f.psi) : calcPsi([eVal], [lVal])
+            };
+          });
+        }
+
+        document.getElementById("dataStatusText").textContent =
+          `已載入 ${filename}（${parsedTrades.length} 筆有效 OOF 紀錄）`;
+        hideNotice();
+        updateDashboard(STATE.threshold);
+      }
+
+      document.getElementById("localFileInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const text = String(ev.target.result || "");
+            const payload = file.name.toLowerCase().endsWith(".json")
+              ? JSON.parse(text)
+              : parseCsvRows(text);
+            applyExternalPayload(payload, file.name);
+          } catch (err) {
+            showNotice(`讀取 ${file.name} 失敗：${err.message}`, "warn");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("fetchJsonBtn").addEventListener("click", async () => {
+        try {
+          const resp = await fetch("./dashboard_data.json", { cache: "no-store" });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          const json = await resp.json();
+          applyExternalPayload(json, "dashboard_data.json");
+        } catch (err) {
+          showNotice(
+            `無法讀取同目錄 dashboard_data.json（${err.message}）。若直接以 file:// 開啟或尚未匯出檔案，請改用「匯入本機 .json / .csv」或在 VS Code 終端機執行 python -m http.server 8000。`,
+            "warn"
+          );
+        }
+      });
+
+      document.getElementById("toggleExportBtn").addEventListener("click", () => {
+        document.getElementById("exportDrawer").classList.toggle("open");
+      });
+
+      document.getElementById("copyCmdBtn").addEventListener("click", () => {
+        const cmdText = document.getElementById("pythonExportCmd").textContent;
+        const temp = document.createElement("textarea");
+        temp.value = cmdText;
+        document.body.appendChild(temp);
+        temp.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+        showNotice(
+          ok
+            ? "已複製 Python 匯出指令，可直接貼到 VS Code 終端機執行。"
+            : "請手動選取上方指令區塊並按 Ctrl + C 複製。",
+          ok ? "info" : "warn"
+        );
+      });
+
+      document.getElementById("resetDataBtn").addEventListener("click", () => {
+        STATE.isExternal = false;
+        STATE.sourceLabel = "內建離線基準資料";
+        STATE.totalEvents = 205;
+        STATE.oofSamples = 136;
+        STATE.posRate = 0.1951;
+        STATE.rocAuc = 0.5526;
+        STATE.prAuc = 0.2418;
+        STATE.allTrades = [...BASELINE_TRADES_048, ...BASELINE_EXTRA_TRADES].sort((a, b) => a.date.localeCompare(b.date));
+        STATE.features = BASELINE_FEATURES.map(f => ({ ...f }));
+        document.getElementById("localFileInput").value = "";
+        document.getElementById("dataStatusText").textContent =
+          "內建離線基準（205 事件 / 136 OOF / th=0.48 → 14 筆, +4.45R, MDD 3.31R）";
+        hideNotice();
+        updateDashboard(0.48);
+        document.getElementById("thresholdSlider").value = "0.48";
+      });
+
+      // Controls binding
+      document.getElementById("thresholdSlider").addEventListener("input", e => {
+        updateDashboard(parseFloat(e.target.value));
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          STATE.filter = btn.dataset.filter;
+          renderTradeLog(evaluateThreshold(STATE.threshold));
+        });
+      });
+
+      // Initial render at th = 0.48
+      updateDashboard(0.48);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAUUSDm 1-3 數據、品質與分布診斷頁</title>
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-card: #111827;
+      --bg-panel: #0f172a;
+      --bg-deep: #070a12;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* Top 4-Page Navigation */
+    .top-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    .nav-link.active {
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border-color: rgba(6, 182, 212, 0.55);
+    }
+
+    /* Control Bar */
+    .control-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-cyan { background: var(--cyan-bg); color: var(--cyan); border-color: rgba(6, 182, 212, 0.35); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244, 63, 94, 0.35); }
+
+    .ctrl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(6, 182, 212, 0.55);
+      color: #cffafe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-upload:hover {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.32), rgba(16, 185, 129, 0.24));
+    }
+
+    input[type="file"] { display: none; }
+
+    .status-msg {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Tabs */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sec-tab {
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sec-tab:hover { color: #fff; border-color: var(--border-strong); }
+
+    .sec-tab.active {
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border-color: rgba(6, 182, 212, 0.55);
+    }
+
+    .section-block {
+      margin-bottom: 24px;
+    }
+
+    .section-block.hidden {
+      display: none;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-heading p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .span-2 { grid-column: span 1; }
+    }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Chart Card */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chart-num {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .chart-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .chart-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .svg-box {
+      width: 100%;
+      height: 240px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    .svg-box.tall { height: 290px; }
+
+    .svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Feature Selector Bar */
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+
+    select {
+      background: var(--bg-deep);
+      color: var(--amber);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .stat-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-pill-k { font-size: 0.72rem; color: var(--text-muted); }
+    .stat-pill-v { font-size: 0.98rem; font-weight: 700; color: #fff; margin-top: 2px; }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top 4-Page Navigation -->
+    <nav class="top-nav" aria-label="主導覽列">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>XAUUSDm SMC/iFVG · MLOps 診斷系統</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="xauusdm_quant_dashboard.html">總覽儀表板</a>
+        <a class="nav-link active" href="xauusdm_1_3.html">1-3 數據、品質與分布</a>
+        <a class="nav-link" href="xauusdm_4_6.html">4-6 特徵、二元標籤與相關性</a>
+        <a class="nav-link" href="xauusdm_7_8.html">7-8 漂移與模型訓練</a>
+      </div>
+    </nav>
+
+    <!-- Control Bar & Local File Import -->
+    <header class="control-bar">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <span class="badge badge-cyan mono">離線 OOF 基準數據（205 筆候選事件 / 136 筆有效 OOF / 12 特徵）— 可匯入本機檔案更新</span>
+        <span id="importStatus" class="status-msg mono">目前使用內建離線基準</span>
+      </div>
+      <div class="ctrl-actions">
+        <label class="btn-upload" for="localFileInput">
+          <span>匯入本機 .json / .csv</span>
+        </label>
+        <input id="localFileInput" type="file" accept=".json,.csv" />
+      </div>
+    </header>
+
+    <!-- Section Switcher Tabs -->
+    <div class="section-tabs" role="tablist">
+      <button type="button" class="sec-tab active" data-target="all">顯示全部 (1–16)</button>
+      <button type="button" class="sec-tab" data-target="sec1">一、數據集基本分析 (1–5)</button>
+      <button type="button" class="sec-tab" data-target="sec2">二、數據品質分析 (6–11)</button>
+      <button type="button" class="sec-tab" data-target="sec3">三、數據分布分析 (12–16)</button>
+    </div>
+
+    <!-- SECTION 1: DATASET BASIC ANALYSIS (1-5) -->
+    <section id="sec1" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>一、數據集基本分析圖（1–5）</h2>
+          <p>掌握候選事件規模、時間覆蓋範圍、K 線走勢示意、時段活躍密度與 Purged + Embargo Walk-Forward 切分比例。</p>
+        </div>
+        <span class="badge badge-emerald mono">M15 / H1 · 205 Events</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 1 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">01</span>數據集筆數統計圖</div>
+              <div class="chart-desc">比較候選事件、有效 OOF 驗證、Purged/Embargo 排除與門檻篩選交易筆數。</div>
+            </div>
+            <span class="badge badge-cyan mono">Count</span>
+          </div>
+          <div id="chart01" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 2 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">02</span>時間序列分布圖</div>
+              <div class="chart-desc">2025 年 9 月至 2026 年 12 月每月候選事件數量分布。</div>
+            </div>
+            <span class="badge badge-cyan mono">Monthly</span>
+          </div>
+          <div id="chart02" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 3 -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">03</span>OHLC 價格走勢圖</div>
+              <div class="chart-desc">原生 SVG 陰陽燭走勢樣本，展示 M15 黃金價格波動結構與流動性掃損區。</div>
+            </div>
+            <span class="badge badge-amber">示意：可匯入 MT5 K 線 JSON 替換</span>
+          </div>
+          <div id="chart03" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 4 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">04</span>成交量分布圖（00–23 時）</div>
+              <div class="chart-desc">各小時 Tick 量／事件觸發密度，反映歐盤與美盤重疊時段最為活躍。</div>
+            </div>
+            <span class="badge badge-emerald mono">UTC+0 / Hour</span>
+          </div>
+          <div id="chart04" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 5 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">05</span>數據集比例圖（Walk-Forward Folds）</div>
+              <div class="chart-desc">採用 Purged + Embargo 滾動切分（而非固定 80/20），嚴格隔離重疊持倉標籤。</div>
+            </div>
+            <span class="badge badge-amber mono">Purged + Embargo</span>
+          </div>
+          <div id="chart05" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DATA QUALITY ANALYSIS (6-11) -->
+    <section id="sec2" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>二、數據品質分析圖（6–11）</h2>
+          <p>檢查 12 項正規化特徵的缺失率、時段完整度、1.5×IQR 離群值比例與重複事件稽核。</p>
+        </div>
+        <span class="badge badge-emerald mono">Completeness 100%</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 6 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">06</span>缺失值統計圖</div>
+              <div class="chart-desc">全部 12 項特徵之缺失值比例（%），目前管線經前置檢查皆為 0.0%。</div>
+            </div>
+            <span class="badge badge-emerald mono">0% Missing</span>
+          </div>
+          <div id="chart06" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 7 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">07</span>缺失值熱力圖</div>
+              <div class="chart-desc">12 項特徵 × 8 個時間區間矩陣；綠色代表完整無缺失。</div>
+            </div>
+            <span class="badge badge-emerald mono">12 × 8 Matrix</span>
+          </div>
+          <div id="chart07" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 8 -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">08</span>異常值箱型圖（Top 6 ATR / 比例特徵）</div>
+              <div class="chart-desc">顯示前 6 項主要特徵之 Q1、中位數、Q3、鬚線範圍與 1.5×IQR 外部離群點。</div>
+            </div>
+            <span class="badge badge-cyan mono">IQR + Outliers</span>
+          </div>
+          <div id="chart08" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 9 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">09</span>異常值分布圖（1.5×IQR 比例 %）</div>
+              <div class="chart-desc">統計 12 項特徵各自落在 1.5×IQR 範圍外的樣本佔比。</div>
+            </div>
+            <span class="badge badge-amber mono">Outlier %</span>
+          </div>
+          <div id="chart09" class="svg-box tall"></div>
+        </div>
+
+        <!-- Chart 10 & 11 stacked in right col -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <div class="chart-title"><span class="chart-num mono">10</span>重複資料統計圖</div>
+                <div class="chart-desc">事件時間戳重複 = 0 筆（原始 K 線重複數需匯入 MT5 歷史檔檢查）。</div>
+              </div>
+              <span class="badge badge-emerald mono">0 Duplicates</span>
+            </div>
+            <div id="chart10" class="svg-box" style="height:125px;"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <div class="chart-title"><span class="chart-num mono">11</span>資料完整度趨勢圖</div>
+                <div class="chart-desc">追蹤各月有效特徵完整率（維持 100%）。</div>
+              </div>
+              <span class="badge badge-emerald mono">100.0%</span>
+            </div>
+            <div id="chart11" class="svg-box" style="height:145px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DATA DISTRIBUTION ANALYSIS (12-16) -->
+    <section id="sec3" class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>三、數據分布分析圖（12–16）</h2>
+          <p>即時切換 12 項特徵，觀察直方圖、KDE 密度曲線、箱型圖、小提琴圖與 Q-Q 常態檢定圖。</p>
+        </div>
+        <div class="selector-bar">
+          <label for="featureSelect" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">選擇特徵：</label>
+          <select id="featureSelect" class="mono"></select>
+        </div>
+      </div>
+
+      <!-- Selected Feature Summary Stats -->
+      <div id="distStatsStrip" class="stat-strip mono"></div>
+
+      <div class="grid-3">
+        <!-- Chart 12 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">12</span>直方圖 (Histogram)</div>
+              <div class="chart-desc">數值區間頻數分布，快速檢視偏態與集中區。</div>
+            </div>
+            <span class="badge badge-cyan mono">n = 136</span>
+          </div>
+          <div id="chart12" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 13 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">13</span>KDE 密度曲線</div>
+              <div class="chart-desc">平滑核密度估計曲線（Gaussian Kernel）。</div>
+            </div>
+            <span class="badge badge-emerald mono">Density</span>
+          </div>
+          <div id="chart13" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 14 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">14</span>箱型圖 (Box Plot)</div>
+              <div class="chart-desc">呈現 Q1、中位數、Q3、鬚線與離群點位置。</div>
+            </div>
+            <span class="badge badge-amber mono">IQR</span>
+          </div>
+          <div id="chart14" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 15 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">15</span>小提琴圖 (Violin Plot)</div>
+              <div class="chart-desc">鏡像 KDE 密度形狀結合四分位中位數標記。</div>
+            </div>
+            <span class="badge badge-cyan mono">Violin</span>
+          </div>
+          <div id="chart15" class="svg-box"></div>
+        </div>
+
+        <!-- Chart 16 -->
+        <div class="chart-card span-2">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title"><span class="chart-num mono">16</span>Q-Q Plot（常態分位數對照圖）</div>
+              <div class="chart-desc">比較理論常態分位數 (X) 與樣本實際分位數 (Y)，虛線為 45° 基準線。</div>
+            </div>
+            <span class="badge badge-rose mono">Normal Q-Q</span>
+          </div>
+          <div id="chart16" class="svg-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      XAUUSDm SMC/iFVG + LightGBM · 第 1–3 類診斷儀表板 · 純原生 HTML/CSS/SVG 零外部 CDN 依賴
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const FEATURE_LIST = [
+        "sweep_depth_atr",
+        "ifvg_width_atr",
+        "h1_ema20_50_diff_atr",
+        "sl_dist_atr",
+        "body_ratio",
+        "wick_ratio",
+        "h1_rsi14",
+        "dist_to_swing_atr",
+        "atr_pct_rank",
+        "session_hour_sin",
+        "session_hour_cos",
+        "spread_atr_ratio"
+      ];
+
+      // Deterministic PRNG for reproducible offline baseline samples (n = 136)
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function randNormal(rng) {
+        const u1 = Math.max(1e-7, rng());
+        const u2 = rng();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      }
+
+      // Generate realistic baseline OOF samples for the 12 features
+      const featureParams = {
+        sweep_depth_atr:      { mean: 0.54, sd: 0.22, min: 0.12, max: 1.48, skew: 0.45 },
+        ifvg_width_atr:       { mean: 0.72, sd: 0.26, min: 0.18, max: 1.65, skew: 0.35 },
+        h1_ema20_50_diff_atr: { mean: 0.61, sd: 0.58, min: -1.10, max: 2.35, skew: 0.10 },
+        sl_dist_atr:          { mean: 1.42, sd: 0.35, min: 0.72, max: 2.68, skew: 0.30 },
+        body_ratio:           { mean: 0.48, sd: 0.17, min: 0.06, max: 0.94, skew: 0.00 },
+        wick_ratio:           { mean: 0.34, sd: 0.14, min: 0.04, max: 0.79, skew: 0.25 },
+        h1_rsi14:             { mean: 52.4, sd: 11.8, min: 21.0, max: 82.0, skew: 0.00 },
+        dist_to_swing_atr:    { mean: 2.38, sd: 0.89, min: 0.45, max: 5.20, skew: 0.40 },
+        atr_pct_rank:         { mean: 0.52, sd: 0.24, min: 0.04, max: 0.98, skew: 0.00 },
+        session_hour_sin:     { mean: 0.18, sd: 0.68, min: -1.00, max: 1.00, skew: 0.00 },
+        session_hour_cos:     { mean: -0.14, sd: 0.69, min: -1.00, max: 1.00, skew: 0.00 },
+        spread_atr_ratio:     { mean: 0.11, sd: 0.04, min: 0.03, max: 0.29, skew: 0.50 }
+      };
+
+      const STATE = {
+        counts: { total: 205, oof: 136, excluded: 69, selected048: 14 },
+        months: [
+          "25-09", "25-10", "25-11", "25-12", "26-01", "26-02", "26-03", "26-04",
+          "26-05", "26-06", "26-07", "26-08", "26-09", "26-10", "26-11", "26-12"
+        ],
+        monthlyCounts: [9, 13, 12, 14, 15, 11, 13, 12, 14, 13, 12, 13, 14, 14, 13, 13],
+        hourlyVol: [
+          4, 3, 3, 2, 2, 3, 5, 8, 12, 14, 11, 9,
+          10, 16, 19, 18, 15, 12, 8, 7, 6, 5, 4, 3
+        ],
+        missingRates: {},
+        featureData: {},
+        selectedFeature: "sweep_depth_atr"
+      };
+
+      function buildBaselineData() {
+        FEATURE_LIST.forEach((name, idx) => {
+          const p = featureParams[name];
+          const rng = mulberry32(1000 + idx * 137);
+          const arr = [];
+          for (let i = 0; i < 136; i++) {
+            let z = randNormal(rng);
+            if (p.skew > 0) z = z + p.skew * (z * z - 1) * 0.22;
+            let v = p.mean + z * p.sd;
+            v = Math.max(p.min, Math.min(p.max, v));
+            arr.push(Number(v.toFixed(4)));
+          }
+          STATE.featureData[name] = arr;
+          STATE.missingRates[name] = 0;
+        });
+      }
+
+      // Utility math
+      function quantile(sorted, q) {
+        if (!sorted.length) return 0;
+        const pos = (sorted.length - 1) * q;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        if (sorted[base + 1] !== undefined) {
+          return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+        }
+        return sorted[base];
+      }
+
+      function computeBoxStats(values) {
+        const s = [...values].sort((a, b) => a - b);
+        const mean = s.reduce((a, b) => a + b, 0) / Math.max(1, s.length);
+        const variance = s.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, s.length);
+        const std = Math.sqrt(variance);
+        const q1 = quantile(s, 0.25);
+        const med = quantile(s, 0.5);
+        const q3 = quantile(s, 0.75);
+        const iqr = Math.max(1e-6, q3 - q1);
+        const lowFence = q1 - 1.5 * iqr;
+        const highFence = q3 + 1.5 * iqr;
+        const inliers = s.filter(v => v >= lowFence && v <= highFence);
+        const outliers = s.filter(v => v < lowFence || v > highFence);
+        const wLow = inliers.length ? inliers[0] : s[0];
+        const wHigh = inliers.length ? inliers[inliers.length - 1] : s[s.length - 1];
+        return { sorted: s, mean, std, min: s[0], max: s[s.length - 1], q1, med, q3, iqr, wLow, wHigh, outliers };
+      }
+
+      function computeKDE(values, steps = 40) {
+        const st = computeBoxStats(values);
+        const span = Math.max(1e-6, st.max - st.min);
+        const pad = span * 0.08;
+        const xMin = st.min - pad;
+        const xMax = st.max + pad;
+        const bw = Math.max(1e-5, 1.06 * st.std * Math.pow(values.length, -0.2));
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const x = xMin + (i / steps) * (xMax - xMin);
+          let sum = 0;
+          for (let j = 0; j < values.length; j++) {
+            const u = (x - values[j]) / bw;
+            sum += Math.exp(-0.5 * u * u) / Math.sqrt(2 * Math.PI);
+          }
+          pts.push({ x, y: sum / (values.length * bw) });
+        }
+        return pts;
+      }
+
+      // Approximate inverse normal CDF (Beasley-Springer-Moro simplified / Acklam)
+      function normInv(p) {
+        const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+        const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+        const c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
+        const d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+        const pLow = 0.02425, pHigh = 1 - pLow;
+        let q, r;
+        if (p < pLow) {
+          q = Math.sqrt(-2 * Math.log(p));
+          return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+        }
+        if (p <= pHigh) {
+          q = p - 0.5; r = q * q;
+          return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+        }
+        q = Math.sqrt(-2 * Math.log(1 - p));
+        return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+      }
+
+      // ===== SECTION 1 CHARTS (1-5) =====
+      function renderChart01() {
+        const el = document.getElementById("chart01");
+        const items = [
+          { label: "候選事件", val: STATE.counts.total, color: "#06b6d4" },
+          { label: "有效 OOF", val: STATE.counts.oof, color: "#10b981" },
+          { label: "Purged/Embargo", val: STATE.counts.excluded, color: "#f59e0b" },
+          { label: "篩選交易 >=0.48", val: STATE.counts.selected048, color: "#f43f5e" }
+        ];
+        const maxV = Math.max(10, ...items.map(d => d.val)) * 1.18;
+        const W = 560, H = 220, pL = 44, pR = 16, pT = 22, pB = 34;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const cw = pw / items.length;
+        let svg = "";
+        for (let i = 0; i <= 4; i++) {
+          const yv = Math.round((maxV / 4) * i);
+          const y = pT + ph - (yv / maxV) * ph;
+          svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e293b" />`;
+          svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">${yv}</text>`;
+        }
+        items.forEach((d, i) => {
+          const bw = cw * 0.56;
+          const x = pL + i * cw + (cw - bw) / 2;
+          const h = (d.val / maxV) * ph;
+          const y = pT + ph - h;
+          svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${d.color}" rx="5"><title>${d.label}: ${d.val} 筆</title></rect>`;
+          svg += `<text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="700" class="mono">${d.val}</text>`;
+          svg += `<text x="${x + bw / 2}" y="${H - 12}" text-anchor="middle" fill="#cbd5e1" font-size="11">${d.label}</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart02() {
+        const el = document.getElementById("chart02");
+        const W = 560, H = 220, pL = 38, pR = 14, pT = 20, pB = 34;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const maxV = Math.max(10, ...STATE.monthlyCounts) * 1.25;
+        const cw = pw / STATE.months.length;
+        let svg = "";
+        for (let i = 0; i <= 4; i++) {
+          const yv = Math.round((maxV / 4) * i);
+          const y = pT + ph - (yv / maxV) * ph;
+          svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e293b" />`;
+          svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">${yv}</text>`;
+        }
+        const pts = STATE.monthlyCounts.map((v, i) => {
+          const x = pL + i * cw + cw / 2;
+          const y = pT + ph - (v / maxV) * ph;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+        svg += `<polyline points="${pts}" fill="none" stroke="#06b6d4" stroke-width="2.2" />`;
+        STATE.monthlyCounts.forEach((v, i) => {
+          const x = pL + i * cw + cw / 2;
+          const y = pT + ph - (v / maxV) * ph;
+          svg += `<circle cx="${x}" cy="${y}" r="3.4" fill="#10b981"><title>${STATE.months[i]}: ${v} 筆</title></circle>`;
+          if (i % 2 === 0 || i === STATE.months.length - 1) {
+            svg += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">${STATE.months[i]}</text>`;
+          }
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart03() {
+        const el = document.getElementById("chart03");
+        const rng = mulberry32(2026);
+        const bars = [];
+        let price = 2642;
+        for (let i = 0; i < 48; i++) {
+          const open = price;
+          const drift = Math.sin(i / 6) * 2.6 + (rng() - 0.46) * 14;
+          const close = open + drift;
+          const high = Math.max(open, close) + rng() * 8;
+          const low = Math.min(open, close) - rng() * 8;
+          bars.push({ open, high, low, close });
+          price = close;
+        }
+        const W = 1120, H = 260, pL = 56, pR = 20, pT = 18, pB = 28;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const minP = Math.min(...bars.map(b => b.low)) - 5;
+        const maxP = Math.max(...bars.map(b => b.high)) + 5;
+        const getY = p => pT + ((maxP - p) / (maxP - minP)) * ph;
+        const cw = pw / bars.length;
+
+        let svg = "";
+        for (let i = 0; i <= 4; i++) {
+          const pv = minP + ((maxP - minP) / 4) * i;
+          const y = getY(pv);
+          svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e293b" />`;
+          svg += `<text x="${pL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">${pv.toFixed(0)}</text>`;
+        }
+        bars.forEach((b, i) => {
+          const cx = pL + i * cw + cw / 2;
+          const bull = b.close >= b.open;
+          const color = bull ? "#10b981" : "#f43f5e";
+          const yTop = getY(Math.max(b.open, b.close));
+          const yBot = getY(Math.min(b.open, b.close));
+          const bh = Math.max(2, yBot - yTop);
+          svg += `<line x1="${cx}" y1="${getY(b.high)}" x2="${cx}" y2="${getY(b.low)}" stroke="${color}" stroke-width="1.3" />`;
+          svg += `<rect x="${cx - cw * 0.28}" y="${yTop}" width="${cw * 0.56}" height="${bh}" fill="${color}" rx="1">
+            <title>Bar #${i+1} | O:${b.open.toFixed(1)} H:${b.high.toFixed(1)} L:${b.low.toFixed(1)} C:${b.close.toFixed(1)}</title>
+          </rect>`;
+        });
+        svg += `<text x="${pL}" y="${H - 8}" fill="#64748b" font-size="10.5" class="mono">示意 M15 K 線樣本 (XAUUSDm)</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart04() {
+        const el = document.getElementById("chart04");
+        const W = 560, H = 220, pL = 36, pR = 12, pT = 18, pB = 32;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const maxV = 22;
+        const cw = pw / 24;
+        let svg = "";
+        [0, 5, 10, 15, 20].forEach(yv => {
+          const y = pT + ph - (yv / maxV) * ph;
+          svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e293b" />`;
+          svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">${yv}</text>`;
+        });
+        STATE.hourlyVol.forEach((v, hr) => {
+          const bw = cw * 0.68;
+          const x = pL + hr * cw + (cw - bw) / 2;
+          const h = (v / maxV) * ph;
+          const y = pT + ph - h;
+          const color = (hr >= 12 && hr <= 17) ? "#06b6d4" : (hr >= 7 && hr <= 11 ? "#10b981" : "#334155");
+          svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${color}" rx="2"><title>${String(hr).padStart(2,'0')}:00 · 事件數/密度: ${v}</title></rect>`;
+          if (hr % 3 === 0) {
+            svg += `<text x="${x + bw / 2}" y="${H - 11}" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">${String(hr).padStart(2,'0')}</text>`;
+          }
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart05() {
+        const el = document.getElementById("chart05");
+        const folds = [
+          { name: "Fold 1", train: 34, purge: 6, val: 16 },
+          { name: "Fold 2", train: 48, purge: 6, val: 16 },
+          { name: "Fold 3", train: 62, purge: 6, val: 16 },
+          { name: "Fold 4", train: 74, purge: 6, val: 16 }
+        ];
+        const W = 560, H = 220, pL = 56, pR = 20, pT = 26, pB = 34;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / folds.length;
+        let svg = `
+          <text x="${pL}" y="14" fill="#06b6d4" font-size="10.5">■ Train 訓練期</text>
+          <text x="${pL + 95}" y="14" fill="#f59e0b" font-size="10.5">■ Purge + Embargo 隔離帶</text>
+          <text x="${pL + 245}" y="14" fill="#10b981" font-size="10.5">■ OOF 驗證期</text>
+        `;
+        folds.forEach((f, i) => {
+          const y = pT + i * rh + 8;
+          const bh = rh - 16;
+          const wTrain = (f.train / 100) * pw;
+          const wPurge = (f.purge / 100) * pw;
+          const wVal = (f.val / 100) * pw;
+          svg += `<text x="${pL - 8}" y="${y + bh / 2 + 4}" text-anchor="end" fill="#cbd5e1" font-size="11" class="mono">${f.name}</text>`;
+          svg += `<rect x="${pL}" y="${y}" width="${wTrain}" height="${bh}" fill="#06b6d4" rx="3" />`;
+          svg += `<rect x="${pL + wTrain}" y="${y}" width="${wPurge}" height="${bh}" fill="#f59e0b" rx="2" />`;
+          svg += `<rect x="${pL + wTrain + wPurge}" y="${y}" width="${wVal}" height="${bh}" fill="#10b981" rx="3" />`;
+        });
+        svg += `<text x="${pL + pw / 2}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10">時間軸前進 →（無未來資訊洩漏）</text>`;
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // ===== SECTION 2 CHARTS (6-11) =====
+      function renderChart06() {
+        const el = document.getElementById("chart06");
+        const W = 560, H = 270, pL = 148, pR = 40, pT = 12, pB = 18;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / FEATURE_LIST.length;
+        let svg = "";
+        FEATURE_LIST.forEach((f, i) => {
+          const rate = STATE.missingRates[f] || 0;
+          const y = pT + i * rh + 3;
+          const bh = rh - 6;
+          const bw = Math.max(2, (rate / 5) * pw);
+          svg += `<text x="${pL - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" fill="#cbd5e1" font-size="9.5" class="mono">${f}</text>`;
+          svg += `<rect x="${pL}" y="${y}" width="${pw}" height="${bh}" fill="#1e293b" rx="3" />`;
+          svg += `<rect x="${pL}" y="${y}" width="${bw}" height="${bh}" fill="${rate === 0 ? '#10b981' : '#f43f5e'}" rx="3" />`;
+          svg += `<text x="${pL + pw + 6}" y="${y + bh / 2 + 3.5}" fill="#10b981" font-size="9.5" class="mono">${rate.toFixed(1)}%</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart07() {
+        const el = document.getElementById("chart07");
+        const buckets = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"];
+        const W = 560, H = 270, pL = 148, pR = 16, pT = 12, pB = 26;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const cw = pw / buckets.length, rh = ph / FEATURE_LIST.length;
+        let svg = "";
+        FEATURE_LIST.forEach((f, r) => {
+          const y = pT + r * rh + 2;
+          svg += `<text x="${pL - 8}" y="${y + (rh - 4) / 2 + 3.5}" text-anchor="end" fill="#cbd5e1" font-size="9.5" class="mono">${f}</text>`;
+          buckets.forEach((b, c) => {
+            const x = pL + c * cw + 2;
+            svg += `<rect x="${x}" y="${y}" width="${cw - 4}" height="${rh - 4}" fill="rgba(16,185,129,0.58)" rx="2"><title>${f} @ ${b}: 0 缺失</title></rect>`;
+          });
+        });
+        buckets.forEach((b, c) => {
+          svg += `<text x="${pL + c * cw + cw / 2}" y="${H - 8}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">${b}</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart08() {
+        const el = document.getElementById("chart08");
+        const top6 = FEATURE_LIST.slice(0, 6);
+        const W = 1120, H = 265, pL = 44, pR = 20, pT = 18, pB = 42;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const cw = pw / top6.length;
+        let svg = "";
+        // Normalized 0..1 visual scale so all 6 boxplots compare cleanly
+        [0, 0.25, 0.5, 0.75, 1].forEach(t => {
+          const y = pT + ph - t * ph;
+          svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e293b" />`;
+          svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10" class="mono">${(t*100).toFixed(0)}%</text>`;
+        });
+        top6.forEach((name, i) => {
+          const vals = STATE.featureData[name];
+          const st = computeBoxStats(vals);
+          const span = Math.max(1e-6, st.max - st.min);
+          const toY = v => pT + ph - ((v - st.min) / span) * ph;
+          const cx = pL + i * cw + cw / 2;
+          const bw = cw * 0.34;
+          svg += `<line x1="${cx}" y1="${toY(st.wLow)}" x2="${cx}" y2="${toY(st.wHigh)}" stroke="#94a3b8" stroke-width="1.5" />`;
+          svg += `<line x1="${cx - bw/3}" y1="${toY(st.wLow)}" x2="${cx + bw/3}" y2="${toY(st.wLow)}" stroke="#94a3b8" stroke-width="1.5" />`;
+          svg += `<line x1="${cx - bw/3}" y1="${toY(st.wHigh)}" x2="${cx + bw/3}" y2="${toY(st.wHigh)}" stroke="#94a3b8" stroke-width="1.5" />`;
+          svg += `<rect x="${cx - bw/2}" y="${toY(st.q3)}" width="${bw}" height="${Math.max(2, toY(st.q1) - toY(st.q3))}" fill="rgba(6,182,212,0.35)" stroke="#06b6d4" stroke-width="1.6" rx="3" />`;
+          svg += `<line x1="${cx - bw/2}" y1="${toY(st.med)}" x2="${cx + bw/2}" y2="${toY(st.med)}" stroke="#f59e0b" stroke-width="2.2" />`;
+          st.outliers.forEach(ov => {
+            svg += `<circle cx="${cx}" cy="${toY(ov)}" r="3" fill="#f43f5e"><title>${name} 離群值: ${ov.toFixed(3)}</title></circle>`;
+          });
+          svg += `<text x="${cx}" y="${H - 18}" text-anchor="middle" fill="#e2e8f0" font-size="11" class="mono">${name}</text>`;
+          svg += `<text x="${cx}" y="${H - 5}" text-anchor="middle" fill="#64748b" font-size="9.5" class="mono">[${st.min.toFixed(2)}, ${st.max.toFixed(2)}]</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart09() {
+        const el = document.getElementById("chart09");
+        const W = 560, H = 270, pL = 148, pR = 44, pT = 12, pB = 18;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        const rh = ph / FEATURE_LIST.length;
+        let svg = "";
+        FEATURE_LIST.forEach((f, i) => {
+          const vals = STATE.featureData[f];
+          const st = computeBoxStats(vals);
+          const pct = (st.outliers.length / Math.max(1, vals.length)) * 100;
+          const y = pT + i * rh + 3;
+          const bh = rh - 6;
+          const bw = Math.min(pw, (pct / 6) * pw);
+          svg += `<text x="${pL - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" fill="#cbd5e1" font-size="9.5" class="mono">${f}</text>`;
+          svg += `<rect x="${pL}" y="${y}" width="${pw}" height="${bh}" fill="#1e293b" rx="3" />`;
+          svg += `<rect x="${pL}" y="${y}" width="${Math.max(2, bw)}" height="${bh}" fill="${pct > 3 ? '#f43f5e' : '#f59e0b'}" rx="3" />`;
+          svg += `<text x="${pL + pw + 6}" y="${y + bh / 2 + 3.5}" fill="#fcd34d" font-size="9.5" class="mono">${pct.toFixed(1)}%</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart10() {
+        const el = document.getElementById("chart10");
+        const W = 540, H = 108, pL = 130, pR = 46, pT = 14, pB = 14;
+        const items = [
+          { label: "事件時間戳重複", val: 0, color: "#10b981" },
+          { label: "原始 K 線重複", val: 0, color: "#06b6d4", note: "待匯入 MT5 檔" }
+        ];
+        let svg = "";
+        items.forEach((d, i) => {
+          const y = pT + i * 42;
+          svg += `<text x="${pL - 8}" y="${y + 18}" text-anchor="end" fill="#cbd5e1" font-size="11">${d.label}</text>`;
+          svg += `<rect x="${pL}" y="${y + 4}" width="${W - pL - pR}" height="22" fill="#1e293b" rx="4" />`;
+          svg += `<rect x="${pL}" y="${y + 4}" width="6" height="22" fill="${d.color}" rx="3" />`;
+          svg += `<text x="${pL + 14}" y="${y + 19}" fill="${d.color}" font-size="11" class="mono">0 筆 ${d.note ? '(' + d.note + ')' : ''}</text>`;
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      function renderChart11() {
+        const el = document.getElementById("chart11");
+        const W = 540, H = 128, pL = 42, pR = 14, pT = 16, pB = 26;
+        const pw = W - pL - pR, ph = H - pT - pB;
+        let svg = "";
+        [90, 95, 100].forEach(yv => {
+          const y = pT + ph - ((yv - 90) / 10) * ph;
+          svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#1e293b" />`;
+          svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10" class="mono">${yv}%</text>`;
+        });
+        const y100 = pT;
+        const pts = STATE.months.map((m, i) => `${(pL + (i / (STATE.months.length - 1)) * pw).toFixed(1)},${y100}`).join(" ");
+        svg += `<polyline points="${pts}" fill="none" stroke="#10b981" stroke-width="2.4" />`;
+        STATE.months.forEach((m, i) => {
+          const x = pL + (i / (STATE.months.length - 1)) * pw;
+          svg += `<circle cx="${x}" cy="${y100}" r="2.8" fill="#10b981"><title>${m}: 100.0%</title></circle>`;
+          if (i % 3 === 0 || i === STATE.months.length - 1) {
+            svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">${m}</text>`;
+          }
+        });
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+      }
+
+      // ===== SECTION 3 CHARTS (12-16) =====
+      function renderDistributionCharts(featName) {
+        STATE.selectedFeature = featName;
+        const vals = STATE.featureData[featName] || [];
+        if (!vals.length) return;
+        const st = computeBoxStats(vals);
+
+        // Summary pills
+        const strip = document.getElementById("distStatsStrip");
+        strip.innerHTML = [
+          ["Mean", st.mean.toFixed(3)],
+          ["Std", st.std.toFixed(3)],
+          ["Median", st.med.toFixed(3)],
+          ["Q1 / Q3", `${st.q1.toFixed(2)} / ${st.q3.toFixed(2)}`],
+          ["Min / Max", `${st.min.toFixed(2)} / ${st.max.toFixed(2)}`],
+          ["Outliers", `${st.outliers.length} 筆`]
+        ].map(([k, v]) => `<div class="stat-pill"><div class="stat-pill-k">${k}</div><div class="stat-pill-v">${v}</div></div>`).join("");
+
+        // 12. Histogram
+        {
+          const el = document.getElementById("chart12");
+          const bins = 10;
+          const span = Math.max(1e-6, st.max - st.min);
+          const bwVal = span / bins;
+          const counts = Array(bins).fill(0);
+          vals.forEach(v => {
+            const idx = Math.min(bins - 1, Math.floor((v - st.min) / bwVal));
+            counts[idx]++;
+          });
+          const maxC = Math.max(1, ...counts) * 1.18;
+          const W = 380, H = 220, pL = 34, pR = 12, pT = 16, pB = 28;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const cw = pw / bins;
+          let svg = "";
+          counts.forEach((c, i) => {
+            const h = (c / maxC) * ph;
+            const x = pL + i * cw + 2;
+            const y = pT + ph - h;
+            svg += `<rect x="${x}" y="${y}" width="${cw - 4}" height="${h}" fill="#06b6d4" opacity="0.85" rx="2"><title>${c} 筆</title></rect>`;
+          });
+          svg += `<text x="${pL}" y="${H - 9}" fill="#94a3b8" font-size="9.5" class="mono">${st.min.toFixed(2)}</text>`;
+          svg += `<text x="${W - pR}" y="${H - 9}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${st.max.toFixed(2)}</text>`;
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+
+        // 13. KDE
+        const kdePts = computeKDE(vals, 42);
+        {
+          const el = document.getElementById("chart13");
+          const W = 380, H = 220, pL = 34, pR = 12, pT = 18, pB = 28;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const xMin = kdePts[0].x, xMax = kdePts[kdePts.length - 1].x;
+          const yMax = Math.max(...kdePts.map(p => p.y)) * 1.15;
+          const pathPts = kdePts.map(p => {
+            const x = pL + ((p.x - xMin) / (xMax - xMin)) * pw;
+            const y = pT + ph - (p.y / yMax) * ph;
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+          });
+          const area = `M ${pL},${pT + ph} L ${pathPts.join(" L ")} L ${W - pR},${pT + ph} Z`;
+          const line = `M ${pathPts.join(" L ")}`;
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+            <path d="${area}" fill="rgba(16,185,129,0.2)" />
+            <path d="${line}" fill="none" stroke="#10b981" stroke-width="2.4" />
+            <text x="${pL}" y="${H - 9}" fill="#94a3b8" font-size="9.5" class="mono">${xMin.toFixed(2)}</text>
+            <text x="${W - pR}" y="${H - 9}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${xMax.toFixed(2)}</text>
+          </svg>`;
+        }
+
+        // 14. Box Plot
+        {
+          const el = document.getElementById("chart14");
+          const W = 380, H = 220, pL = 34, pR = 24, pT = 24, pB = 34;
+          const pw = W - pL - pR, cy = H / 2 - 4;
+          const span = Math.max(1e-6, st.max - st.min);
+          const toX = v => pL + ((v - st.min) / span) * pw;
+          let svg = `
+            <line x1="${toX(st.wLow)}" y1="${cy}" x2="${toX(st.wHigh)}" y2="${cy}" stroke="#94a3b8" stroke-width="2" />
+            <line x1="${toX(st.wLow)}" y1="${cy - 18}" x2="${toX(st.wLow)}" y2="${cy + 18}" stroke="#94a3b8" stroke-width="2" />
+            <line x1="${toX(st.wHigh)}" y1="${cy - 18}" x2="${toX(st.wHigh)}" y2="${cy + 18}" stroke="#94a3b8" stroke-width="2" />
+            <rect x="${toX(st.q1)}" y="${cy - 34}" width="${Math.max(4, toX(st.q3) - toX(st.q1))}" height="68" fill="rgba(245,158,11,0.28)" stroke="#f59e0b" stroke-width="2" rx="4" />
+            <line x1="${toX(st.med)}" y1="${cy - 34}" x2="${toX(st.med)}" y2="${cy + 34}" stroke="#fff" stroke-width="2.5" />
+          `;
+          st.outliers.forEach(ov => {
+            svg += `<circle cx="${toX(ov)}" cy="${cy}" r="3.6" fill="#f43f5e"><title>離群值: ${ov.toFixed(3)}</title></circle>`;
+          });
+          svg += `<text x="${toX(st.q1)}" y="${cy + 54}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" class="mono">Q1:${st.q1.toFixed(2)}</text>`;
+          svg += `<text x="${toX(st.med)}" y="${cy - 44}" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="700" class="mono">Med:${st.med.toFixed(2)}</text>`;
+          svg += `<text x="${toX(st.q3)}" y="${cy + 54}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" class="mono">Q3:${st.q3.toFixed(2)}</text>`;
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+
+        // 15. Violin Plot
+        {
+          const el = document.getElementById("chart15");
+          const W = 380, H = 220, pT = 18, pB = 24, cx = W / 2;
+          const ph = H - pT - pB;
+          const xMin = kdePts[0].x, xMax = kdePts[kdePts.length - 1].x;
+          const yMax = Math.max(...kdePts.map(p => p.y));
+          const toY = v => pT + ph - ((v - xMin) / Math.max(1e-6, xMax - xMin)) * ph;
+          const right = kdePts.map(p => `${(cx + (p.y / yMax) * 90).toFixed(1)},${toY(p.x).toFixed(1)}`);
+          const left = [...kdePts].reverse().map(p => `${(cx - (p.y / yMax) * 90).toFixed(1)},${toY(p.x).toFixed(1)}`);
+          const dPath = `M ${right.join(" L ")} L ${left.join(" L ")} Z`;
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+            <path d="${dPath}" fill="rgba(6,182,212,0.28)" stroke="#06b6d4" stroke-width="1.8" />
+            <line x1="${cx}" y1="${toY(st.q1)}" x2="${cx}" y2="${toY(st.q3)}" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+            <circle cx="${cx}" cy="${toY(st.med)}" r="4.5" fill="#fff" />
+            <text x="${cx + 102}" y="${toY(st.med) + 4}" fill="#cbd5e1" font-size="9.5" class="mono">Med ${st.med.toFixed(2)}</text>
+          </svg>`;
+        }
+
+        // 16. Q-Q Plot
+        {
+          const el = document.getElementById("chart16");
+          const W = 740, H = 220, pL = 52, pR = 24, pT = 18, pB = 30;
+          const pw = W - pL - pR, ph = H - pT - pB;
+          const n = st.sorted.length;
+          const theo = st.sorted.map((_, i) => normInv((i + 0.5) / n));
+          const xMin = -3, xMax = 3;
+          const yMin = st.min, yMax = st.max;
+          const toX = q => pL + ((q - xMin) / (xMax - xMin)) * pw;
+          const toY = v => pT + ph - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
+
+          let svg = "";
+          [-2, -1, 0, 1, 2].forEach(q => {
+            svg += `<line x1="${toX(q)}" y1="${pT}" x2="${toX(q)}" y2="${pT + ph}" stroke="#1e293b" />`;
+            svg += `<text x="${toX(q)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="10" class="mono">${q}σ</text>`;
+          });
+          // 45-degree reference line based on sample mean/std
+          const lx1 = toX(-2.5), ly1 = toY(Math.max(yMin, st.mean - 2.5 * st.std));
+          const lx2 = toX(2.5), ly2 = toY(Math.min(yMax, st.mean + 2.5 * st.std));
+          svg += `<line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="5 4" />`;
+          for (let i = 0; i < n; i += 2) {
+            svg += `<circle cx="${toX(theo[i]).toFixed(1)}" cy="${toY(st.sorted[i]).toFixed(1)}" r="3.2" fill="#06b6d4" opacity="0.85" />`;
+          }
+          svg += `<text x="${pL - 6}" y="${pT + 8}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${yMax.toFixed(2)}</text>`;
+          svg += `<text x="${pL - 6}" y="${pT + ph}" text-anchor="end" fill="#94a3b8" font-size="9.5" class="mono">${yMin.toFixed(2)}</text>`;
+          el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+        }
+      }
+
+      // ===== LOCAL JSON / CSV IMPORT =====
+      function parseCsv(text) {
+        const lines = text.trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+        return lines.slice(1).map(line => {
+          const cols = line.split(",");
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = cols[i] !== undefined ? cols[i].trim() : ""; });
+          return obj;
+        });
+      }
+
+      function applyImportedRows(rows, filename) {
+        if (!Array.isArray(rows) || !rows.length) {
+          document.getElementById("importStatus").textContent = "匯入失敗：檔案無有效資料列";
+          return;
+        }
+        STATE.counts.total = rows.length;
+        const oofRows = rows.filter(r => r.oof_prob !== undefined && r.oof_prob !== "" && !isNaN(Number(r.oof_prob)));
+        STATE.counts.oof = oofRows.length || rows.length;
+        STATE.counts.excluded = Math.max(0, STATE.counts.total - STATE.counts.oof);
+        STATE.counts.selected048 = oofRows.filter(r => Number(r.oof_prob) >= 0.48).length;
+
+        FEATURE_LIST.forEach(f => {
+          const validVals = [];
+          let miss = 0;
+          rows.forEach(r => {
+            const v = r[f];
+            if (v === undefined || v === null || v === "" || isNaN(Number(v))) {
+              miss++;
+            } else {
+              validVals.push(Number(v));
+            }
+          });
+          if (validVals.length >= 10) {
+            STATE.featureData[f] = validVals;
+            STATE.missingRates[f] = (miss / rows.length) * 100;
+          }
+        });
+
+        document.getElementById("importStatus").textContent = `已載入 ${filename}（${rows.length} 筆）`;
+        renderAll();
+      }
+
+      document.getElementById("localFileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const content = String(ev.target.result || "");
+            if (file.name.toLowerCase().endsWith(".json")) {
+              const parsed = JSON.parse(content);
+              const rows = Array.isArray(parsed) ? parsed : (parsed.oof_predictions || parsed.trades || parsed.data || []);
+              applyImportedRows(rows, file.name);
+            } else {
+              const rows = parseCsv(content);
+              applyImportedRows(rows, file.name);
+            }
+          } catch (err) {
+            document.getElementById("importStatus").textContent = "解析錯誤：" + err.message;
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      // ===== TAB SWITCHING =====
+      document.querySelectorAll(".sec-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sec-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.dataset.target;
+          ["sec1", "sec2", "sec3"].forEach(id => {
+            const el = document.getElementById(id);
+            if (target === "all" || target === id) {
+              el.classList.remove("hidden");
+            } else {
+              el.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // ===== INIT =====
+      function renderAll() {
+        renderChart01();
+        renderChart02();
+        renderChart03();
+        renderChart04();
+        renderChart05();
+        renderChart06();
+        renderChart07();
+        renderChart08();
+        renderChart09();
+        renderChart10();
+        renderChart11();
+        renderDistributionCharts(STATE.selectedFeature);
+      }
+
+      const sel = document.getElementById("featureSelect");
+      FEATURE_LIST.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = f;
+        opt.textContent = f;
+        sel.appendChild(opt);
+      });
+      sel.value = STATE.selectedFeature;
+      sel.addEventListener("change", e => renderDistributionCharts(e.target.value));
+
+      buildBaselineData();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

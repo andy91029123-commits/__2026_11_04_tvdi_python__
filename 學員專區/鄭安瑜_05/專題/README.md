@@ -1,6 +1,6 @@
  ## 專題名稱：收容所動物領養與長期滯留分析預測 
 
-- #### 影片說明：[youtube] 待補
+- #### 影片說明：[youtube](https://youtu.be/UyWV3KKg_0k)
 
 - #### 預測介面：[Steamlit](https://pet-adoption-long-stay.streamlit.app/)
 
